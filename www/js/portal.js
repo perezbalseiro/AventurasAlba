@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  // Información de las aventuras (el catálogo para jugar está en juegos.html)
+  // Información de las aventuras (el catálogo para jugar está en aventuras.html)
   if ($('games-info')) $('games-info').innerHTML = AVENTURAS.map(a => `
     <article class="card ginfo">
       <img src="${esc(a.image)}" alt="" loading="lazy">
@@ -43,13 +43,24 @@
     btn.disabled = false;
   });
 
-  // Estrellas de fondo
-  const sky = document.querySelector('.stars');
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement('i');
-    s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
-    s.style.animationDelay = Math.random() * 3 + 's';
-    sky.appendChild(s);
+  // Edad de Alba (nació el 22/09/2018)
+  const t = new Date(); let age = t.getFullYear() - 2018;
+  if (t.getMonth() < 8 || (t.getMonth() === 8 && t.getDate() < 22)) age--;
+  document.querySelectorAll('[data-age]').forEach(el => (el.textContent = age));
+
+  // Hojas de otoño que caen poco a poco
+  const scene = document.querySelector('.scene');
+  if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const LEAVES = ['🍂', '🍁', '🍃'];
+    for (let i = 0; i < 12; i++) {
+      const l = document.createElement('i'); l.className = 'leaf';
+      l.textContent = LEAVES[i % 3];
+      l.style.left = Math.random() * 100 + '%';
+      l.style.animationDuration = 12 + Math.random() * 12 + 's';
+      l.style.animationDelay = -Math.random() * 20 + 's';
+      l.style.fontSize = 14 + Math.random() * 14 + 'px';
+      scene.appendChild(l);
+    }
   }
 
   if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {

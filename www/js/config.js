@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.2.0',
+  version: '1.3.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -30,6 +30,15 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.3.0', date: '2026-12-07',
+    changes: [
+      'Nueva página principal con un ambiente más cálido: ¡Alba paseando por su barrio!',
+      'Presentamos a Alba: una niña de Valencia que estudia en el colegio Sant Pere Apòstol de Real.',
+      'Cada aventura tiene su propio disfraz de Alba.',
+      'El catálogo de juegos ahora se llama «Aventuras».'
+    ]
+  },
   {
     version: '1.2.0', date: '2026-12-07',
     changes: [

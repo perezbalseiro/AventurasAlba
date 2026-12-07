@@ -1,6 +1,6 @@
 # Las Aventuras de Alba
 
-Portal de juegos educativos protagonizados por Alba, una pequeña aprendiz de bruja.
+Portal de juegos educativos protagonizados por Alba, una niña de Valencia. En cada aventura lleva un disfraz distinto.
 Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proyectos/aventurasalba`) y en Android con la APK.
 
 ```
@@ -8,7 +8,7 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
 ├── index.html              ← landing (solo web): info del juego, botón JUGAR, descargar app
 ├── changelog.html          ← changelog (se rellena desde js/config.js)
 ├── contacto.html           ← formulario de contacto
-├── juegos.html             ← catálogo de juegos (lo que abre la APK), para tablet en horizontal
+├── aventuras.html             ← catálogo de aventuras (lo que abre la APK), para tablet en horizontal
 ├── contacto.php            ← envía el formulario de contacto por correo
 ├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog
 ├── descargas/              ← la APK (la pone GitHub Actions)
@@ -17,8 +17,8 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
 
 ## Web y app
 
-- **Web**: `index.html` es la landing; el botón JUGAR lleva a `juegos.html`, el catálogo.
-- **APK**: abre directamente el catálogo online (`https://aventurasalba.perezbalseiro.com/juegos.html?app`), y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
+- **Web**: `index.html` es la landing; el botón JUGAR lleva a `aventuras.html`, el catálogo.
+- **APK**: abre directamente el catálogo online (`https://aventurasalba.perezbalseiro.com/aventuras.html?app`), y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
   que permite jugar con la copia que va dentro de la APK. La URL está en `capacitor.config.json`.
   El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 

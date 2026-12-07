@@ -85,7 +85,7 @@
         <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
         <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
         ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
-        <a class="btn ghost small" href="../juegos.html">⟵ Todas las aventuras</a>
+        <a class="btn ghost small" href="../aventuras.html">⟵ Todas las aventuras</a>
       </section>`, 'screen-title');
     if (bday) confetti();
     on('#play', () => { sfx.tap(); save.seenStory ? mapScreen() : storyScreen(0); });

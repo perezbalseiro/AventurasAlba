@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1b1446">
+  <meta name="theme-color" content="#f3a76b">
   <meta name="robots" content="noindex, nofollow">
   <title>Las Aventuras de Alba</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -12,40 +12,48 @@
   <link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true"><div class="sun"></div></div>
 
   <header class="nav">
-    <a class="brand" href="index.html"><img src="BosqueDeLasEstrellas/img/alba-cara.jpg" alt=""> Las Aventuras de Alba</a>
+    <a class="brand" href="index.html"><img src="img/alba-calle-cara.jpg" alt=""> Las Aventuras de Alba</a>
     <nav>
       <a href="index.html#juego">El juego</a>
       <a href="index.html#descargar">Descargar app</a>
       <a href="changelog.html">Changelog</a>
       <a href="contacto.html">Contacto</a>
-      <a class="btn small" href="juegos.html">▶ Jugar</a>
+      <a class="btn small" href="aventuras.html">▶ Jugar</a>
     </nav>
   </header>
 
   <section id="inicio" class="hero">
     <div class="hero-text">
+      <p class="hello">👋 ¡Hola! Te presento a…</p>
       <h1>Las Aventuras <small>de</small> Alba</h1>
-      <p>Alba es una pequeña aprendiz de bruja. Su magia es el saber: cada pregunta que responde bien
-        la ayuda a superar una nueva aventura. ¡Juega con ella y aprende lo que se ve en el cole!</p>
-      <a class="btn play" href="juegos.html">▶ JUGAR</a>
+      <p>Alba es una niña de <span data-age>8</span> años que vive en <b>Valencia</b> y estudia en el
+        <b>colegio Sant Pere Apòstol de Real</b>. Le encanta pasear por su barrio, reír sin parar y,
+        sobre todo, descubrir cosas nuevas.</p>
+      <p>En cada aventura, Alba se pone un disfraz distinto y tiene que <b>superar retos respondiendo
+        correctamente a las preguntas</b> de lo que aprende en el cole. ¿Te vienes con ella?</p>
+      <a class="btn play" href="aventuras.html">▶ JUGAR</a>
     </div>
-    <img class="hero-img" src="BosqueDeLasEstrellas/img/alba.jpg" alt="Alba, la pequeña aprendiz de bruja">
+    <div class="hero-pic">
+      <img class="hero-img" src="img/alba-calle.jpg" alt="Alba paseando por su barrio">
+    </div>
   </section>
+
+  <div class="town-band" role="img" aria-label="El barrio de Alba y su colegio, el Col·legi Sant Pere Apòstol"></div>
 
   <section id="juego" class="block">
     <h2>El juego</h2>
     <div class="features">
-      <div class="card feat"><span>🧙‍♀️</span><b>Alba es la protagonista</b><p>Cada aventura es una historia nueva con Alba y su amiga Lumi, la luciérnaga.</p></div>
+      <div class="card feat"><span>🎭</span><b>Una aventura, un disfraz</b><p>En cada aventura Alba se convierte en un personaje nuevo: aprendiz de bruja, ¡y lo que está por venir!</p></div>
       <div class="card feat"><span>📚</span><b>Lo que se ve en el cole</b><p>Preguntas de 3º de Primaria de la Comunitat Valenciana: Mates, Lengua, Valencià, Naturales, Sociales e English.</p></div>
       <div class="card feat"><span>⭐</span><b>Estrellas y niveles</b><p>Cada nivel da hasta 3 estrellas y desbloquea el siguiente. ¡Iremos añadiendo niveles a lo largo del curso!</p></div>
       <div class="card feat"><span>🗣️</span><b>Preguntas en voz alta</b><p>Todas las preguntas se pueden escuchar. El progreso se guarda en el dispositivo.</p></div>
     </div>
     <h3>Aventuras disponibles</h3>
     <div id="games-info"></div>
-    <p class="center"><a class="btn play" href="juegos.html">▶ JUGAR</a></p>
+    <p class="center"><a class="btn play" href="aventuras.html">▶ JUGAR</a></p>
   </section>
 
   <section id="descargar" class="block">
