@@ -43,3 +43,9 @@ h1 { flex: 1; margin: 0; font-size: clamp(1.4rem, 5.5vh, 2.6rem); color: var(--g
 .tap-hint { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 30; background: rgba(0,0,0,.55); color: #fff;
   padding: 1.2vh 2.4vw; border-radius: 999px; font-weight: 800; font-size: clamp(.9rem, 2.6vh, 1.3rem); white-space: nowrap; animation: hintpulse 1.6s ease-in-out infinite; }
 @keyframes hintpulse { 50% { opacity: .6; } }
+
+/* Notas musicales flotando (Canta con Alba) */
+.tile .notes i { position: absolute; font-style: normal; font-weight: 900; color: #fff; font-size: 7vh; text-shadow: 0 0 14px var(--c), 0 3px 6px rgba(0,0,0,.4); animation: float 3.2s ease-in-out infinite; }
+.tile .notes i:nth-child(1) { top: 16%; right: 10%; } .tile .notes i:nth-child(2) { top: 34%; left: 8%; animation-delay: .8s; font-size: 6vh; }
+.tile .notes i:nth-child(3) { top: 48%; right: 14%; animation-delay: 1.6s; font-size: 5vh; } .tile .notes i:nth-child(4) { top: 8%; left: 40%; animation-delay: 2.4s; font-size: 4.5vh; }
+@keyframes float { 50% { transform: translateY(-1.5vh) rotate(-10deg); } }

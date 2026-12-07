@@ -29,7 +29,10 @@ jobs:
           npx cap add android
           # Icono (logo de Alba) y pantalla de carga desde assets/
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
+          # Las canciones se escuchan desde la web: no se meten en la APK
+          mv www/canciones /tmp/canciones
           npx cap sync android
+          mv /tmp/canciones www/canciones
 
       - name: Compilar APK
         working-directory: android

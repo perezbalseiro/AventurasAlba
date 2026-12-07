@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.4.0',
+  version: '1.5.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -23,6 +23,18 @@ window.AVENTURAS = [
     color: '#7c4dff',                         // brillo de la tarjeta en el catálogo
     progressKey: 'alba-estrellas-v1',         // para mostrar las estrellas conseguidas
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
+    nueva: false
+  },
+  {
+    id: 'canciones',
+    title: 'Canta con Alba',
+    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona y una nana para dormir. Toca una portada y a cantar.',
+    url: 'cantar.html',
+    image: 'img/alba-calle.jpg',
+    short: 'Canta con Alba',
+    color: '#f06292',
+    notes: true,                              // notas musicales flotando en la tarjeta
+    tags: ['Música', '8 canciones'],
     nueva: true
   }
   // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/index.html', image: '...', tags: [] },
@@ -30,6 +42,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.5.0', date: '2026-12-07',
+    changes: [
+      'Nueva sección Canciones en la web, con las canciones de Alba y un reproductor (anterior, pausa y siguiente).',
+      'Nueva aventura «Canta con Alba» en el catálogo de la tablet para escuchar y cantar sus canciones.'
+    ]
+  },
   {
     version: '1.4.0', date: '2026-12-07',
     changes: [

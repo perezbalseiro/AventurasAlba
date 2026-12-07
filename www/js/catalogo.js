@@ -15,6 +15,7 @@
     const st = stars(a); if (st) total += st;
     return `<a class="tile" href="${esc(a.url)}" style="--c:${esc(a.color || '#7c4dff')};animation-delay:${i * 0.12}s">
       <img src="${esc(a.cover || a.image)}" alt="">
+      ${a.notes ? '<span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span>' : ''}
       ${a.nueva ? '<span class="badge">¡Nueva!</span>' : ''}
       ${st ? `<span class="got">★ ${st}</span>` : ''}
       <span class="label"><b>${esc(a.short || a.title)}</b><span class="play">▶</span></span>
