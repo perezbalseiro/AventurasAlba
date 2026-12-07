@@ -21,7 +21,11 @@
     <img class="me" src="img/alba-calle-cara.jpg" alt="Alba">
     <h1>Canta con Alba</h1>
   </header>
-  <main id="songs" class="song-wall"></main>
+  <div class="shelf-wrap wall-wrap">
+    <button class="arrow prev" type="button" aria-label="Ver canciones anteriores" hidden>‹</button>
+    <main id="songs" class="song-wall"></main>
+    <button class="arrow next" type="button" aria-label="Ver más canciones" hidden>›</button>
+  </div>
   <section class="karaoke-view" aria-live="polite">
     <div id="lyrics" class="lyrics"></div>
   </section>
@@ -40,6 +44,15 @@
     document.getElementById('back').addEventListener('click', function (e) {
       if (document.body.classList.contains('karaoke')) { e.preventDefault(); document.body.classList.remove('karaoke'); }
     });
+    // Flechas discretas a los lados cuando hay más canciones de las que caben
+    (function () {
+      var wall = document.getElementById('songs'), prev = document.querySelector('.arrow.prev'), next = document.querySelector('.arrow.next');
+      function arrows() { var max = wall.scrollWidth - wall.clientWidth; prev.hidden = wall.scrollLeft <= 4; next.hidden = wall.scrollLeft >= max - 4; }
+      function step(dir) { wall.scrollBy({ left: dir * wall.clientWidth * 0.8, behavior: 'smooth' }); }
+      prev.addEventListener('click', function () { step(-1); }); next.addEventListener('click', function () { step(1); });
+      wall.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows);
+      new MutationObserver(arrows).observe(document.body, { attributes: true, attributeFilter: ['class'] }); arrows();
+    })();
     (function () { var sky = document.querySelector('.sky');
       for (var i = 0; i < 50; i++) { var s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * 3 + 's'; sky.appendChild(s); } })();
   </script>

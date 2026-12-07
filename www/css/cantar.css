@@ -1,10 +1,13 @@
 /* Canta con Alba: catálogo de canciones para la tablet en horizontal, sin scroll */
-.song-wall { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, auto); justify-content: center; align-content: center; gap: 2.2vh 3vw; padding: 1.5vh 4vw; }
+.song-wall { position: relative; flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); justify-content: safe center; align-content: center;
+  gap: 3.5vh 2.8vw; padding: 3vh 6vw 4vh; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 6vw; scroll-behavior: smooth; }
+.song-wall::-webkit-scrollbar { display: none; }
+.song-wall .song { scroll-snap-align: start; }
 .song-wall .song { display: grid; justify-items: center; gap: 1vh; color: #fff; animation: appear .5s both cubic-bezier(.2,.9,.3,1.3); }
-.song-wall .cover { width: 23vh; min-width: 90px; font-size: 1.9vh; box-shadow: 0 10px 26px rgba(0,0,0,.4); transition: transform .15s; }
+.song-wall .cover { width: 20vh; min-width: 60px; font-size: 1.7vh; box-shadow: 0 10px 26px rgba(0,0,0,.4); transition: transform .15s; }
 .song-wall .song:active .cover { transform: scale(.94); }
-.song-wall .meta { width: 23vh; min-width: 90px; text-align: center; }
-.song-wall .meta b { display: block; font-size: clamp(.85rem, 2.6vh, 1.25rem); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
+.song-wall .meta { width: 20vh; min-width: 60px; text-align: center; }
+.song-wall .meta b { display: block; font-size: clamp(.7rem, 2.6vh, 1.2rem); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
 .song-wall .meta small { display: none; }
 .song-wall .song.current .cover { box-shadow: 0 0 0 .6vh #fff, 0 0 0 1.2vh var(--gold), 0 0 30px rgba(255,213,79,.6); }
 
@@ -23,17 +26,27 @@
 /* En vertical: dos columnas con scroll */
 @media (orientation: portrait) {
   body.cantar { overflow: auto; }
-  .song-wall { grid-template-columns: repeat(2, auto); align-content: start; }
+  .song-wall { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, auto); align-content: start; overflow: visible; }
   .song-wall .cover, .song-wall .meta { width: min(38vw, 30vh); }
   .big-player { position: sticky; bottom: 2vh; }
 }
 
 /* Vista karaoke */
 .karaoke-view { display: none; position: relative; flex: 1; min-height: 0; padding: 0 8vw; }
-.karaoke .song-wall { display: none; }
+.karaoke .wall-wrap { display: none; }
 .karaoke .karaoke-view { display: flex; }
 .karaoke-view .lyrics { flex: 1; --base: #fff; --hl: var(--gold); --pad: 22vh; font-size: clamp(1.2rem, 5vh, 2.4rem); text-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .karaoke-view .lyrics .ly.on span { text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
 .karaoke-view .ly-copy { position: absolute; right: 2vw; top: 0; background: var(--gold); color: var(--ink); }
 @media (orientation: portrait) { .karaoke-view { min-height: 60vh; } }
 .cantar .home { font-size: clamp(1.4rem, 4.2vh, 2.1rem); font-weight: 900; }
+
+/* Móvil en horizontal (poca altura): reproductor y cabecera más compactos */
+@media (max-height: 500px) {
+  .bar { padding-top: 2vh; }
+  .big-player { margin-bottom: 2vh; padding: 1vh 2vw; }
+  .big-player .p-cover, .big-player .p-cover:empty { min-width: 36px; min-height: 36px; }
+  .big-player .p-prev, .big-player .p-next { min-width: 36px; min-height: 36px; }
+  .big-player .p-play { min-width: 46px; min-height: 46px; }
+  .big-player .p-bar { min-height: 6px; margin: 4px 0 2px; }
+}
