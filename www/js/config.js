@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.5.0',
+  version: '1.6.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -28,13 +28,13 @@ window.AVENTURAS = [
   {
     id: 'canciones',
     title: 'Canta con Alba',
-    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona y una nana para dormir. Toca una portada y a cantar.',
+    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto y una nana para dormir. Toca una portada y canta con la letra en modo karaoke.',
     url: 'cantar.html',
     image: 'img/alba-calle.jpg',
     short: 'Canta con Alba',
     color: '#f06292',
     notes: true,                              // notas musicales flotando en la tarjeta
-    tags: ['Música', '8 canciones'],
+    tags: ['Música', '9 canciones', 'Karaoke'],
     nueva: true
   }
   // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/index.html', image: '...', tags: [] },
@@ -42,6 +42,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.6.0', date: '2026-12-07',
+    changes: [
+      'Karaoke: al elegir una canción sale su letra y se va iluminando la línea que suena, en la web y en «Canta con Alba».',
+      'Nueva canción: «Alberto», la del gato de Alba.'
+    ]
+  },
   {
     version: '1.5.0', date: '2026-12-07',
     changes: [

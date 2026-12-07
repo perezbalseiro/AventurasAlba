@@ -1,4 +1,5 @@
-/* Canciones de Alba. Para añadir una: sube el MP3 a canciones/audio/ y añade una línea aquí. */
+/* Canciones de Alba. Para añadir una: sube el MP3 a canciones/audio/ y añade una línea aquí.
+   La letra sincronizada (karaoke) está en js/letras.js. */
 window.CANCIONES = [
   { id: 'feliz-cumpleanos-albita', title: 'Feliz 8º Cumpleaños, Albita', file: 'canciones/audio/feliz-cumpleanos-albita.mp3', duration: 156, icon: '🎂', colors: ['#ff8a65', '#f06292'] },
   { id: 'desde-el-primer-dia', title: 'Desde el primer día', file: 'canciones/audio/desde-el-primer-dia.mp3', duration: 200, icon: '💖', colors: ['#f48fb1', '#ce93d8'] },
@@ -7,5 +8,6 @@ window.CANCIONES = [
   { id: 'zampona-1', title: 'Zampona I', file: 'canciones/audio/zampona-1.mp3', duration: 149, icon: '🎤', colors: ['#81c784', '#2f7f7a'] },
   { id: 'zampona-2', title: 'Zampona II – El terror de las ovejas', file: 'canciones/audio/zampona-2.mp3', duration: 186, icon: '🐑', colors: ['#aed581', '#689f38'] },
   { id: 'caraculo', title: 'Caraculo', file: 'canciones/audio/caraculo.mp3', duration: 170, icon: '😜', colors: ['#ffd54f', '#ff8a65'] },
+  { id: 'alberto', title: 'Alberto', file: 'canciones/audio/alberto.mp3', duration: 160, icon: '🐱', colors: ['#ffcc80', '#a1887f'] },
   { id: 'nana', title: 'Nana', file: 'canciones/audio/nana.mp3', duration: 205, icon: '🌙', colors: ['#5c6bc0', '#1b1446'] }
 ];

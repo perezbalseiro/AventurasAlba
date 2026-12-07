@@ -25,3 +25,19 @@
 .player .p-prev, .player .p-next { width: 46px; height: 46px; font-size: 1.2rem; background: rgba(0,0,0,.08); color: inherit; }
 .player .p-play { width: 60px; height: 60px; font-size: 1.6rem; }
 @media (prefers-reduced-motion: reduce) { .cover .eq i { animation: none; } }
+
+/* Letra en modo karaoke */
+.lyrics { position: relative; overflow-y: auto; scrollbar-width: none; text-align: center; --base: #4a2c2a; --hl: #e07a5f; --pad: 30%;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.lyrics::-webkit-scrollbar { display: none; }
+.lyrics .ly-pad { height: var(--pad); }
+.lyrics .ly { margin: .35em 0; font-weight: 800; line-height: 1.25; opacity: .4; transition: opacity .3s, transform .3s; transform-origin: center; }
+.lyrics .ly span { color: var(--base); }
+.lyrics .ly.done { opacity: .6; }
+.lyrics .ly.on { opacity: 1; transform: scale(1.08); }
+.lyrics .ly.on span { color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--hl) var(--p, 0%), var(--base) var(--p, 0%)); }
+.lyrics .ly.tuned::after { content: ' ⏱'; font-size: .7em; }
+.lyrics .ly-gap { height: .5em; }
+.lyrics .ly-none { opacity: .6; font-weight: 700; margin-top: 2em; }
+.ly-copy { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; margin: 8px auto 0; display: block; }

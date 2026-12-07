@@ -156,3 +156,17 @@ body > .web-player { position: fixed; z-index: 60; left: 50%; bottom: 14px; tran
 #menu a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 520px) { .songs-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .web-player { gap: 10px; } .web-player .p-cover { display: none; }
   .web-player .p-prev, .web-player .p-next { width: 40px; height: 40px; } .web-player .p-play { width: 52px; height: 52px; } }
+.songs-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.songs-layout .songs-grid { margin-top: 0; }
+.karaoke-panel { order: -1; display: none; flex-direction: column; background: var(--card); border-radius: 26px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(74,44,42,.12);
+  height: 48vh; scroll-margin-top: 80px; }
+.has-song .karaoke-panel { display: flex; }
+.karaoke-panel .k-title { margin: 0 0 6px; color: var(--terra-d); font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.karaoke-panel .lyrics { flex: 1; min-height: 0; font-size: 1.25rem; --pad: 16vh; }
+.karaoke-panel .ly-copy { background: var(--mustard); color: var(--ink); }
+@media (min-width: 900px) {
+  .songs-layout { grid-template-columns: 1fr 380px; align-items: start; }
+  .songs-layout .songs-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .karaoke-panel { order: 0; display: flex; position: sticky; top: 84px; height: calc(100vh - 250px); min-height: 300px; }
+  .karaoke-panel .lyrics { --pad: calc(50vh - 200px); }
+}

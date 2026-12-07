@@ -33,8 +33,14 @@
 
   <section id="canciones-page" class="block page">
     <h2>Canciones de Alba</h2>
-    <p>Canciones hechas para Alba. Toca una portada para escucharla.</p>
-    <div id="songs" class="songs-grid"></div>
+    <p>Canciones hechas para Alba. Toca una portada para escucharla y canta con la letra.</p>
+    <div class="songs-layout">
+      <div id="songs" class="songs-grid"></div>
+      <aside class="karaoke-panel" id="karaoke">
+        <h3 class="k-title">🎤 Karaoke</h3>
+        <div id="lyrics" class="lyrics"><p class="ly-none">Elige una canción y aquí saldrá la letra para cantarla.</p></div>
+      </aside>
+    </div>
   </section>
 
   <div class="town-band" role="img" aria-label="El barrio de Alba y su colegio, el Col·legi Sant Pere Apòstol"></div>
@@ -50,6 +56,13 @@
   <script src="js/config.js"></script>
   <script src="js/portal.js"></script>
   <script src="js/canciones.js"></script>
+  <script src="js/letras.js"></script>
   <script src="js/reproductor.js"></script>
+  <script>
+    // En pantallas estrechas la letra está encima de las portadas: subimos hasta ella al elegir canción
+    document.querySelectorAll('.song').forEach(b => b.addEventListener('click', () => {
+      if (innerWidth < 900) document.getElementById('karaoke').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  </script>
 </body>
 </html>
