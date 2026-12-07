@@ -38,7 +38,11 @@ button { font: inherit; cursor: pointer; border: 0; }
 
 /* ---------- Personajes ---------- */
 .alba { display: block; width: 100%; height: auto; }
+.alba-full { border-radius: 28px; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 12px 40px rgba(124,77,255,.45); }
+.alba-face { border-radius: 50%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 0 0 3px rgba(255,255,255,.6); }
 .alba-cheer { animation: bounce .6s ease 2; }
+.alba-think { animation: tilt 2.5s ease-in-out infinite; }
+@keyframes tilt { 50% { transform: rotate(-3deg); } }
 .alba-oops { animation: shake .4s; }
 @keyframes bounce { 50% { transform: translateY(-10px) rotate(-2deg); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
@@ -47,7 +51,7 @@ button { font: inherit; cursor: pointer; border: 0; }
 
 /* ---------- Portada ---------- */
 .title { text-align: center; padding-top: 4vh; }
-.hero-big { width: min(62vw, 300px); margin: 0 auto; filter: drop-shadow(0 0 30px rgba(255,213,79,.35)); }
+.hero-big { width: min(62vw, 300px, 40vh); margin: 0 auto; filter: drop-shadow(0 0 30px rgba(255,213,79,.35)); }
 h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.05; margin: 10px 0 26px; color: var(--gold); text-shadow: 0 3px 0 #6b4c00, 0 0 20px rgba(255,213,79,.4); }
 h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .title .btn { display: block; margin: 12px auto; }
@@ -57,7 +61,7 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .story { text-align: center; padding-top: 3vh; }
 .scene { position: relative; width: min(60vw, 260px); margin: 0 auto; }
 .lumi-wrap { position: absolute; width: 38%; right: -30%; top: 0; }
-.hero-mid { width: min(50vw, 220px); margin: 0 auto; }
+.hero-mid { width: min(50vw, 220px, 34vh); margin: 0 auto; }
 .bubble { background: var(--card); color: var(--ink); border-radius: 22px; padding: 18px 22px; margin: 16px auto 0; max-width: 560px; font-size: 1.25rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.25); position: relative; }
 .bubble p { margin: 0; }
 .bubble.small { font-size: 1.05rem; }
@@ -66,7 +70,7 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 /* ---------- Cabecera ---------- */
 .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .me { display: flex; align-items: center; gap: 6px; flex: 1; font-size: 1.15rem; }
-.me .alba { width: 44px; background: rgba(255,255,255,.15); border-radius: 50%; }
+.me .alba { width: 44px; }
 .score { background: rgba(0,0,0,.25); padding: 8px 14px; border-radius: 999px; color: var(--gold); font-weight: 800; font-size: 1.1rem; }
 .score small { color: #ddd; }
 

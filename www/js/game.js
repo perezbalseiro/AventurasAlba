@@ -81,7 +81,7 @@
     render(`
       <section class="title">
         ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
-        <div class="hero-big">${albaSVG(bday ? 'cheer' : 'happy')}</div>
+        <div class="hero-big">${albaSVG(bday ? 'cheer' : 'happy', true)}</div>
         <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
         <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
         ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
@@ -92,10 +92,10 @@
   }
 
   const STORY = [
-    { mood: 'happy', text: `Esta es ${HERO.name}. Tiene ${age()} años, unos rizos dorados que bailan con el viento y la sonrisa más grande de toda la Comunitat Valenciana.` },
-    { mood: 'think', text: 'Una noche, paseando por el Bosque de las Estrellas, Alba vio algo muy raro: el cielo se estaba apagando. La Niebla del Olvido se estaba tragando las Estrellas del Saber.' },
+    { mood: 'happy', text: `Esta es ${HERO.name}, una pequeña aprendiz de bruja de ${age()} años, con rizos traviesos, un sombrero mágico y la sonrisa más grande de toda la Comunitat Valenciana.` },
+    { mood: 'think', text: 'Una noche, mientras removía su caldero en el Bosque de las Estrellas, Alba vio algo muy raro: el cielo se estaba apagando. La Niebla del Olvido se estaba tragando las Estrellas del Saber.' },
     { mood: 'oops', lumi: true, text: '—¡Alba, Alba! —dijo una lucecita—. Soy Lumi, la luciérnaga. Sin estrellas, el bosque se quedará a oscuras para siempre…' },
-    { mood: 'happy', lumi: true, text: '—Pero tú puedes salvarlo. Cada vez que respondas bien a una pregunta, una estrella volverá al cielo. ¡Te esperan seis tierras mágicas!' },
+    { mood: 'happy', lumi: true, text: '—Pero tú puedes salvarlo. Tu magia es el saber: cada vez que respondas bien a una pregunta, una estrella volverá al cielo. ¡Te esperan seis tierras mágicas!' },
     { mood: 'cheer', text: '¿Estás lista para devolver la luz al bosque, Alba?' }
   ];
   function storyScreen(i) {
@@ -103,7 +103,7 @@
     render(`
       <section class="story">
         <div class="scene">
-          <div class="hero-mid">${albaSVG(p.mood)}</div>
+          <div class="hero-mid">${albaSVG(p.mood, true)}</div>
           ${p.lumi ? `<div class="lumi-wrap">${lumiSVG()}</div>` : ''}
         </div>
         <div class="bubble"><p>${esc(p.text)}</p></div>
