@@ -28,7 +28,7 @@ jobs:
           npm install
           npx cap add android
           # Icono (logo de Alba) y pantalla de carga desde assets/
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#fff8ee' --splashBackgroundColor '#ffd8a8'
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
           npx cap sync android
 
       - name: Compilar APK
