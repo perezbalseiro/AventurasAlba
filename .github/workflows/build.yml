@@ -66,11 +66,6 @@ jobs:
           SET="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2; set net:timeout 30"
           echo "== Raíz del FTP =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
-          # La web pública está en /www: si existe /www, el destino es /www/proyectos/AventurasAlba
-          if lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cd /www; bye" > /dev/null 2>&1; then
-            DEST=/www/proyectos/AventurasAlba
-          else
-            DEST=/proyectos/AventurasAlba
-          fi
+          DEST=/proyectos/AventurasAlba
           echo "== Publicando en $DEST =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
