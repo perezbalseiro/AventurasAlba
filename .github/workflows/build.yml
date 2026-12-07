@@ -27,6 +27,9 @@ jobs:
         run: |
           npm install
           npx cap add android
+          # La app siempre en horizontal (aunque la tablet esté en vertical)
+          sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+          grep -c 'sensorLandscape' android/app/src/main/AndroidManifest.xml
           # Icono (logo de Alba) y pantalla de carga desde assets/
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
           # Las canciones se escuchan desde la web: no se meten en la APK

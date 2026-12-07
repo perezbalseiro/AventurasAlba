@@ -49,7 +49,9 @@ window.CHANGELOG = [
       'Alba vive en Montroi.',
       '«Canta con Alba» pasa a ser la primera aventura y estrena imagen: ¡Alba cantando en un karaoke!',
       'Catálogo de aventuras: caben 4 tarjetas a la vez y, si hay más, se deslizan con flechas a los lados.',
-      'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.'
+      'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.',
+      'Nuevo logo con la cara de Alba rubia: en la web, en la pestaña del navegador y en el icono de la app.',
+      'Las aventuras se juegan siempre en horizontal, aunque se ponga la tablet o el móvil en vertical (nueva APK).'
     ]
   },
   {
