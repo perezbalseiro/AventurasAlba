@@ -2,5 +2,9 @@
   "appId": "com.perezbalseiro.aventurasalba",
   "appName": "Aventuras de Alba",
   "webDir": "www",
+  "server": {
+    "url": "https://aventurasalba.perezbalseiro.com/?app",
+    "errorPath": "offline.html"
+  },
   "android": { "backgroundColor": "#1b1446" }
 }

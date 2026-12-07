@@ -1,7 +1,7 @@
 /* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'aventuras-alba-v4';
+const VERSION = 'aventuras-alba-v5';
 const G = 'BosqueDeLasEstrellas/';
-const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest', 'offline.html',
   G, G + 'index.html', G + 'css/style.css', G + 'js/characters.js', G + 'js/engine.js', G + 'js/game.js',
   G + 'js/data/matematicas.js', G + 'js/data/lengua.js', G + 'js/data/valencia.js', G + 'js/data/naturales.js',
   G + 'js/data/sociales.js', G + 'js/data/ingles.js', G + 'img/alba.jpg', G + 'img/alba-cara.jpg'];

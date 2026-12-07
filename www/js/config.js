@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.1.0',
+  version: '1.2.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -28,7 +28,15 @@ window.AVENTURAS = [
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
   {
-    version: '1.1.0', date: '2026-12-07',
+    version: '1.2.0', date: '2026-12-07',
+    changes: [
+      '¡Nueva dirección! Las Aventuras de Alba ahora están en aventurasalba.perezbalseiro.com.',
+      'La app de Android carga las aventuras desde internet: las nuevas aparecerán sin reinstalarla.',
+      'Sin conexión, la app permite seguir jugando a las aventuras que lleva dentro.'
+    ]
+  },
+  {
+    version: '1.2.0', date: '2026-12-07',
     changes: [
       'Nuevo portal «Las Aventuras de Alba» con todas las aventuras en un solo sitio.',
       'Alba tiene nueva imagen: ¡ahora es una pequeña aprendiz de bruja!',

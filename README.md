@@ -1,7 +1,7 @@
 # Las Aventuras de Alba
 
 Portal de juegos educativos protagonizados por Alba, una pequeña aprendiz de bruja.
-Se juega en la web (`perezbalseiro.com/proyectos/AventurasAlba/`) y en Android con la APK.
+Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proyectos/AventurasAlba`) y en Android con la APK.
 
 ```
 www/                        ← se sube por FTP a /proyectos/AventurasAlba
@@ -15,7 +15,9 @@ www/                        ← se sube por FTP a /proyectos/AventurasAlba
 ## Web y app
 
 - **Web**: muestra el portal completo (aventuras, descarga de la APK, novedades, contacto).
-- **APK**: abre el mismo portal en «modo app» y solo se ve el marco con las aventuras.
+- **APK**: abre el portal online (`https://aventurasalba.perezbalseiro.com/?app`) en «modo app»: solo se ve el marco
+  con las aventuras, y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
+  que permite jugar con la copia que va dentro de la APK. La URL está en `capacitor.config.json`.
   El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 
 Todas las rutas son relativas: funcionará igual cuando se apunte un dominio propio.
