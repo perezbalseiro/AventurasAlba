@@ -1,10 +1,10 @@
 # Las Aventuras de Alba
 
 Portal de juegos educativos protagonizados por Alba, una pequeña aprendiz de bruja.
-Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proyectos/AventurasAlba`) y en Android con la APK.
+Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proyectos/aventurasalba`) y en Android con la APK.
 
 ```
-www/                        ← se sube por FTP a /proyectos/AventurasAlba
+www/                        ← se sube por FTP a /proyectos/aventurasalba
 ├── index.html              ← landing (solo web): info del juego, botón JUGAR, descargar app, novedades, contacto
 ├── juegos.html             ← catálogo de juegos (lo que abre la APK), para tablet en horizontal
 ├── contacto.php            ← envía el formulario de contacto por correo
@@ -46,7 +46,7 @@ La **primera opción es siempre la correcta** (el juego las baraja). `tip` es op
 ## Publicar
 
 Cada subida a GitHub ejecuta la acción **Construir APK y publicar**: compila la APK, la mete en `www/descargas/`
-y **sube `www/` por FTP a `/proyectos/AventurasAlba`** (con los secretos FTP del repositorio). También deja en *Artifacts*:
+y **sube `www/` por FTP a `/proyectos/aventurasalba`** (con los secretos FTP del repositorio). También deja en *Artifacts*:
 
 - `web-AventurasAlba`: el contenido de `www/` **con la APK ya dentro de `descargas/`**. Copia de seguridad de lo publicado.
 - `AventurasAlba-apk`: la APK sola.
