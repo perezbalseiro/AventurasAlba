@@ -10,7 +10,7 @@ body { font-family: "Nunito", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 
 .bar { position: relative; display: flex; align-items: center; gap: 2vh; padding: 2.5vh 4vw 0; }
 .me { width: 7.5vh; height: 7.5vh; min-width: 44px; min-height: 44px; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(255,213,79,.5); }
-h1 { flex: 1; margin: 0; font-size: clamp(1.3rem, 5vh, 2.4rem); color: var(--gold); text-shadow: 0 3px 0 #6b4c00, 0 0 20px rgba(255,213,79,.35); }
+h1 { flex: 1; margin: 0; line-height: 1; font-size: clamp(1.3rem, min(7.2vh, 6vw), 3.6rem); white-space: nowrap; color: var(--gold); text-shadow: 0 3px 0 #6b4c00, 0 0 20px rgba(255,213,79,.35); }
 .home { width: 7.5vh; height: 7.5vh; min-width: 44px; min-height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--ink);
   border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(255,213,79,.5); text-decoration: none; }
 .home svg { width: 58%; height: 58%; fill: currentColor; }
