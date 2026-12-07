@@ -1,3 +1,10 @@
+# Forzar HTTPS (método recomendado por OVH)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{SERVER_PORT} 80
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
 # Evita que buscadores indexen el juego
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
