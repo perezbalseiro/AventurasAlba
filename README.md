@@ -1,15 +1,15 @@
 # Las Aventuras de Alba
 
 Portal de juegos educativos protagonizados por Alba, una pequeña aprendiz de bruja.
-Se juega en la web (`perezbalseiro.com/proyectos/game`) y en Android con la APK.
+Se juega en la web (`perezbalseiro.com/proyectos/AventurasAlba/`) y en Android con la APK.
 
 ```
-www/                        ← todo lo que se sube al servidor
-├── index.html              ← portal: aventuras, descargar app, novedades, contacto
-├── js/config.js            ← AQUÍ se añaden aventuras, entradas del changelog y el correo de contacto
+www/                        ← se sube por FTP a /proyectos/AventurasAlba
+├── index.html              ← landing: aventuras, descargar app, novedades, contacto
+├── contacto.php            ← envía el formulario de contacto por correo
+├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog
 ├── descargas/              ← la APK (la pone GitHub Actions)
-└── aventuras/
-    └── estrellas/          ← 1ª aventura: «Alba y el Bosque de las Estrellas»
+└── BosqueDeLasEstrellas/   ← 1ª aventura (cada aventura, su carpeta)
 ```
 
 ## Web y app
@@ -23,14 +23,14 @@ No se indexa en buscadores (`robots.txt`, `noindex` y `X-Robots-Tag`).
 
 ## Añadir una aventura nueva
 
-1. Crea la carpeta `www/aventuras/<nombre>/` con su `index.html` (puedes copiar `estrellas/` como base).
+1. Crea la carpeta `www/<NombreDeLaAventura>/` con su `index.html` (puedes copiar `BosqueDeLasEstrellas/` como base).
 2. Añádela a `AVENTURAS` en `www/js/config.js`.
 3. Añade una entrada en `CHANGELOG` y sube `SITE.version`.
 4. Añade sus ficheros a la lista de `www/sw.js` y sube su `VERSION`.
 
 ## Añadir niveles a «El Bosque de las Estrellas»
 
-Las preguntas están en `www/aventuras/estrellas/js/data/` (un fichero por asignatura).
+Las preguntas están en `www/BosqueDeLasEstrellas/js/data/` (un fichero por asignatura).
 Copia un bloque `{ title: ..., questions: [...] }` al final de `levels`:
 
 ```js
@@ -43,9 +43,10 @@ La **primera opción es siempre la correcta** (el juego las baraja). `tip` es op
 
 ## Publicar
 
-Cada subida a GitHub ejecuta la acción **Construir APK y web**, que genera (pestaña *Actions* → *Artifacts*):
+Cada subida a GitHub ejecuta la acción **Construir APK y publicar**: compila la APK, la mete en `www/descargas/`
+y **sube `www/` por FTP a `/proyectos/AventurasAlba`** (con los secretos FTP del repositorio). También deja en *Artifacts*:
 
-- `web-proyectos-game`: el contenido de `www/` **con la APK ya dentro de `descargas/`**. Se copia tal cual en `proyectos/game/`.
+- `web-AventurasAlba`: el contenido de `www/` **con la APK ya dentro de `descargas/`**. Copia de seguridad de lo publicado.
 - `AventurasAlba-apk`: la APK sola.
 
 Probar en local: `npm run serve` → http://localhost:8080 (y http://localhost:8080/?app para ver el modo app).

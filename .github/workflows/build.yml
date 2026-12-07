@@ -1,9 +1,13 @@
-name: Construir APK y web
+name: Construir APK y publicar
 
 on:
   push:
     branches: ['**']
   workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -29,7 +33,7 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
 
-      - name: Meter la APK en el paquete web (descargas/)
+      - name: Meter la APK en la web (descargas/)
         run: cp android/app/build/outputs/apk/debug/app-debug.apk www/descargas/AventurasAlba.apk
 
       - name: Subir APK
@@ -38,9 +42,35 @@ jobs:
           name: AventurasAlba-apk
           path: www/descargas/AventurasAlba.apk
 
-      - name: Subir paquete web (contenido para /proyectos/game)
+      - name: Subir paquete web
         uses: actions/upload-artifact@v4
         with:
-          name: web-proyectos-game
+          name: web-AventurasAlba
           path: www/
           include-hidden-files: true
+
+      # Publica www/ en el servidor por FTP. Solo desde la rama por defecto.
+      - name: Publicar por FTP en /proyectos/AventurasAlba
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          FTP_HOST: ${{ secrets.FTP_SERVER || secrets.FTP_HOST || secrets.FTP_SERVIDOR }}
+          FTP_USER: ${{ secrets.FTP_USERNAME || secrets.FTP_USER || secrets.FTP_USUARIO }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD || secrets.FTP_PASS || secrets.FTP_CONTRASENA }}
+          FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
+            echo "::error::Faltan secretos FTP (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)."; exit 1
+          fi
+          sudo apt-get install -y -qq lftp > /dev/null
+          HOST="${FTP_HOST#ftp://}"; HOST="${HOST%/}"
+          SET="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2; set net:timeout 30"
+          echo "== Raíz del FTP =="
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
+          # La web pública está en /www: si existe /www, el destino es /www/proyectos/AventurasAlba
+          if lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cd /www; bye" > /dev/null 2>&1; then
+            DEST=/www/proyectos/AventurasAlba
+          else
+            DEST=/proyectos/AventurasAlba
+          fi
+          echo "== Publicando en $DEST =="
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"

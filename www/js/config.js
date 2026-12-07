@@ -17,12 +17,12 @@ window.AVENTURAS = [
     id: 'estrellas',
     title: 'Alba y el Bosque de las Estrellas',
     desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
-    url: 'aventuras/estrellas/index.html',
-    image: 'aventuras/estrellas/img/alba.jpg',
+    url: 'BosqueDeLasEstrellas/index.html',
+    image: 'BosqueDeLasEstrellas/img/alba.jpg',
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: true
   }
-  // { id: 'otra', title: '...', desc: '...', url: 'aventuras/otra/index.html', image: '...', tags: [] },
+  // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/index.html', image: '...', tags: [] },
 ];
 
 /* Changelog: la entrada más reciente arriba. */
