@@ -36,7 +36,8 @@ window.CHANGELOG = [
       'Nueva página principal con un ambiente más cálido: ¡Alba paseando por su barrio!',
       'Presentamos a Alba: una niña de Valencia que estudia en el colegio Sant Pere Apòstol de Real.',
       'Cada aventura tiene su propio disfraz de Alba.',
-      'El catálogo de juegos ahora se llama «Aventuras».'
+      'El catálogo de juegos ahora se llama «Aventuras».',
+      'Nueva guía para instalar la app, también en tablets con Family Link.'
     ]
   },
   {
