@@ -28,19 +28,21 @@
   // Descarga APK
   $('apk-link').href = SITE.apk;
 
-  // Contacto: abre el correo del usuario con el mensaje ya escrito
+  // Contacto: se envía a contacto.php (el correo del creador no aparece en la web)
   const form = $('contact-form'), note = $('contact-note');
-  if (!SITE.contactEmail) {
-    form.querySelectorAll('input, textarea, button').forEach(el => (el.disabled = true));
-    note.textContent = 'El formulario de contacto estará disponible muy pronto.';
-  }
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(form);
-    const subject = encodeURIComponent('Las Aventuras de Alba – mensaje de ' + d.get('nombre'));
-    const body = encodeURIComponent(d.get('mensaje') + '\n\n— ' + d.get('nombre'));
-    location.href = `mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`;
-    note.textContent = 'Se abrirá tu aplicación de correo para enviar el mensaje. ¡Gracias!';
+    const btn = form.querySelector('button');
+    btn.disabled = true; note.textContent = 'Enviando…'; note.className = 'hint';
+    try {
+      const r = await fetch(SITE.contactUrl, { method: 'POST', body: new FormData(form) });
+      const d = await r.json();
+      note.textContent = d.msg; note.className = 'hint ' + (d.ok ? 'ok' : 'err');
+      if (d.ok) form.reset();
+    } catch (err) {
+      note.textContent = 'No se ha podido enviar. Comprueba la conexión e inténtalo otra vez.'; note.className = 'hint err';
+    }
+    btn.disabled = false;
   });
 
   // Estrellas de fondo

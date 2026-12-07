@@ -5,8 +5,8 @@
 window.SITE = {
   title: 'Las Aventuras de Alba',
   version: '1.1.0',
-  // Correo de contacto del creador. Si se deja vacío, el formulario aparece desactivado.
-  contactEmail: '',
+  // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
+  contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
   apk: 'descargas/AventurasAlba.apk'
 };
