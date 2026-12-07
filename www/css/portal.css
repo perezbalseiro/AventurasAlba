@@ -171,3 +171,4 @@ body > .web-player { position: fixed; z-index: 60; left: 50%; bottom: 14px; tran
   .karaoke-panel { order: 0; display: flex; position: sticky; top: 84px; height: calc(100vh - 250px); min-height: 300px; }
   .karaoke-panel .lyrics { --pad: calc(50vh - 200px); }
 }
+footer a { color: #fff8ee; font-weight: 800; }
