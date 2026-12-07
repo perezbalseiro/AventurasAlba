@@ -34,7 +34,8 @@ window.CHANGELOG = [
     version: '1.4.0', date: '2026-12-07',
     changes: [
       'Nuevo logo de Alba en la pestaña del navegador y en el icono de la app de Android.',
-      'El Bosque de las Estrellas se ve entero en la tablet en horizontal, sin tener que desplazar la pantalla.'
+      'El Bosque de las Estrellas se ve entero en la tablet en horizontal, sin tener que desplazar la pantalla.',
+      'La descarga de la app de Android tiene su propia página, en el menú.'
     ]
   },
   {
