@@ -1,5 +1,5 @@
 /* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'aventuras-alba-v12';
+const VERSION = 'aventuras-alba-v13';
 const G = 'BosqueDeLasEstrellas/';
 const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'aventuras.html', 'changelog.html', 'contacto.html', 'descargar.html', 'css/catalogo.css', 'js/catalogo.js', 'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/barrio.svg', 'favicon.ico', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png', 'manifest.webmanifest', 'offline.html',
   G, G + 'index.html', G + 'css/style.css', G + 'js/characters.js', G + 'js/engine.js', G + 'js/game.js',

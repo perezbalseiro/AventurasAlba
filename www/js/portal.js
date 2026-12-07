@@ -43,6 +43,15 @@
     btn.disabled = false;
   });
 
+  // Menú móvil (☰)
+  const burger = document.querySelector('.burger'), menu = $('menu');
+  if (burger && menu) {
+    const close = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+    burger.addEventListener('click', e => { e.stopPropagation(); const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  }
+
   // Edad de Alba (nació el 22/09/2018)
   const t = new Date(); let age = t.getFullYear() - 2018;
   if (t.getMonth() < 8 || (t.getMonth() === 8 && t.getDate() < 22)) age--;

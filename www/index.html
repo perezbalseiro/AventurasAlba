@@ -16,26 +16,29 @@
   <div class="scene" aria-hidden="true"><div class="sun"></div></div>
 
   <header class="nav">
-    <a class="brand" href="index.html"><img src="img/alba-calle-cara.jpg" alt=""> Las Aventuras de Alba</a>
-    <nav>
-      <a href="index.html#juego">El juego</a>
-      <a href="descargar.html">Descargar APK Android</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="contacto.html">Contacto</a>
-      <a class="btn small" href="aventuras.html">▶ Jugar</a>
-    </nav>
+    <a class="brand" href="index.html"><img src="img/alba-calle-cara.jpg" alt=""><span>Las Aventuras de Alba</span></a>
+    <div class="nav-right">
+      <nav id="menu">
+        <a href="index.html#juego">El juego</a>
+        <a href="descargar.html">Descargar APK Android</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a class="btn small nav-play" href="aventuras.html">▶ Jugar</a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <section id="inicio" class="hero">
     <div class="hero-text">
       <p class="hello">👋 ¡Hola! Te presento a…</p>
-      <h1>Las Aventuras <small>de</small> Alba</h1>
+      <h1>Las Aventuras de Alba</h1>
       <p>Alba es una niña de <span data-age>8</span> años que vive en <b>Valencia</b> y estudia en el
         <b>colegio Sant Pere Apòstol de Real</b>. Le encanta pasear por su barrio, reír sin parar y,
         sobre todo, descubrir cosas nuevas.</p>
       <p>En cada aventura, Alba se pone un disfraz distinto y tiene que <b>superar retos respondiendo
         correctamente a las preguntas</b> de lo que aprende en el cole. ¿Te vienes con ella?</p>
-      <a class="btn play" href="aventuras.html">▶ JUGAR</a>
+      <p class="play-wrap"><a class="btn play" href="aventuras.html">▶ JUGAR</a></p>
     </div>
     <div class="hero-pic">
       <img class="hero-img" src="img/alba-calle.jpg" alt="Alba paseando por su barrio">
@@ -47,10 +50,10 @@
   <section id="juego" class="block">
     <h2>El juego</h2>
     <div class="features">
-      <div class="card feat"><span>🎭</span><b>Una aventura, un disfraz</b><p>En cada aventura Alba se convierte en un personaje nuevo: aprendiz de bruja, ¡y lo que está por venir!</p></div>
-      <div class="card feat"><span>📚</span><b>Lo que se ve en el cole</b><p>Preguntas de 3º de Primaria de la Comunitat Valenciana: Mates, Lengua, Valencià, Naturales, Sociales e English.</p></div>
-      <div class="card feat"><span>⭐</span><b>Estrellas y niveles</b><p>Cada nivel da hasta 3 estrellas y desbloquea el siguiente. ¡Iremos añadiendo niveles a lo largo del curso!</p></div>
-      <div class="card feat"><span>🗣️</span><b>Preguntas en voz alta</b><p>Todas las preguntas se pueden escuchar. El progreso se guarda en el dispositivo.</p></div>
+      <div class="card feat"><h4><span>🎭</span>Una aventura, un disfraz</h4><p>En cada aventura Alba se convierte en un personaje nuevo: aprendiz de bruja, ¡y lo que está por venir!</p></div>
+      <div class="card feat"><h4><span>📚</span>Lo que se ve en el cole</h4><p>Preguntas de 3º de Primaria de la Comunitat Valenciana: Mates, Lengua, Valencià, Naturales, Sociales e English.</p></div>
+      <div class="card feat"><h4><span>⭐</span>Estrellas y niveles</h4><p>Cada nivel da hasta 3 estrellas y desbloquea el siguiente. ¡Iremos añadiendo niveles a lo largo del curso!</p></div>
+      <div class="card feat"><h4><span>🗣️</span>Preguntas en voz alta</h4><p>Todas las preguntas se pueden escuchar. El progreso se guarda en el dispositivo.</p></div>
     </div>
     <h3>Aventuras disponibles</h3>
     <div id="games-info"></div>
