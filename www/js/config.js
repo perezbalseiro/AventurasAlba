@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.3.0',
+  version: '1.4.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -30,6 +30,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.4.0', date: '2026-12-07',
+    changes: [
+      'Nuevo logo de Alba en la pestaña del navegador y en el icono de la app de Android.',
+      'El Bosque de las Estrellas se ve entero en la tablet en horizontal, sin tener que desplazar la pantalla.'
+    ]
+  },
   {
     version: '1.3.0', date: '2026-12-07',
     changes: [
