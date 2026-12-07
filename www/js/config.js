@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.6.0',
+  version: '1.7.0',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -42,6 +42,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.7.0', date: '2026-12-07',
+    changes: [
+      '¡Dominio propio! Las Aventuras de Alba ahora están en aventurasalba.es.',
+      'Nueva APK que abre aventurasalba.es (hay que desinstalar la anterior e instalar esta).'
+    ]
+  },
   {
     version: '1.6.0', date: '2026-12-07',
     changes: [

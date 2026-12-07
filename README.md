@@ -1,7 +1,7 @@
 # Las Aventuras de Alba
 
 Portal de juegos educativos protagonizados por Alba, una niña de Valencia. En cada aventura lleva un disfraz distinto.
-Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proyectos/aventurasalba`) y en Android con la APK.
+Se juega en la web (https://aventurasalba.es, carpeta FTP `/proyectos/aventurasalba`) y en Android con la APK.
 
 ```
 www/                        ← se sube por FTP a /proyectos/aventurasalba
@@ -18,7 +18,7 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
 ## Web y app
 
 - **Web**: `index.html` es la landing; el botón JUGAR lleva a `aventuras.html`, el catálogo.
-- **APK**: abre directamente el catálogo online (`https://aventurasalba.perezbalseiro.com/aventuras.html?app`), y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
+- **APK**: abre directamente el catálogo online (`https://aventurasalba.es/aventuras.html?app`), y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
   que permite jugar con la copia que va dentro de la APK. La URL está en `capacitor.config.json`.
   El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 
