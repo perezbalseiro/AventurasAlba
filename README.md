@@ -1,67 +1,53 @@
-# Alba y el Bosque de las Estrellas
+# Las Aventuras de Alba
 
-Juego de preguntas para 3º de Primaria (Comunitat Valenciana) protagonizado por Alba.
-La Niebla del Olvido se ha tragado las Estrellas del Saber y Alba, con la ayuda de Lumi la luciérnaga,
-las recupera respondiendo preguntas en seis tierras mágicas:
+Portal de juegos educativos protagonizados por Alba, una pequeña aprendiz de bruja.
+Se juega en la web (`perezbalseiro.com/proyectos/game`) y en Android con la APK.
 
-| Tierra | Asignatura |
-|---|---|
-| La Montaña de los Números | Matemáticas |
-| El Río de las Palabras | Lengua castellana |
-| El Jardí de les Paraules | Valencià |
-| El Bosque Encantado | Ciencias Naturales |
-| El Mapa Mágico | Ciencias Sociales |
-| La Isla del Inglés | English |
+```
+www/                        ← todo lo que se sube al servidor
+├── index.html              ← portal: aventuras, descargar app, novedades, contacto
+├── js/config.js            ← AQUÍ se añaden aventuras, entradas del changelog y el correo de contacto
+├── descargas/              ← la APK (la pone GitHub Actions)
+└── aventuras/
+    └── estrellas/          ← 1ª aventura: «Alba y el Bosque de las Estrellas»
+```
 
-Cada nivel da de 0 a 3 estrellas (50 %, 70 % y 90 % de aciertos). Con al menos una estrella se
-desbloquea el siguiente nivel. El progreso se guarda en el propio dispositivo.
-Cada pregunta se puede escuchar en voz alta con el botón 🗣️.
+## Web y app
 
-## Añadir niveles
+- **Web**: muestra el portal completo (aventuras, descarga de la APK, novedades, contacto).
+- **APK**: abre el mismo portal en «modo app» y solo se ve el marco con las aventuras.
+  El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 
-Las preguntas están en `www/js/data/` (un fichero por asignatura). Para añadir un nivel,
-copia un bloque `{ title: ..., questions: [...] }` al final de la lista `levels`:
+Todas las rutas son relativas: funcionará igual cuando se apunte un dominio propio.
+No se indexa en buscadores (`robots.txt`, `noindex` y `X-Robots-Tag`).
+
+## Añadir una aventura nueva
+
+1. Crea la carpeta `www/aventuras/<nombre>/` con su `index.html` (puedes copiar `estrellas/` como base).
+2. Añádela a `AVENTURAS` en `www/js/config.js`.
+3. Añade una entrada en `CHANGELOG` y sube `SITE.version`.
+4. Añade sus ficheros a la lista de `www/sw.js` y sube su `VERSION`.
+
+## Añadir niveles a «El Bosque de las Estrellas»
+
+Las preguntas están en `www/aventuras/estrellas/js/data/` (un fichero por asignatura).
+Copia un bloque `{ title: ..., questions: [...] }` al final de `levels`:
 
 ```js
-{
-  title: 'Las fracciones',
-  questions: [
-    { q: '¿Cuánto es la mitad de 10?', options: ['5', '2', '10', '20'], tip: '10 : 2 = 5' },
-    // ...
-  ]
-}
+{ title: 'Las fracciones', questions: [
+  { q: '¿Cuánto es la mitad de 10?', options: ['5', '2', '10', '20'], tip: '10 : 2 = 5' },
+] }
 ```
 
-- **La primera opción es siempre la correcta**; el juego las desordena al mostrarlas.
-- `tip` es opcional: se muestra después de responder.
-- Para una asignatura nueva, crea otro fichero en `www/js/data/` y añádelo en `www/index.html`
-  (y en la lista de `www/sw.js`).
-- Tras publicar cambios, sube el número de `VERSION` en `www/sw.js`.
+La **primera opción es siempre la correcta** (el juego las baraja). `tip` es opcional.
 
-## Publicar en la web
+## Publicar
 
-Copia **el contenido de la carpeta `www/`** (incluido `.htaccess`) en `proyectos/game/` del servidor.
-Todas las rutas son relativas, así que funcionará igual cuando se apunte un dominio propio.
-Probar en local: `npm run serve` y abrir http://localhost:8080.
+Cada subida a GitHub ejecuta la acción **Construir APK y web**, que genera (pestaña *Actions* → *Artifacts*):
 
-El juego no se indexa en buscadores (`robots.txt`, etiqueta `noindex` y cabecera `X-Robots-Tag`).
+- `web-proyectos-game`: el contenido de `www/` **con la APK ya dentro de `descargas/`**. Se copia tal cual en `proyectos/game/`.
+- `AventurasAlba-apk`: la APK sola.
 
-## APK para Android
+Probar en local: `npm run serve` → http://localhost:8080 (y http://localhost:8080/?app para ver el modo app).
 
-Cada vez que se sube código a GitHub, la acción **Construir APK y web** genera:
-
-- `alba-apk`: el `app-debug.apk` para instalar en la tablet (activar «instalar apps de origen desconocido»).
-- `web-proyectos-game`: la carpeta `www/` lista para subir al servidor.
-
-Se descargan desde la pestaña **Actions** del repositorio → última ejecución → *Artifacts*.
-
-Para compilarla en tu ordenador (con Android Studio instalado):
-
-```bash
-npm install
-npm run android:init   # solo la primera vez
-npm run android:sync
-npm run android:open   # abre Android Studio → Build → Build APK
-```
-
-También se puede instalar como app sin APK: abriendo la web en Chrome de la tablet → menú → *Añadir a pantalla de inicio*.
+Compilar la APK en el ordenador (con Android Studio): `npm install && npm run android:init && npm run android:sync && npm run android:open`.

@@ -2,29 +2,91 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1446">
   <meta name="robots" content="noindex, nofollow">
-  <title>Alba y el Bosque de las Estrellas</title>
+  <title>Las Aventuras de Alba</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icon-192.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <script>
+    // Modo app (APK): solo se muestran las aventuras.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.has('app')) sessionStorage.setItem('alba-app', '1');
+      var isApp = !!(window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : true)) || sessionStorage.getItem('alba-app') === '1';
+      if (isApp) document.documentElement.classList.add('app');
+    })();
+  </script>
 </head>
 <body>
-  <div id="sky" aria-hidden="true"></div>
-  <main id="app"></main>
+  <div class="stars" aria-hidden="true"></div>
 
-  <!-- Motor del juego y personajes -->
-  <script src="js/characters.js"></script>
-  <script src="js/engine.js"></script>
-  <!-- Asignaturas: para añadir niveles, edita estos ficheros -->
-  <script src="js/data/matematicas.js"></script>
-  <script src="js/data/lengua.js"></script>
-  <script src="js/data/valencia.js"></script>
-  <script src="js/data/naturales.js"></script>
-  <script src="js/data/sociales.js"></script>
-  <script src="js/data/ingles.js"></script>
-  <script src="js/game.js"></script>
+  <header class="nav web-only">
+    <a class="brand" href="#inicio"><img src="aventuras/estrellas/img/alba-cara.jpg" alt=""> Las Aventuras de Alba</a>
+    <nav>
+      <a href="#aventuras">Aventuras</a>
+      <a href="#descargar">Descargar app</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero web-only">
+    <div class="hero-text">
+      <h1>Las Aventuras <small>de</small> Alba</h1>
+      <p>Alba es una pequeña aprendiz de bruja. Su magia es el saber: cada pregunta que responde bien
+        la ayuda a superar una nueva aventura. ¡Juega con ella y aprende lo que se ve en el cole!</p>
+      <a class="btn" href="#aventuras">¡A jugar!</a>
+    </div>
+    <img class="hero-img" src="aventuras/estrellas/img/alba.jpg" alt="Alba, la pequeña aprendiz de bruja">
+  </section>
+
+  <section id="aventuras" class="block">
+    <h2 class="app-title"><img class="app-only" src="aventuras/estrellas/img/alba-cara.jpg" alt=""> Aventuras</h2>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section id="descargar" class="block web-only">
+    <h2>Descargar la app</h2>
+    <div class="card download">
+      <div>
+        <p>Juega en la tablet o en el móvil Android con la app de <b>Las Aventuras de Alba</b>.</p>
+        <ol>
+          <li>Pulsa el botón y descarga el fichero <code>.apk</code>.</li>
+          <li>Ábrelo y, si te lo pide, permite «instalar aplicaciones de origen desconocido».</li>
+          <li>¡Listo! Encontrarás a Alba en la pantalla de inicio.</li>
+        </ol>
+        <p class="hint">¿iPhone o iPad? Abre esta web en Safari y pulsa «Compartir → Añadir a pantalla de inicio».</p>
+      </div>
+      <a class="btn big" id="apk-link" href="#" download>⬇ Descargar APK</a>
+    </div>
+  </section>
+
+  <section id="novedades" class="block web-only">
+    <h2>Novedades</h2>
+    <div id="changelog"></div>
+  </section>
+
+  <section id="contacto" class="block web-only">
+    <h2>Contacto</h2>
+    <div class="card">
+      <p>¿Tienes una idea para una aventura, has encontrado un error o quieres proponer preguntas? ¡Escribe al creador!</p>
+      <form id="contact-form">
+        <label>Tu nombre <input name="nombre" required maxlength="80"></label>
+        <label>Mensaje <textarea name="mensaje" rows="5" required maxlength="2000"></textarea></label>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <p class="hint" id="contact-note"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="web-only">
+    <p>Hecho con cariño para Alba · <span id="version"></span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/portal.js"></script>
 </body>
 </html>

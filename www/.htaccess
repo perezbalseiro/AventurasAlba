@@ -3,3 +3,4 @@
   Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
 AddType application/manifest+json .webmanifest
+AddType application/vnd.android.package-archive .apk

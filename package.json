@@ -1,8 +1,8 @@
 {
-  "name": "alba-bosque-estrellas",
+  "name": "aventuras-alba",
   "version": "1.0.0",
   "private": true,
-  "description": "Juego de preguntas de 3º de primaria protagonizado por Alba",
+  "description": "Portal de juegos educativos protagonizados por Alba",
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "android:init": "npx cap add android",

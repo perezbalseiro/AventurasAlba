@@ -1,0 +1,46 @@
+/* ============================================================
+   CONFIGURACIÓN DEL PORTAL «Las Aventuras de Alba»
+   Aquí se añaden aventuras nuevas y entradas del changelog.
+   ============================================================ */
+window.SITE = {
+  title: 'Las Aventuras de Alba',
+  version: '1.1.0',
+  // Correo de contacto del creador. Si se deja vacío, el formulario aparece desactivado.
+  contactEmail: '',
+  // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
+  apk: 'descargas/AventurasAlba.apk'
+};
+
+/* Aventuras publicadas. La primera de la lista es la más nueva si pones nueva: true. */
+window.AVENTURAS = [
+  {
+    id: 'estrellas',
+    title: 'Alba y el Bosque de las Estrellas',
+    desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
+    url: 'aventuras/estrellas/index.html',
+    image: 'aventuras/estrellas/img/alba.jpg',
+    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
+    nueva: true
+  }
+  // { id: 'otra', title: '...', desc: '...', url: 'aventuras/otra/index.html', image: '...', tags: [] },
+];
+
+/* Changelog: la entrada más reciente arriba. */
+window.CHANGELOG = [
+  {
+    version: '1.1.0', date: '2026-12-07',
+    changes: [
+      'Nuevo portal «Las Aventuras de Alba» con todas las aventuras en un solo sitio.',
+      'Alba tiene nueva imagen: ¡ahora es una pequeña aprendiz de bruja!',
+      'Sección de novedades, contacto y descarga de la app para Android.'
+    ]
+  },
+  {
+    version: '1.0.0', date: '2026-12-07',
+    changes: [
+      'Primera aventura: «Alba y el Bosque de las Estrellas».',
+      '6 tierras mágicas, 13 niveles y 104 preguntas de 3º de Primaria.',
+      'Preguntas leídas en voz alta y progreso guardado en el dispositivo.'
+    ]
+  }
+];

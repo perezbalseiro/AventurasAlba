@@ -85,6 +85,7 @@
         <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
         <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
         ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
+        <a class="btn ghost small" href="../../index.html">⟵ Todas las aventuras</a>
       </section>`, 'screen-title');
     if (bday) confetti();
     on('#play', () => { sfx.tap(); save.seenStory ? mapScreen() : storyScreen(0); });
@@ -286,7 +287,7 @@
 
   // ---------- Arranque ----------
   if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('../../sw.js').catch(() => {});
   }
   titleScreen();
 })();

@@ -1,12 +1,14 @@
-/* Permite jugar sin conexión una vez cargado. Cambia VERSION al publicar cambios. */
-const VERSION = 'alba-v2';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/characters.js', 'js/engine.js', 'js/game.js',
-  'js/data/matematicas.js', 'js/data/lengua.js', 'js/data/valencia.js', 'js/data/naturales.js',
-  'js/data/sociales.js', 'js/data/ingles.js', 'img/icon.svg', 'img/alba.jpg', 'img/alba-cara.jpg', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest'];
+/* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
+const VERSION = 'aventuras-alba-v3';
+const G = 'aventuras/estrellas/';
+const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest',
+  G, G + 'index.html', G + 'css/style.css', G + 'js/characters.js', G + 'js/engine.js', G + 'js/game.js',
+  G + 'js/data/matematicas.js', G + 'js/data/lengua.js', G + 'js/data/valencia.js', G + 'js/data/naturales.js',
+  G + 'js/data/sociales.js', G + 'js/data/ingles.js', G + 'img/alba.jpg', G + 'img/alba-cara.jpg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-// Red primero (para recibir niveles nuevos), caché si no hay conexión
+// Red primero (para recibir novedades), caché si no hay conexión. Las descargas (APK) no se cachean.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || e.request.url.includes('/descargas/')) return;
   e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
 });
