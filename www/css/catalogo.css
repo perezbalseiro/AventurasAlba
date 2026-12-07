@@ -39,3 +39,7 @@ h1 { flex: 1; margin: 0; font-size: clamp(1.4rem, 5.5vh, 2.6rem); color: var(--g
 /* Vertical: tarjetas un poco más pequeñas */
 @media (orientation: portrait) { .tile { height: min(60vh, 110vw); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.tap-hint { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 30; background: rgba(0,0,0,.55); color: #fff;
+  padding: 1.2vh 2.4vw; border-radius: 999px; font-weight: 800; font-size: clamp(.9rem, 2.6vh, 1.3rem); white-space: nowrap; animation: hintpulse 1.6s ease-in-out infinite; }
+@keyframes hintpulse { 50% { opacity: .6; } }

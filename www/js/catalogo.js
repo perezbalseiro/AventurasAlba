@@ -21,6 +21,13 @@
     </a>`;
   }).join('') + `<div class="tile soon" style="animation-delay:${AVENTURAS.length * 0.12}s"><span class="q">?</span><span class="label"><b>Próximamente</b></span></div>`;
 
+  // Aviso de pantalla completa en tablet (desaparece al tocar)
+  const hint = document.getElementById('tap-hint');
+  if (hint && window.albaFullscreen && !document.fullscreenElement) {
+    hint.hidden = false;
+    document.addEventListener('pointerup', () => { hint.hidden = true; }, { once: true });
+  }
+
   if (total) { const el = document.getElementById('stars-total'); el.textContent = '★ ' + total; el.hidden = false; }
 
   // Cielo

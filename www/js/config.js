@@ -37,7 +37,8 @@ window.CHANGELOG = [
       'El Bosque de las Estrellas se ve entero en la tablet en horizontal, sin tener que desplazar la pantalla.',
       'La descarga de la app de Android tiene su propia página, en el menú.',
       'Menú compacto en el móvil (☰) y portada más ordenada.',
-      'El Bosque de las Estrellas recupera su diseño original, con tamaños ajustados para verse sin desplazar la pantalla.'
+      'El Bosque de las Estrellas recupera su diseño original, con tamaños ajustados para verse sin desplazar la pantalla.',
+      'En la tablet, las aventuras se abren a pantalla completa al tocar la pantalla.'
     ]
   },
   {
