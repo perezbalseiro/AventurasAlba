@@ -112,7 +112,3 @@ dl dt { font-weight: 900; color: var(--terra-d); margin-top: 14px; }
 dl dd { margin: 4px 0 0; }
 .fl-tip { background: #fdebd8; padding: 10px 14px; border-radius: 12px; }
 
-.nav-android { display: inline-flex; align-items: center; gap: 6px; }
-.android { width: 22px; height: 22px; flex: none; }
-.android.big { width: 44px; height: 44px; }
-.h-android { display: flex; align-items: center; gap: 12px; }
