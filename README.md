@@ -5,7 +5,9 @@ Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proye
 
 ```
 www/                        ← se sube por FTP a /proyectos/aventurasalba
-├── index.html              ← landing (solo web): info del juego, botón JUGAR, descargar app, novedades, contacto
+├── index.html              ← landing (solo web): info del juego, botón JUGAR, descargar app
+├── changelog.html          ← changelog (se rellena desde js/config.js)
+├── contacto.html           ← formulario de contacto
 ├── juegos.html             ← catálogo de juegos (lo que abre la APK), para tablet en horizontal
 ├── contacto.php            ← envía el formulario de contacto por correo
 ├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog

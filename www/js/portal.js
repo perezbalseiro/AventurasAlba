@@ -5,7 +5,7 @@
   const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
   // Información de las aventuras (el catálogo para jugar está en juegos.html)
-  $('games-info').innerHTML = AVENTURAS.map(a => `
+  if ($('games-info')) $('games-info').innerHTML = AVENTURAS.map(a => `
     <article class="card ginfo">
       <img src="${esc(a.image)}" alt="" loading="lazy">
       <div>
@@ -16,7 +16,7 @@
     </article>`).join('');
 
   // Changelog
-  $('changelog').innerHTML = CHANGELOG.map(v => `
+  if ($('changelog')) $('changelog').innerHTML = CHANGELOG.map(v => `
     <article class="card log">
       <header><b>v${esc(v.version)}</b><time datetime="${esc(v.date)}">${fmt(v.date)}</time></header>
       <ul>${v.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -24,11 +24,11 @@
   $('version').textContent = 'versión ' + SITE.version;
 
   // Descarga APK
-  $('apk-link').href = SITE.apk;
+  if ($('apk-link')) $('apk-link').href = SITE.apk;
 
   // Contacto: se envía a contacto.php (el correo del creador no aparece en la web)
   const form = $('contact-form'), note = $('contact-note');
-  form.addEventListener('submit', async e => {
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button');
     btn.disabled = true; note.textContent = 'Enviando…'; note.className = 'hint';

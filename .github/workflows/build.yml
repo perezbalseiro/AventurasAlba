@@ -68,4 +68,4 @@ jobs:
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
           DEST=/proyectos/aventurasalba
           echo "== Publicando en $DEST =="
-          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; echo "== /proyectos =="; cls -1 /proyectos; bye"
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"

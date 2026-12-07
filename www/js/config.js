@@ -36,7 +36,8 @@ window.CHANGELOG = [
       '¡Nueva dirección! Las Aventuras de Alba ahora están en aventurasalba.perezbalseiro.com.',
       'La app de Android carga las aventuras desde internet: las nuevas aparecerán sin reinstalarla.',
       'Sin conexión, la app permite seguir jugando a las aventuras que lleva dentro.',
-      'Nuevo catálogo de juegos pensado para la tablet en horizontal, con un gran botón de jugar.'
+      'Nuevo catálogo de juegos pensado para la tablet en horizontal, con un gran botón de jugar.',
+      'Changelog y Contacto pasan a tener su propia página.'
     ]
   },
   {

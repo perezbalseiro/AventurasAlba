@@ -78,3 +78,6 @@ h3 { color: var(--gold); font-size: 1.4rem; }
 label small { font-weight: 400; color: #6a6290; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .hint.ok { color: #2e7d32; font-weight: 700; } .hint.err { color: #c62828; font-weight: 700; }
+
+.page { min-height: calc(100vh - 190px); }
+.page > p { font-size: 1.1rem; }
