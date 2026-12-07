@@ -67,5 +67,8 @@ jobs:
           echo "== Raíz del FTP =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
           DEST=/proyectos/AventurasAlba
+          # Limpieza puntual (pedida por Jorge): borrar la copia antigua publicada dentro de /www
+          echo "== Borrando la copia antigua /www/proyectos/AventurasAlba =="
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; rm -r -f /www/proyectos/AventurasAlba; cls -1 /www/proyectos; bye" || true
           echo "== Publicando en $DEST =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
