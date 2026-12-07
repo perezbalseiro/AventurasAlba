@@ -5,7 +5,8 @@ Se juega en la web (https://aventurasalba.perezbalseiro.com, carpeta FTP `/proye
 
 ```
 www/                        ← se sube por FTP a /proyectos/AventurasAlba
-├── index.html              ← landing: aventuras, descargar app, novedades, contacto
+├── index.html              ← landing (solo web): info del juego, botón JUGAR, descargar app, novedades, contacto
+├── juegos.html             ← catálogo de juegos (lo que abre la APK), para tablet en horizontal
 ├── contacto.php            ← envía el formulario de contacto por correo
 ├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog
 ├── descargas/              ← la APK (la pone GitHub Actions)
@@ -14,9 +15,8 @@ www/                        ← se sube por FTP a /proyectos/AventurasAlba
 
 ## Web y app
 
-- **Web**: muestra el portal completo (aventuras, descarga de la APK, novedades, contacto).
-- **APK**: abre el portal online (`https://aventurasalba.perezbalseiro.com/?app`) en «modo app»: solo se ve el marco
-  con las aventuras, y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
+- **Web**: `index.html` es la landing; el botón JUGAR lleva a `juegos.html`, el catálogo.
+- **APK**: abre directamente el catálogo online (`https://aventurasalba.perezbalseiro.com/juegos.html?app`), y las aventuras nuevas aparecen sin reinstalar la app. Sin internet muestra `offline.html`,
   que permite jugar con la copia que va dentro de la APK. La URL está en `capacitor.config.json`.
   El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 

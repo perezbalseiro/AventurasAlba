@@ -19,6 +19,9 @@ window.AVENTURAS = [
     desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
     url: 'BosqueDeLasEstrellas/index.html',
     image: 'BosqueDeLasEstrellas/img/alba.jpg',
+    short: 'El Bosque de las Estrellas',      // título corto para el catálogo
+    color: '#7c4dff',                         // brillo de la tarjeta en el catálogo
+    progressKey: 'alba-estrellas-v1',         // para mostrar las estrellas conseguidas
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: true
   }
@@ -32,11 +35,12 @@ window.CHANGELOG = [
     changes: [
       '¡Nueva dirección! Las Aventuras de Alba ahora están en aventurasalba.perezbalseiro.com.',
       'La app de Android carga las aventuras desde internet: las nuevas aparecerán sin reinstalarla.',
-      'Sin conexión, la app permite seguir jugando a las aventuras que lleva dentro.'
+      'Sin conexión, la app permite seguir jugando a las aventuras que lleva dentro.',
+      'Nuevo catálogo de juegos pensado para la tablet en horizontal, con un gran botón de jugar.'
     ]
   },
   {
-    version: '1.2.0', date: '2026-12-07',
+    version: '1.1.0', date: '2026-12-07',
     changes: [
       'Nuevo portal «Las Aventuras de Alba» con todas las aventuras en un solo sitio.',
       'Alba tiene nueva imagen: ¡ahora es una pequeña aprendiz de bruja!',

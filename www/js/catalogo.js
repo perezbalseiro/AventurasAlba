@@ -1,0 +1,38 @@
+/* Catálogo de juegos: la pantalla que se ve en la APK. Pensada para tablet en horizontal. */
+(function () {
+  'use strict';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Estrellas conseguidas en cada aventura (si la aventura guarda progreso con su clave)
+  function stars(a) {
+    if (!a.progressKey) return null;
+    try { const s = JSON.parse(localStorage.getItem(a.progressKey)) || {}; return Object.values(s.stars || {}).reduce((t, n) => t + n, 0); }
+    catch (e) { return null; }
+  }
+
+  let total = 0;
+  document.getElementById('shelf').innerHTML = AVENTURAS.map((a, i) => {
+    const st = stars(a); if (st) total += st;
+    return `<a class="tile" href="${esc(a.url)}" style="--c:${esc(a.color || '#7c4dff')};animation-delay:${i * 0.12}s">
+      <img src="${esc(a.cover || a.image)}" alt="">
+      ${a.nueva ? '<span class="badge">¡Nueva!</span>' : ''}
+      ${st ? `<span class="got">★ ${st}</span>` : ''}
+      <span class="label"><b>${esc(a.short || a.title)}</b><span class="play">▶</span></span>
+    </a>`;
+  }).join('') + `<div class="tile soon" style="animation-delay:${AVENTURAS.length * 0.12}s"><span class="q">?</span><span class="label"><b>Próximamente</b></span></div>`;
+
+  if (total) { const el = document.getElementById('stars-total'); el.textContent = '★ ' + total; el.hidden = false; }
+
+  // Cielo
+  const sky = document.querySelector('.sky');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('i');
+    s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    sky.appendChild(s);
+  }
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();

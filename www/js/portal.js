@@ -4,18 +4,16 @@
   const $ = id => document.getElementById(id);
   const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  // Aventuras
-  $('games').innerHTML = AVENTURAS.map(a => `
-    <a class="game" href="${esc(a.url)}">
-      <span class="pic"><img src="${esc(a.image)}" alt="" loading="lazy">${a.nueva ? '<span class="new">¡Nueva!</span>' : ''}</span>
-      <span class="info">
-        <b>${esc(a.title)}</b>
-        <span>${esc(a.desc)}</span>
+  // Información de las aventuras (el catálogo para jugar está en juegos.html)
+  $('games-info').innerHTML = AVENTURAS.map(a => `
+    <article class="card ginfo">
+      <img src="${esc(a.image)}" alt="" loading="lazy">
+      <div>
+        <b>${esc(a.title)}</b>${a.nueva ? ' <span class="new">¡Nueva!</span>' : ''}
+        <p>${esc(a.desc)}</p>
         <span class="tags">${(a.tags || []).map(t => `<i>${esc(t)}</i>`).join('')}</span>
-        <span class="btn small">Jugar ▶</span>
-      </span>
-    </a>`).join('') + `
-    <div class="game soon"><span class="info"><b>Próximamente…</b><span>Alba ya está preparando su caldero para la siguiente aventura.</span></span></div>`;
+      </div>
+    </article>`).join('');
 
   // Changelog
   $('changelog').innerHTML = CHANGELOG.map(v => `

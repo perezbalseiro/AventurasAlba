@@ -2,7 +2,7 @@
   "name": "Las Aventuras de Alba",
   "short_name": "Alba",
   "lang": "es",
-  "start_url": "./",
+  "start_url": "juegos.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
