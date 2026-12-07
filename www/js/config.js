@@ -51,7 +51,9 @@ window.CHANGELOG = [
       'Catálogo de aventuras: caben 4 tarjetas a la vez y, si hay más, se deslizan con flechas a los lados.',
       'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.',
       'Nuevo logo con la cara de Alba rubia: en la web, en la pestaña del navegador y en el icono de la app.',
-      'Las aventuras se juegan siempre en horizontal, aunque se ponga la tablet o el móvil en vertical (nueva APK).'
+      'Las aventuras se juegan siempre en horizontal, aunque se ponga la tablet o el móvil en vertical (nueva APK).',
+      'Bosque de las Estrellas: nueva portada e historia con Alba a la izquierda, y botón para saltar la historia.',
+      'Bosque de las Estrellas: las 6 tierras se ven del mismo tamaño y cada una tiene 4 bloques de 10 preguntas (240 en total).'
     ]
   },
   {
@@ -61,7 +63,7 @@ window.CHANGELOG = [
       'Página principal que presenta a Alba, una niña de Montroi que estudia en el colegio Sant Pere Apòstol de Real, con un gran botón de JUGAR.',
       'Catálogo «Aventuras» pensado para la tablet en horizontal, muy visual y sin desplazar la pantalla.',
       'Primera aventura: «Alba y el Bosque de las Estrellas», con Alba disfrazada de pequeña bruja.',
-      '6 tierras mágicas (Mates, Lengua, Valencià, Naturales, Sociales y English), 13 niveles y 104 preguntas de 3º de Primaria.',
+      '6 tierras mágicas (Mates, Lengua, Valencià, Naturales, Sociales y English), 4 bloques de 10 preguntas en cada tierra: 240 preguntas de 3º de Primaria.',
       'Preguntas leídas en voz alta, estrellas por nivel y progreso guardado en el dispositivo.',
       'Segunda aventura: «Canta con Alba», con 9 canciones hechas para Alba y su letra en modo karaoke.',
       'Página de Canciones en la web, con reproductor (anterior, pausa y siguiente) y letra sincronizada.',

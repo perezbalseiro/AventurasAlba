@@ -79,13 +79,15 @@
     drawSky();
     const bday = isBirthday();
     render(`
-      <section class="title">
-        ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
-        <div class="hero-big">${albaSVG(bday ? 'cheer' : 'happy', true)}</div>
-        <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
-        <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
-        ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
-        <a class="btn ghost small" href="../aventuras.html">⟵ Todas las aventuras</a>
+      <section class="title split">
+        <div class="side"><div class="hero-big">${albaSVG(bday ? 'cheer' : 'happy', true)}</div></div>
+        <div class="main">
+          ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
+          <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
+          <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
+          ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
+          <a class="btn ghost all" href="../aventuras.html">⟵ Todas las aventuras</a>
+        </div>
       </section>`, 'screen-title');
     if (bday) confetti();
     on('#play', () => { sfx.tap(); save.seenStory ? mapScreen() : storyScreen(0); });
@@ -102,20 +104,26 @@
   function storyScreen(i) {
     const p = STORY[i], last = i === STORY.length - 1;
     render(`
-      <section class="story">
-        <div class="scene">
-          <div class="hero-mid">${albaSVG(p.mood, true)}</div>
-          ${p.lumi ? `<div class="lumi-wrap">${lumiSVG()}</div>` : ''}
+      <section class="story split">
+        <div class="side">
+          <div class="scene">
+            <div class="hero-mid">${albaSVG(p.mood, true)}</div>
+            ${p.lumi ? `<div class="lumi-wrap">${lumiSVG()}</div>` : ''}
+          </div>
         </div>
-        <div class="bubble"><p>${esc(p.text)}</p></div>
-        <div class="row">
-          ${i > 0 ? '<button class="btn ghost" id="prev">◀</button>' : ''}
-          <button class="btn ${last ? 'big' : ''}" id="next">${last ? '¡Sí, vamos!' : 'Seguir ▶'}</button>
+        <div class="main">
+          <div class="bubble"><p>${esc(p.text)}</p></div>
+          <div class="row">
+            ${i > 0 ? '<button class="btn ghost" id="prev">◀</button>' : ''}
+            <button class="btn ${last ? 'big' : ''}" id="next">${last ? '¡Sí, vamos!' : 'Seguir ▶'}</button>
+          </div>
+          <div class="pager">${STORY.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
+          ${last ? '' : '<button class="btn ghost skip" id="skip">Saltar la historia ⏭</button>'}
         </div>
-        <div class="pager">${STORY.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
       </section>`, 'screen-story');
     on('#prev', () => storyScreen(i - 1));
     on('#next', () => { sfx.tap(); if (last) { save.seenStory = true; persist(); mapScreen(); } else storyScreen(i + 1); });
+    on('#skip', () => { sfx.tap(); save.seenStory = true; persist(); mapScreen(); });
   }
 
   function header(back) {
