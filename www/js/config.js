@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.0.0',
+  version: '1.0.1',
   // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
   contactUrl: 'contacto.php',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
@@ -13,6 +13,18 @@ window.SITE = {
 
 /* Aventuras publicadas. La primera de la lista es la más nueva si pones nueva: true. */
 window.AVENTURAS = [
+  {
+    id: 'canciones',
+    title: 'Canta con Alba',
+    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto y una nana para dormir. Toca una portada y canta con la letra en modo karaoke.',
+    url: 'cantar.html',
+    image: 'img/alba-cantando.jpg',
+    short: 'Canta con Alba',
+    color: '#f06292',
+    notes: true,                              // notas musicales flotando en la tarjeta
+    tags: ['Música', '9 canciones', 'Karaoke'],
+    nueva: true
+  },
   {
     id: 'estrellas',
     title: 'Alba y el Bosque de las Estrellas',
@@ -24,18 +36,6 @@ window.AVENTURAS = [
     progressKey: 'alba-estrellas-v1',         // para mostrar las estrellas conseguidas
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: false
-  },
-  {
-    id: 'canciones',
-    title: 'Canta con Alba',
-    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto y una nana para dormir. Toca una portada y canta con la letra en modo karaoke.',
-    url: 'cantar.html',
-    image: 'img/alba-calle.jpg',
-    short: 'Canta con Alba',
-    color: '#f06292',
-    notes: true,                              // notas musicales flotando en la tarjeta
-    tags: ['Música', '9 canciones', 'Karaoke'],
-    nueva: true
   }
   // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/index.html', image: '...', tags: [] },
 ];
@@ -43,10 +43,20 @@ window.AVENTURAS = [
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
   {
+    version: '1.0.1', date: '2026-12-08',
+    changes: [
+      'Nueva foto de Alba en la portada.',
+      'Alba vive en Montroi.',
+      '«Canta con Alba» pasa a ser la primera aventura y estrena imagen: ¡Alba cantando en un karaoke!',
+      'Catálogo de aventuras: caben 4 tarjetas a la vez y, si hay más, se deslizan con flechas a los lados.',
+      'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.'
+    ]
+  },
+  {
     version: '1.0.0', date: '2026-12-07',
     changes: [
       'Web propia en aventurasalba.es, con conexión segura (HTTPS).',
-      'Página principal que presenta a Alba, una niña de Valencia que estudia en el colegio Sant Pere Apòstol de Real, con un gran botón de JUGAR.',
+      'Página principal que presenta a Alba, una niña de Montroi que estudia en el colegio Sant Pere Apòstol de Real, con un gran botón de JUGAR.',
       'Catálogo «Aventuras» pensado para la tablet en horizontal, muy visual y sin desplazar la pantalla.',
       'Primera aventura: «Alba y el Bosque de las Estrellas», con Alba disfrazada de pequeña bruja.',
       '6 tierras mágicas (Mates, Lengua, Valencià, Naturales, Sociales y English), 13 niveles y 104 preguntas de 3º de Primaria.',

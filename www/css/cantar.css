@@ -36,3 +36,4 @@
 .karaoke-view .lyrics .ly.on span { text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
 .karaoke-view .ly-copy { position: absolute; right: 2vw; top: 0; background: var(--gold); color: var(--ink); }
 @media (orientation: portrait) { .karaoke-view { min-height: 60vh; } }
+.cantar .home { font-size: clamp(1.4rem, 4.2vh, 2.1rem); font-weight: 900; }

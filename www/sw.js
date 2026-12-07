@@ -1,7 +1,7 @@
 /* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'aventuras-alba-v21';
+const VERSION = 'aventuras-alba-v22';
 const G = 'BosqueDeLasEstrellas/';
-const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'aventuras.html', 'changelog.html', 'contacto.html', 'descargar.html', 'canciones.html', 'cantar.html', 'css/reproductor.css', 'css/cantar.css', 'js/canciones.js', 'js/reproductor.js', 'js/letras.js', 'css/catalogo.css', 'js/catalogo.js', 'js/fullscreen.js', 'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/barrio.svg', 'favicon.ico', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png', 'manifest.webmanifest', 'offline.html',
+const FILES = ['./', 'index.html', 'css/portal.css', 'js/config.js', 'js/portal.js', 'aventuras.html', 'changelog.html', 'contacto.html', 'descargar.html', 'canciones.html', 'cantar.html', 'css/reproductor.css', 'css/cantar.css', 'js/canciones.js', 'js/reproductor.js', 'js/letras.js', 'css/catalogo.css', 'js/catalogo.js', 'js/fullscreen.js', 'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/alba-cantando.jpg', 'img/barrio.svg', 'favicon.ico', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png', 'manifest.webmanifest', 'offline.html',
   G, G + 'index.html', G + 'css/style.css', G + 'js/characters.js', G + 'js/engine.js', G + 'js/game.js',
   G + 'js/data/matematicas.js', G + 'js/data/lengua.js', G + 'js/data/valencia.js', G + 'js/data/naturales.js',
   G + 'js/data/sociales.js', G + 'js/data/ingles.js', G + 'img/alba.jpg', G + 'img/alba-cara.jpg'];
