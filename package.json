@@ -1,0 +1,19 @@
+{
+  "name": "alba-bosque-estrellas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de preguntas de 3º de primaria protagonizado por Alba",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}

@@ -1,0 +1,5 @@
+# Evita que buscadores indexen el juego
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+AddType application/manifest+json .webmanifest

@@ -1,0 +1,6 @@
+{
+  "appId": "com.perezbalseiro.alba",
+  "appName": "Alba y las Estrellas",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1b1446" }
+}
