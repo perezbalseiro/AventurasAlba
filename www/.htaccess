@@ -11,6 +11,10 @@
 # Evita que buscadores indexen el juego
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
+  # Que el navegador (y la app) pregunte siempre si hay versión nueva antes de usar lo guardado
+  <FilesMatch "\.(html|js|css|webmanifest|json|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 AddType application/manifest+json .webmanifest
 AddType application/vnd.android.package-archive .apk
