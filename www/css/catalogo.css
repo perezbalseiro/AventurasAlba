@@ -60,3 +60,10 @@ h1 { flex: 1; margin: 0; line-height: 1; font-size: clamp(1.3rem, min(7.2vh, 6vw
 .arrow.prev { left: 1.2vw; } .arrow.next { right: 1.2vw; }
 .arrow[hidden] { display: grid; opacity: 0; pointer-events: none; }
 .arrow:active { background: rgba(255,255,255,.28); }
+
+/* Botón «Salir» de la app */
+.exit { flex: none; display: flex; align-items: center; gap: 1vh; height: 7.5vh; min-height: 44px; padding: 0 2.6vh 0 2vh; border: 3px solid var(--gold); border-radius: 999px;
+  background: rgba(0,0,0,.25); color: var(--gold); font: 900 clamp(1rem, 3.6vh, 1.6rem) "Nunito", "Trebuchet MS", system-ui, sans-serif; cursor: pointer; }
+.exit svg { width: 4.2vh; height: 4.2vh; min-width: 22px; min-height: 22px; fill: currentColor; }
+.exit[hidden] { display: none; }
+.exit:active { transform: scale(.95); }

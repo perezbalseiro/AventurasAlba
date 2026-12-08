@@ -3,6 +3,7 @@ package com.perezbalseiro.aventurasalba;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -21,6 +22,11 @@ public class MainActivity extends BridgeActivity {
             getWindow().setAttributes(lp);
         }
         hideSystemBars();
+        // Botón «Salir» del catálogo: la web llama a AlbaApp.exit()
+        getBridge().getWebView().addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void exit() { runOnUiThread(() -> finishAndRemoveTask()); }
+        }, "AlbaApp");
     }
 
     @Override

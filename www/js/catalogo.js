@@ -33,6 +33,16 @@
   prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
   shelf.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows); arrows();
 
+  // Botón «Salir» (solo en la app de Android, que expone AlbaApp.exit)
+  const exitBtn = document.getElementById('exit');
+  const appExit = () => {
+    if (window.AlbaApp && AlbaApp.exit) return () => AlbaApp.exit();
+    const P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App;
+    return P && P.exitApp ? () => P.exitApp() : null;
+  };
+  const doExit = appExit();
+  if (exitBtn && doExit) { exitBtn.hidden = false; exitBtn.addEventListener('click', doExit); }
+
   // Aviso de pantalla completa en tablet (desaparece al tocar)
   const hint = document.getElementById('tap-hint');
   if (hint && window.albaFullscreen && !document.fullscreenElement) {
