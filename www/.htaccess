@@ -11,11 +11,11 @@
   # 1) Las direcciones antiguas con .html redirigen a la limpia (conserva ?app de la APK)
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)index\.html[?\s]
-  RewriteRule ^ /%1 [R=301,L,NE]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteCond %{REQUEST_URI} !^/offline\.html$
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
-  RewriteRule ^ /%1 [R=301,L,NE]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
   # 2) La dirección limpia sirve el fichero .html o .php que corresponda
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
