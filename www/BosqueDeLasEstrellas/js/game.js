@@ -231,8 +231,8 @@
       const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Fantástico!', '¡Eso es!', '¡Bravo, Alba!', '¡Perfecto!'];
       const fb = document.getElementById('feedback');
       fb.innerHTML = `<div class="fb ${good ? 'good' : 'bad'}">
-          <b>${good ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : '¡Casi! La respuesta era: ' + esc(q.shuffled[correctIdx].t)}</b>
-          ${q.tip ? `<span>💡 ${esc(q.tip)}</span>` : ''}
+          <div class="txt"><b>${good ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : '¡Casi! La respuesta era: ' + esc(q.shuffled[correctIdx].t)}</b>
+          ${q.tip ? `<span>💡 ${esc(q.tip)}</span>` : ''}</div>
           <button class="btn" id="go">${n + 1 < qs.length ? 'Siguiente ▶' : 'Ver resultado'}</button>
         </div>`;
       on('#go', () => { n++; n < qs.length ? show() : finish(); });
