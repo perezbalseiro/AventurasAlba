@@ -130,8 +130,8 @@
 
   function header(back) {
     return `<header class="top">
-      ${back ? `<button class="icon" id="back" aria-label="Volver">◀</button>` : `<button class="icon" id="home" aria-label="Inicio">🏠</button>`}
-      <div class="me">${albaSVG('happy')}<b>${HERO.name}</b></div>
+      ${back ? `<button class="icon nav" id="back" aria-label="Volver">←</button>` : `<button class="icon nav" id="home" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.5 11.1a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.3v-5.6h4v5.6h4.3a1 1 0 0 0 1-1v-8.2l.9.8a1 1 0 0 0 1.3-1.5z"/></svg></button>`}
+      <div class="me">${albaSVG('happy')}<b>Alba y el Bosque de las Estrellas</b></div>
       <div class="score">★ ${totalStars()} <small>/ ${maxStars()}</small></div>
       <button class="icon" id="snd" aria-label="Sonido">${save.sound ? '🔊' : '🔇'}</button>
     </header>`;

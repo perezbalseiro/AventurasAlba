@@ -236,3 +236,14 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .split .title-btns .btn { margin: 0; display: flex; align-items: center; justify-content: center; min-width: min(15em, 26vw); }
 .split .title-btns .btn.ghost { box-shadow: 0 5px 0 rgba(255,255,255,.18); }
 .split .btn.all { margin-top: 4vh; }
+
+/* Cabecera con el mismo estilo que «Canta con Alba», en los colores del Bosque */
+.top .icon.nav { width: max(44px, 7.5vh); height: max(44px, 7.5vh); display: grid; place-items: center; background: var(--gold); color: var(--ink);
+  border: 3px solid var(--gold); box-shadow: 0 4px 0 #c9a227, 0 0 20px rgba(255,213,79,.5); font-size: clamp(1.3rem, 4vh, 2rem); font-weight: 900; }
+.top .icon.nav svg { width: 58%; height: 58%; fill: currentColor; }
+.top .icon.nav:active { transform: scale(.93); }
+.top .me { gap: 1.6vh; }
+.top .me .alba { width: max(44px, 7.5vh); height: max(44px, 7.5vh); border: 3px solid var(--gold); box-shadow: 0 0 0 3px var(--bg2), 0 0 20px rgba(255,213,79,.5); }
+.top .me b { color: var(--gold); font-size: clamp(1.2rem, 4.2vh, 2rem); text-shadow: 0 2px 0 #6b4c00, 0 0 14px rgba(255,213,79,.35); }
+.top .me b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .top .me { min-width: 0; }
+.top { container-type: inline-size; } .top .me b { font-size: clamp(1rem, min(4.2vh, 3cqi), 2rem); }
