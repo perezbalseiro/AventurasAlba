@@ -41,7 +41,7 @@ jobs:
           # Firma fija: así la APK nueva se instala encima de la anterior sin desinstalar
           mkdir -p ~/.android && cp android-extra/debug.keystore ~/.android/debug.keystore
           # Icono (logo de Alba) y pantalla de carga desde assets/
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#ffd8a8' --splashBackgroundColor '#ffd8a8'
           # Las canciones se escuchan desde la web: no se meten en la APK
           mv www/canciones /tmp/canciones
           npx cap sync android

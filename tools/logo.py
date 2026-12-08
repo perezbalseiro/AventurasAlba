@@ -33,3 +33,15 @@ circle(1024, inner=681/1024).save('assets/icon-foreground.png', optimize=True)
 sp = Image.new('RGB', (2732, 2732), (255, 216, 168))
 c = circle(896); sp.paste(c, (918, 918), c)
 sp.save('assets/splash.png', optimize=True); sp.save('assets/splash-dark.png', optimize=True)
+
+# Icono de la APK (icono adaptativo de Android): la cara LLENA todo el icono y el propio
+# Android le da la forma (redondeada, círculo...). Recorte más amplio para que la cara
+# quede dentro de la zona segura central (66 de 108 dp) sin verse diminuta.
+S2 = 560
+wide = SRC.crop((CX - S2//2, CY - S2//2 + 20, CX + S2//2, CY + S2//2 + 20)).resize((1024, 1024), Image.LANCZOS)
+wide.convert('RGBA').save('assets/icon-foreground.png', optimize=True)
+Image.new('RGBA', (1024, 1024), (255, 216, 168, 255)).save('assets/icon-background.png', optimize=True)
+# Icono clásico (móviles antiguos): cuadrado con esquinas redondeadas y la cara a sangre
+m = Image.new('L', (4096, 4096), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 4095, 4095), radius=900, fill=255)
+legacy = Image.new('RGBA', (4096, 4096), (0, 0, 0, 0)); legacy.paste(wide.resize((4096, 4096), Image.LANCZOS), (0, 0), m)
+legacy.resize((1024, 1024), Image.LANCZOS).save('assets/icon-only.png', optimize=True)

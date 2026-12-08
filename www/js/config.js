@@ -54,6 +54,7 @@ window.CHANGELOG = [
       'Sin conexión se sigue jugando: el récord se sube al volver internet.',
       'El botón de la portada del Bosque ahora pone «Salir».',
       'Direcciones más limpias, sin .html (las antiguas siguen funcionando).',
+      'Nuevo icono de la app: la cara de Alba llena todo el icono, con las esquinas redondeadas (nueva APK).',
       'La app avisa cuando hay una versión nueva y tiene un botón para actualizarla (nueva APK; esta última vez hay que desinstalar la anterior).'
     ]
   },
