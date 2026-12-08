@@ -78,3 +78,11 @@ h1 { flex: 1; margin: 0; line-height: 1; font-size: clamp(1.3rem, min(7.2vh, 6vw
 .update-btns button { font: inherit; font-weight: 900; border: 0; border-radius: 999px; padding: 1.8vh 34px; font-size: min(1.3rem, 3.6vh); cursor: pointer; }
 .btn-upd { background: var(--gold); color: #2b2250; box-shadow: inset 0 -5px 0 #c9a227; }
 .btn-later { background: rgba(43,34,80,.1); color: #2b2250; }
+
+/* Saludo al jugador y ventana para escribir su nombre */
+.who { flex: none; font: inherit; font-weight: 800; font-size: clamp(.95rem, 3.4vh, 1.5rem); color: #fff; background: rgba(255,255,255,.14);
+  border: 2px solid rgba(255,213,79,.6); border-radius: 999px; padding: .35em 1em; cursor: pointer; white-space: nowrap; }
+.who b { color: var(--gold); }
+.name-box #nm-in { width: 100%; box-sizing: border-box; font: inherit; font-weight: 800; font-size: min(2rem, 5.5vh); text-align: center; padding: 1.4vh 20px;
+  border: 4px solid var(--gold); border-radius: 999px; background: #fff; color: #2b2250; outline: none; }
+.name-box .nm-err { min-height: 1.3em; margin: 1vh 0 0; color: #c62828; font-weight: 800; }

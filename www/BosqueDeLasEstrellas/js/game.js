@@ -83,6 +83,7 @@
         <div class="side"><div class="hero-big">${albaSVG(bday ? 'cheer' : 'happy', true)}</div></div>
         <div class="main">
           ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
+          ${who() ? `<p class="hello">¡Hola, ${esc(who())}!</p>` : ''}
           <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
           <div class="title-btns">
             <button class="btn big" id="play">Empezar la aventura</button>
@@ -93,7 +94,7 @@
         </div>
       </section>`, 'screen-title');
     if (bday) confetti();
-    on('#play', () => { sfx.tap(); save.seenStory = true; persist(); hasPlayer() ? mapScreen() : nameScreen(); });
+    on('#play', () => { sfx.tap(); save.seenStory = true; persist(); if (!who()) return nameScreen(); ensureRecord(); mapScreen(); });
     on('#story', () => storyScreen(0));
     on('#rank', () => { sfx.tap(); rankingScreen(); });
   }
@@ -101,24 +102,30 @@
   // ---------- Jugador y ranking global ----------
   const AVENTURA = 'bosque-estrellas';
   const API = '../api/ranking';
-  const MAX_NAME = 12;
-  const hasPlayer = () => !!(save.player && save.player.id && save.player.name);
+  // El nombre es común a todas las aventuras (js/jugador.js, se pide en el catálogo).
+  // Cada récord de esta aventura va ligado a un id propio del dispositivo (save.player.id).
+  const who = () => (window.Jugador ? Jugador.get() : '');
+  const MAX_NAME = window.Jugador ? Jugador.MAX : 12;
+  const hasPlayer = () => !!(who() && save.player && save.player.id);
   const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
-  const cleanName = n => String(n || '').replace(/\s+/g, ' ').trim();
-  const nameOk = n => n.length > 0 && n.length <= MAX_NAME && /^\p{L}[\p{L} '·.-]*$/u.test(n);
+  function ensureRecord() {
+    if (!save.player || !save.player.id) { save.player = { id: newId(), synced: -1 }; persist(); }
+    syncRecord();
+  }
 
   // Sube el récord (solo si hay más estrellas que las ya subidas). Sin conexión, se reintenta más tarde.
   let syncing = false;
   async function syncRecord(force) {
     if (!hasPlayer() || syncing) return null;
     const stars = totalStars();
-    if (!force && save.player.synced === stars) return true;
+    const name = who();
+    if (!force && save.player.synced === stars && save.player.syncedName === name) return true;
     syncing = true;
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ aventura: AVENTURA, id: save.player.id, nombre: save.player.name, estrellas: stars }) });
+        body: JSON.stringify({ aventura: AVENTURA, id: save.player.id, nombre: name, estrellas: stars }) });
       const d = await r.json().catch(() => ({}));
-      if (d.ok) { save.player.synced = stars; persist(); return true; }
+      if (d.ok) { save.player.synced = stars; save.player.syncedName = name; persist(); return true; }
       if (d.error === 'nombre') return 'nombre';
       return null;
     } catch (e) { return null; } finally { syncing = false; }
@@ -127,13 +134,13 @@
 
   function nameScreen() {
     drawSky();
-    const prev = (save.player && save.player.name) || '';
+    const prev = who();
     render(`
       <section class="title split name-screen">
         <div class="side"><div class="hero-big">${albaSVG('happy', true)}</div></div>
         <div class="main">
           <h1>¿Cómo te llamas?</h1>
-          <p class="name-help">Tu nombre saldrá en el ranking con las estrellas que consigas.</p>
+          <p class="name-help">Te llamaremos así en todas las aventuras y saldrás en el ranking con tus estrellas.</p>
           <form id="nameform" autocomplete="off">
             <input id="pname" type="text" maxlength="${MAX_NAME}" value="${esc(prev)}" placeholder="Tu nombre" aria-label="Tu nombre" enterkeyhint="go">
             <p class="name-err" id="nerr" aria-live="polite"></p>
@@ -147,15 +154,12 @@
     on('#nback', titleScreen);
     document.getElementById('nameform').addEventListener('submit', async e => {
       e.preventDefault();
-      const n = cleanName(input.value);
-      if (!nameOk(n)) { err.textContent = `Escribe tu nombre con letras (máximo ${MAX_NAME}).`; return; }
+      const n = Jugador.clean(input.value);
+      if (!Jugador.valid(n)) { err.textContent = `Escribe tu nombre con letras (máximo ${MAX_NAME}).`; return; }
       const btn = document.getElementById('nok'); btn.disabled = true;
-      const old = save.player;
-      save.player = { id: (old && old.id) || newId(), name: n, synced: -1 };
-      persist();
-      const res = await syncRecord(true);
-      if (res === 'nombre') { save.player = old || null; persist(); btn.disabled = false; err.textContent = 'Ese nombre no vale. ¡Prueba con otro!'; return; }
-      sfx.tap(); mapScreen();
+      if (!(await Jugador.check(n, '../'))) { btn.disabled = false; err.textContent = 'Ese nombre no vale. ¡Prueba con otro!'; return; }
+      Jugador.set(n);
+      sfx.tap(); ensureRecord(); mapScreen();
     });
   }
 
@@ -240,7 +244,7 @@
     const pct = Math.round(100 * totalStars() / maxStars());
     render(`${header(false)}
       <section class="map">
-        <div class="lumi-tip"><div class="lumi-sm">${lumiSVG()}</div><p>${pct === 100 ? '¡Lo has conseguido! El cielo brilla como nunca. ¡Eres increíble, Alba!' : pct === 0 ? '¡Elige una tierra mágica para empezar!' : `¡Ya has recuperado el ${pct}% del cielo! Sigue así.`}</p></div>
+        <div class="lumi-tip"><div class="lumi-sm">${lumiSVG()}</div><p>${pct === 100 ? '¡Lo has conseguido! El cielo brilla como nunca. ¡Eres increíble, ' + esc(who() || 'Alba') + '!' : pct === 0 ? '¡Elige una tierra mágica para empezar' + (who() ? ', ' + esc(who()) : '') + '!' : `¡Ya has recuperado el ${pct}% del cielo! Sigue así.`}</p></div>
         <div class="progress"><div style="width:${pct}%"></div></div>
         <div class="lands">
           ${GAME.subjects.map((s, i) => {
@@ -259,7 +263,7 @@
     on('.land', e => { sfx.tap(); landScreen(GAME.subjects[+e.currentTarget.dataset.i]); });
     on('#reset', e => {
       const b = e.currentTarget;
-      if (b.dataset.sure) { save = { seenStory: true, stars: {}, sound: save.sound, done: {}, player: save.player ? { name: save.player.name } : null }; persist(); nameScreen(); }
+      if (b.dataset.sure) { save = { seenStory: true, stars: {}, sound: save.sound, done: {}, player: null }; persist(); ensureRecord(); mapScreen(); }
       else { b.dataset.sure = 1; b.textContent = '¿Seguro? Pulsa otra vez para borrar'; }
     });
   }
@@ -321,7 +325,7 @@
       if (good) { right++; sfx.ok(); flyStar(opts[j]); }
       else { opts[j].classList.add('wrong'); sfx.ko(); }
       document.getElementById('face').innerHTML = albaSVG(good ? 'cheer' : 'oops');
-      const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Fantástico!', '¡Eso es!', '¡Bravo, Alba!', '¡Perfecto!'];
+      const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Fantástico!', '¡Eso es!', '¡Bravo, ' + esc(who() || 'Alba') + '!', '¡Perfecto!'];
       const fb = document.getElementById('feedback');
       fb.innerHTML = `<div class="fb ${good ? 'good' : 'bad'}">
           <div class="txt"><b>${good ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : '¡Casi! La respuesta era: ' + esc(q.shuffled[correctIdx].t)}</b>
@@ -343,7 +347,8 @@
       persist();
       syncRecord();
       drawSky();
-      const msg = st === 3 ? '¡Increíble! ¡Todas las estrellas!' : st === 2 ? '¡Muy bien! Ya casi lo tienes.' : st === 1 ? '¡Bien hecho! Puedes intentarlo otra vez para conseguir más estrellas.' : 'La niebla aún es fuerte… ¡Inténtalo otra vez, tú puedes!';
+      const nm = who() ? ', ' + esc(who()) : '';
+      const msg = st === 3 ? `¡Increíble${nm}! ¡Todas las estrellas!` : st === 2 ? '¡Muy bien! Ya casi lo tienes.' : st === 1 ? '¡Bien hecho! Puedes intentarlo otra vez para conseguir más estrellas.' : 'La niebla aún es fuerte… ¡Inténtalo otra vez, tú puedes!';
       render(`${header(true)}
         <section class="result" style="--c:${s.color}">
           <div class="hero-mid">${albaSVG(st > 0 ? 'cheer' : 'think')}</div>

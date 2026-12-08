@@ -43,6 +43,38 @@
   const doExit = appExit();
   if (exitBtn && doExit) { exitBtn.hidden = false; exitBtn.addEventListener('click', doExit); }
 
+  // Nombre del jugador: se pide una vez aquí y lo usan todas las aventuras
+  const who = document.getElementById('who');
+  const showWho = () => { const n = Jugador.get(); who.hidden = !n; who.innerHTML = n ? `👋 ¡Hola, <b>${esc(n)}</b>!` : ''; };
+  function askName() {
+    const box = document.createElement('div');
+    box.className = 'update-box name-box';
+    box.innerHTML = `<form class="update-card" role="dialog" aria-modal="true" aria-labelledby="nm-t" autocomplete="off">
+      <h2 id="nm-t">¿Cómo te llamas?</h2>
+      <p>Te llamaremos así en todas las aventuras y saldrás en los rankings con tus estrellas.</p>
+      <input id="nm-in" type="text" maxlength="${Jugador.MAX}" value="${esc(Jugador.get())}" placeholder="Tu nombre" aria-label="Tu nombre" enterkeyhint="go">
+      <p class="nm-err" id="nm-err" aria-live="polite"></p>
+      <div class="update-btns">
+        <button class="btn-upd" type="submit">¡Vamos!</button>
+        ${Jugador.get() ? '<button class="btn-later" type="button" id="nm-cancel">Cancelar</button>' : ''}
+      </div>
+    </form>`;
+    document.body.prepend(box);
+    const input = box.querySelector('#nm-in'), err = box.querySelector('#nm-err');
+    setTimeout(() => input.focus(), 50);
+    const cancel = box.querySelector('#nm-cancel'); if (cancel) cancel.addEventListener('click', () => box.remove());
+    box.querySelector('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const n = Jugador.clean(input.value);
+      if (!Jugador.valid(n)) { err.textContent = `Escribe tu nombre con letras (máximo ${Jugador.MAX}).`; return; }
+      if (!(await Jugador.check(n))) { err.textContent = 'Ese nombre no vale. ¡Prueba con otro!'; return; }
+      Jugador.set(n); box.remove(); showWho();
+    });
+  }
+  who.addEventListener('click', askName);
+  showWho();
+  if (!Jugador.get()) askName();
+
   // Aviso de versión nueva de la APK (solo dentro de la app de Android)
   const inApp = !!(window.AlbaApp || window.Capacitor || sessionStorage.getItem('alba-app') || /[?&]app\b/.test(location.search));
   if (inApp && window.SITE && SITE.apkVersion) {

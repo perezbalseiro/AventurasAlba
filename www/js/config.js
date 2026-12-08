@@ -48,7 +48,7 @@ window.CHANGELOG = [
   {
     version: '1.1.0', date: '2026-12-08',
     changes: [
-      'Bosque de las Estrellas: al empezar se pide el nombre del jugador.',
+      'El nombre del jugador se pide una vez en el catálogo de aventuras y lo usan todas las aventuras para hablarle y para los rankings (se puede cambiar tocando «¡Hola, …!»).',
       'Bosque de las Estrellas: ranking global con los 5 mejores (botón 🏆 Ranking en la portada). Cada aventura tendrá su propio ranking.',
       'Si mejoras tus estrellas, tu récord se actualiza; si borras el progreso, el récord antiguo se queda en el ranking y empiezas uno nuevo.',
       'Sin conexión se sigue jugando: el récord se sube al volver internet.',

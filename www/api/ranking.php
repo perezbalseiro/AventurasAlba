@@ -1,6 +1,7 @@
 <?php
 /* Ranking de las aventuras de Alba (PHP 8.x).
    GET  ranking.php?aventura=bosque-estrellas[&yo=<id>]  -> top 5 (y tu puesto si das tu id)
+   GET  ranking.php?nombre=<nombre>                      -> {ok: true/false} si el nombre es válido
    POST ranking.php  {aventura, id, nombre, estrellas}    -> guarda o mejora tu récord
    Cada aventura tiene su propio ranking (columna `aventura`).
    Cada récord va ligado a un id aleatorio guardado en el dispositivo. Si el jugador
@@ -67,6 +68,10 @@ function nombreValido(string $n): ?string {
 }
 
 try {
+  // Comprobar un nombre (lo usa el catálogo al pedir el nombre del jugador): ranking.php?nombre=...
+  if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['nombre'])) {
+    responder(['ok' => nombreValido((string)$_GET['nombre']) !== null]);
+  }
   if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $av = (string)($_GET['aventura'] ?? '');
     if (!isset(AVENTURAS[$av])) responder(['ok' => false, 'error' => 'aventura'], 400);
