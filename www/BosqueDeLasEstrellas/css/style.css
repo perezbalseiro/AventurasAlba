@@ -256,3 +256,14 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .top #snd { font-size: max(.9rem, 2vh); }
 .top .me b { white-space: nowrap; font-size: clamp(.8rem, min(4vh, 3.2cqi), 2rem); }
 .top .score { font-size: max(.85rem, 2.2vh); padding: .35em .9em; }
+
+/* Toda la aventura ocupa el ancho completo del navegador, como «Canta con Alba» */
+#app, #app.screen-map { max-width: none; padding: 2vh 4vw; }
+.top .me b { font-size: clamp(.8rem, min(5vh, 3.2cqi), 3rem); }
+@media (orientation: landscape) {
+  .top .score { font-size: max(.85rem, 2.6vh); } .top #snd { font-size: max(.9rem, 2.2vh); }
+  .q { font-size: min(2.4rem, 4.6vh); } .hero-sm { width: min(120px, 12vh); }
+  .opt { padding: 3vh 12px; font-size: min(2.2rem, 4.2vh); }
+  .level { padding: 2vh 2vw; } .level .t { font-size: min(1.8rem, 3.4vh); }
+  .land-view h2 { font-size: min(2.4rem, 5vh); } .land-view .intro { font-size: min(1.6rem, 3vh); }
+}
