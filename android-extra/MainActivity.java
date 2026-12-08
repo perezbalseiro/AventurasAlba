@@ -1,5 +1,7 @@
 package com.perezbalseiro.aventurasalba;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -26,6 +28,18 @@ public class MainActivity extends BridgeActivity {
         getBridge().getWebView().addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void exit() { runOnUiThread(() -> finishAndRemoveTask()); }
+            // Versión de la APK instalada (versionCode), para avisar si hay una nueva
+            @JavascriptInterface
+            public int version() {
+                try { return (int) getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode(); }
+                catch (Exception e) { return 0; }
+            }
+            // Abre una dirección fuera de la app (el navegador descarga la APK nueva)
+            @JavascriptInterface
+            public void openUrl(String url) {
+                if (url == null || !url.startsWith("https://aventurasalba.es/")) return;
+                runOnUiThread(() -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+            }
         }, "AlbaApp");
     }
 

@@ -43,6 +43,35 @@
   const doExit = appExit();
   if (exitBtn && doExit) { exitBtn.hidden = false; exitBtn.addEventListener('click', doExit); }
 
+  // Aviso de versión nueva de la APK (solo dentro de la app de Android)
+  const inApp = !!(window.AlbaApp || window.Capacitor || sessionStorage.getItem('alba-app') || /[?&]app\b/.test(location.search));
+  if (inApp && window.SITE && SITE.apkVersion) {
+    // Las APK antiguas no saben decir su versión: cuentan como la 1
+    const installed = window.AlbaApp && AlbaApp.version ? Number(AlbaApp.version()) || 1 : 1;
+    const skipped = Number(sessionStorage.getItem('alba-update-later') || 0);
+    if (installed < SITE.apkVersion && skipped !== SITE.apkVersion) {
+      const apkUrl = new URL(SITE.apk, location.href).href;
+      const canOpen = !!(window.AlbaApp && AlbaApp.openUrl);
+      const box = document.createElement('div');
+      box.className = 'update-box';
+      box.innerHTML = `<div class="update-card" role="dialog" aria-modal="true" aria-labelledby="upd-t">
+        <h2 id="upd-t">✨ ¡Hay una versión nueva de la app!</h2>
+        <p>Actualízala para tener todas las novedades.</p>
+        ${canOpen ? '' : '<p class="small">Abre <b>aventurasalba.es/descargar</b> en el navegador de la tablet y descarga la app.</p>'}
+        ${installed < 2 ? '<p class="small">Esta vez, si Android dice que no se puede instalar, desinstala antes la app y vuelve a instalarla. Se borrarán las estrellas guardadas en la tablet, pero tu récord se queda en el ranking.</p>' : ''}
+        <div class="update-btns">
+          ${canOpen ? '<button class="btn-upd" id="upd-go" type="button">⬇️ Actualizar</button>' : ''}
+          <button class="btn-later" id="upd-later" type="button">Ahora no</button>
+        </div>
+      </div>`;
+      document.body.appendChild(box);
+      const later = () => { sessionStorage.setItem('alba-update-later', SITE.apkVersion); box.remove(); };
+      box.querySelector('#upd-later').addEventListener('click', later);
+      const go = box.querySelector('#upd-go');
+      if (go) go.addEventListener('click', () => { AlbaApp.openUrl(apkUrl); later(); });
+    }
+  }
+
   // Aviso de pantalla completa en tablet (desaparece al tocar)
   const hint = document.getElementById('tap-hint');
   if (hint && window.albaFullscreen && !document.fullscreenElement) {

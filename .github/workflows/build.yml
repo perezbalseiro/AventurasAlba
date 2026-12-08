@@ -33,6 +33,13 @@ jobs:
           grep -q 'sensorLandscape' android/app/src/main/AndroidManifest.xml
           # Pantalla completa: sin barra de estado ni de navegación (modo inmersivo)
           cp android-extra/MainActivity.java android/app/src/main/java/com/perezbalseiro/aventurasalba/MainActivity.java
+          # Versión de la APK (la marca apkVersion de www/js/config.js; súbela solo cuando cambie la APK)
+          APKV=$(node -e "global.window={};require('./www/js/config.js');console.log(window.SITE.apkVersion)")
+          WEBV=$(node -e "global.window={};require('./www/js/config.js');console.log(window.SITE.version)")
+          perl -pi -e "s/versionCode \d+/versionCode $APKV/; s/versionName \"[^\"]*\"/versionName \"$WEBV\"/" android/app/build.gradle
+          grep -n 'versionCode\|versionName' android/app/build.gradle
+          # Firma fija: así la APK nueva se instala encima de la anterior sin desinstalar
+          mkdir -p ~/.android && cp android-extra/debug.keystore ~/.android/debug.keystore
           # Icono (logo de Alba) y pantalla de carga desde assets/
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
           # Las canciones se escuchan desde la web: no se meten en la APK
@@ -88,3 +95,9 @@ jobs:
           php -r '$c=["host"=>getenv("DB_HOST"),"port"=>getenv("DB_PORT"),"name"=>getenv("DB_NAME"),"user"=>getenv("DB_USER"),"pass"=>getenv("DB_PASSWORD")]; file_put_contents("www/api/db-config.php","<?php\nreturn ".var_export($c,true).";\n");'
           echo "== Publicando en $DEST =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
+          echo "== Comprobación de direcciones =="
+          sleep 3
+          for u in / /aventuras /aventuras.html?app /index.html /cantar.html /BosqueDeLasEstrellas/ /BosqueDeLasEstrellas/index.html /contacto /api/ranking?aventura=bosque-estrellas /api/db-config.php; do
+            printf '%-45s ' "$u"; curl -s -o /tmp/body -w '%{http_code} %{redirect_url}' --max-time 20 "https://aventurasalba.es$u"; echo
+          done
+          echo "Ranking:"; curl -s --max-time 20 "https://aventurasalba.es/api/ranking?aventura=bosque-estrellas"; echo

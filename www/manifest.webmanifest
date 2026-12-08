@@ -2,7 +2,7 @@
   "name": "Las Aventuras de Alba",
   "short_name": "Alba",
   "lang": "es",
-  "start_url": "aventuras.html",
+  "start_url": "aventuras",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",

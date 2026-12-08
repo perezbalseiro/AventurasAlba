@@ -89,7 +89,7 @@
             <button class="btn big ghost" id="story">Ver la historia</button>
           </div>
           <button class="btn rank-btn" id="rank"><span class="cup">🏆</span> Ranking</button>
-          <a class="btn ghost all" href="../aventuras.html">Salir</a>
+          <a class="btn ghost all" href="../aventuras">Salir</a>
         </div>
       </section>`, 'screen-title');
     if (bday) confetti();
@@ -100,7 +100,7 @@
 
   // ---------- Jugador y ranking global ----------
   const AVENTURA = 'bosque-estrellas';
-  const API = '../api/ranking.php';
+  const API = '../api/ranking';
   const MAX_NAME = 12;
   const hasPlayer = () => !!(save.player && save.player.id && save.player.name);
   const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');

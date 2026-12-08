@@ -4,9 +4,12 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.0.1',
-  // El formulario de contacto envía a este script PHP (el correo de destino está dentro de contacto.php)
-  contactUrl: 'contacto.php',
+  version: '1.1.0',
+  // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
+  // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
+  apkVersion: 2,
+  // El formulario de contacto envía a este script PHP (el correo de destino está dentro de api/contacto.php)
+  contactUrl: 'api/contacto',
   // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
   apk: 'descargas/AventurasAlba.apk'
 };
@@ -17,7 +20,7 @@ window.AVENTURAS = [
     id: 'canciones',
     title: 'Canta con Alba',
     desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto y una nana para dormir. Toca una portada y canta con la letra en modo karaoke.',
-    url: 'cantar.html',
+    url: 'cantar',
     image: 'img/alba-cantando.jpg',
     short: 'Canta con Alba',
     color: '#f06292',
@@ -29,7 +32,7 @@ window.AVENTURAS = [
     id: 'estrellas',
     title: 'Alba y el Bosque de las Estrellas',
     desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
-    url: 'BosqueDeLasEstrellas/index.html',
+    url: 'BosqueDeLasEstrellas/',
     image: 'BosqueDeLasEstrellas/img/alba.jpg',
     short: 'El Bosque de las Estrellas',      // título corto para el catálogo
     color: '#7c4dff',                         // brillo de la tarjeta en el catálogo
@@ -37,11 +40,23 @@ window.AVENTURAS = [
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: false
   }
-  // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/index.html', image: '...', tags: [] },
+  // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/', image: '...', tags: [] },
 ];
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.1.0', date: '2026-12-08',
+    changes: [
+      'Bosque de las Estrellas: al empezar se pide el nombre del jugador.',
+      'Bosque de las Estrellas: ranking global con los 5 mejores (botón 🏆 Ranking en la portada). Cada aventura tendrá su propio ranking.',
+      'Si mejoras tus estrellas, tu récord se actualiza; si borras el progreso, el récord antiguo se queda en el ranking y empiezas uno nuevo.',
+      'Sin conexión se sigue jugando: el récord se sube al volver internet.',
+      'El botón de la portada del Bosque ahora pone «Salir».',
+      'Direcciones más limpias, sin .html (las antiguas siguen funcionando).',
+      'La app avisa cuando hay una versión nueva y tiene un botón para actualizarla (nueva APK; esta última vez hay que desinstalar la anterior).'
+    ]
+  },
   {
     version: '1.0.1', date: '2026-12-08',
     changes: [

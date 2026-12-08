@@ -3,7 +3,7 @@
   "appName": "Aventuras de Alba",
   "webDir": "www",
   "server": {
-    "url": "https://aventurasalba.es/aventuras.html?app",
+    "url": "https://aventurasalba.es/aventuras?app",
     "errorPath": "offline.html"
   },
   "android": { "backgroundColor": "#1b1446" }

@@ -67,3 +67,14 @@ h1 { flex: 1; margin: 0; line-height: 1; font-size: clamp(1.3rem, min(7.2vh, 6vw
 .exit svg { width: 4.2vh; height: 4.2vh; min-width: 22px; min-height: 22px; fill: currentColor; }
 .exit[hidden] { display: none; }
 .exit:active { transform: scale(.95); }
+
+/* Aviso de versión nueva de la app */
+.update-box { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(10,6,30,.7); backdrop-filter: blur(4px); }
+.update-card { width: min(90vw, 36em); background: #fffaf0; color: #2b2250; border-radius: 4vh; padding: 4vh 4vw; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); border: 4px solid var(--gold); }
+.update-card h2 { margin: 0 0 2vh; font-size: min(2rem, 5.5vh); }
+.update-card p { margin: 0 0 1.6vh; font-size: min(1.2rem, 3.4vh); }
+.update-card p.small { font-size: min(1rem, 2.8vh); opacity: .85; }
+.update-btns { display: flex; gap: 2vw; justify-content: center; margin-top: 2.4vh; flex-wrap: wrap; }
+.update-btns button { font: inherit; font-weight: 900; border: 0; border-radius: 999px; padding: 1.8vh 34px; font-size: min(1.3rem, 3.6vh); cursor: pointer; }
+.btn-upd { background: var(--gold); color: #2b2250; box-shadow: inset 0 -5px 0 #c9a227; }
+.btn-later { background: rgba(43,34,80,.1); color: #2b2250; }

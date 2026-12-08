@@ -26,7 +26,7 @@
   // Descarga APK
   if ($('apk-link')) $('apk-link').href = SITE.apk;
 
-  // Contacto: se envía a contacto.php (el correo del creador no aparece en la web)
+  // Contacto: se envía a api/contacto.php (el correo del creador no aparece en la web)
   const form = $('contact-form'), note = $('contact-note');
   if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
