@@ -272,37 +272,37 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .story.split .bubble { width: 100%; max-width: none; min-height: 48vh; display: flex; align-items: center; justify-content: center;
   font-size: min(2.3rem, 5vh, 2.7vw); line-height: 1.4; padding: 4vh 3vw; border-radius: 3vh; }
 .story.split .bubble p { margin: 0; }
-/* Preguntas: la pregunta y las respuestas llenan todo el alto disponible */
+/* =====================================================================
+   PANTALLA DE PREGUNTAS (horizontal): rejilla fija en % del alto
+   - Márgenes: 2% arriba; abajo 10.2% (= el contenido pisa solo el 15% de
+     la franja de árboles, que mide el 12%); 4% de ancho a los lados.
+   - Una única separación --g (2.4% del alto) entre TODOS los bloques:
+     enunciado / respuestas / respuestas / mensaje, y entre columnas.
+   - Filas: cabecera · título del nivel · progreso · enunciado 18% ·
+     respuestas (lo que sobra, 2 filas iguales) · mensaje 14% (hueco fijo,
+     así nada se mueve al responder).
+   ===================================================================== */
 @media (orientation: landscape) {
-  #app.screen-quiz { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-  #app.screen-quiz .quiz { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .screen-quiz .qcard { flex: none; padding: 3vh 2.5vw; gap: 2vw; }
-  .screen-quiz .hero-sm { width: min(170px, 17vh); }
-  .screen-quiz .q { font-size: min(3.2rem, 6.4vh, 3.4vw); }
-  .screen-quiz .say { width: max(44px, 9vh); height: max(44px, 9vh); font-size: max(1.2rem, 4vh); }
-  .screen-quiz .opts { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; gap: 2.4vh 1.6vw; margin-top: 2.4vh; }
-  .screen-quiz .opt { min-height: 0; height: 100%; padding: 1vh 1.5vw; font-size: min(3.2rem, 7vh, 3.4vw); line-height: 1.15; border-radius: 3vh; }
-  .screen-quiz #feedback { flex: none; }
-  .screen-quiz .fb b { font-size: min(2rem, 4vh); } .screen-quiz .fb span { font-size: min(1.5rem, 3vh); }
-  .screen-quiz .fb .btn { font-size: min(1.6rem, 3.6vh); padding: 1.4vh 34px; }
-}
-/* Ajuste: tamaños algo menores y hueco fijo para la respuesta (la pantalla no se mueve al responder) */
-@media (orientation: landscape) {
-  #app.screen-quiz { padding-bottom: 3vh; }
-  .screen-quiz .qcard { padding: 2.2vh 2vw; }
-  .screen-quiz .hero-sm { width: min(130px, 13vh); }
+  #app.screen-quiz { --g: 2.4vh; display: grid; grid-template-rows: auto 1fr; height: 100vh; height: 100dvh; padding: 2vh 4vw 10.2vh; }
+  .screen-quiz .top { margin-bottom: 1vh; }
+  .screen-quiz .quiz { display: grid; min-height: 0; grid-template-rows: auto auto 18vh 1fr 14vh; row-gap: var(--g); }
+  .screen-quiz .qhead, .screen-quiz .dots { margin: 0; }
+  .screen-quiz .dots { margin-top: calc(1vh - var(--g)); }
+
+  .screen-quiz .qcard { min-height: 0; margin: 0; padding: 0 2vw; gap: 2vw; }
+  .screen-quiz .hero-sm { width: 13vh; }
   .screen-quiz .q { font-size: min(2.4rem, 5vh, 2.8vw); }
-  .screen-quiz .say { width: max(40px, 7.5vh); height: max(40px, 7.5vh); font-size: max(1.1rem, 3.4vh); }
-  .screen-quiz .opts { gap: 2vh 1.6vw; margin-top: 2vh; }
-  .screen-quiz .opt { font-size: min(2.4rem, 5.4vh, 2.8vw); }
-  .screen-quiz #feedback { flex: none; height: 17vh; margin-top: 2vh; }
-  .screen-quiz .fb { margin: 0; height: 100%; box-sizing: border-box; padding: 1vh 2vw; display: flex; align-items: center; justify-content: center; gap: 2vw; text-align: left; }
+  .screen-quiz .say { width: 7.5vh; height: 7.5vh; min-width: 40px; min-height: 40px; font-size: 3.4vh; }
+
+  .screen-quiz .opts { min-height: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--g); }
+  /* el relieve va dentro del botón para que la separación visible sea exactamente --g */
+  .screen-quiz .opt { min-height: 0; height: 100%; padding: 0 1.5vw 6px; font-size: min(2.4rem, 5.4vh, 2.8vw); line-height: 1.15; border-radius: 3vh; box-shadow: inset 0 -6px 0 #c9c1e6; }
+  .screen-quiz .opt.right { box-shadow: inset 0 -6px 0 #388e3c; }
+  .screen-quiz .opt.wrong { box-shadow: inset 0 -6px 0 #b71c1c; }
+
+  .screen-quiz #feedback { min-height: 0; margin: 0; }
+  .screen-quiz .fb { margin: 0; height: 100%; box-sizing: border-box; padding: 1vh 2vw; display: flex; align-items: center; justify-content: center; gap: 2vw; text-align: left; border-radius: 3vh; }
   .screen-quiz .fb .txt { display: grid; gap: .6vh; min-width: 0; }
   .screen-quiz .fb b { font-size: min(1.8rem, 3.8vh); } .screen-quiz .fb span { font-size: min(1.35rem, 2.8vh); line-height: 1.25; }
-  .screen-quiz .fb .btn { flex: none; font-size: min(1.6rem, 3.6vh); padding: 1.6vh 34px; }
-}
-@media (orientation: landscape) {
-  /* el contenido solo pisa ~15% de la franja oscura de los árboles (12vh) */
-  #app.screen-quiz { padding-bottom: 10.2vh; }
-  .screen-quiz #feedback { height: 15vh; }
+  .screen-quiz .fb .btn { flex: none; font-size: min(1.6rem, 3.6vh); padding: 1.4vh 34px; }
 }
