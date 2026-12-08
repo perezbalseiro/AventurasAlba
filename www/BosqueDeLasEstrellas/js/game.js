@@ -88,12 +88,105 @@
             <button class="btn big" id="play">Empezar la aventura</button>
             <button class="btn big ghost" id="story">Ver la historia</button>
           </div>
-          <a class="btn ghost all" href="../aventuras.html">⟵ Volver al catálogo</a>
+          <button class="btn rank-btn" id="rank"><span class="cup">🏆</span> Ranking</button>
+          <a class="btn ghost all" href="../aventuras.html">Salir</a>
         </div>
       </section>`, 'screen-title');
     if (bday) confetti();
-    on('#play', () => { sfx.tap(); save.seenStory = true; persist(); mapScreen(); });
+    on('#play', () => { sfx.tap(); save.seenStory = true; persist(); hasPlayer() ? mapScreen() : nameScreen(); });
     on('#story', () => storyScreen(0));
+    on('#rank', () => { sfx.tap(); rankingScreen(); });
+  }
+
+  // ---------- Jugador y ranking global ----------
+  const AVENTURA = 'bosque-estrellas';
+  const API = '../api/ranking.php';
+  const MAX_NAME = 12;
+  const hasPlayer = () => !!(save.player && save.player.id && save.player.name);
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  const cleanName = n => String(n || '').replace(/\s+/g, ' ').trim();
+  const nameOk = n => n.length > 0 && n.length <= MAX_NAME && /^\p{L}[\p{L} '·.-]*$/u.test(n);
+
+  // Sube el récord (solo si hay más estrellas que las ya subidas). Sin conexión, se reintenta más tarde.
+  let syncing = false;
+  async function syncRecord(force) {
+    if (!hasPlayer() || syncing) return null;
+    const stars = totalStars();
+    if (!force && save.player.synced === stars) return true;
+    syncing = true;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ aventura: AVENTURA, id: save.player.id, nombre: save.player.name, estrellas: stars }) });
+      const d = await r.json().catch(() => ({}));
+      if (d.ok) { save.player.synced = stars; persist(); return true; }
+      if (d.error === 'nombre') return 'nombre';
+      return null;
+    } catch (e) { return null; } finally { syncing = false; }
+  }
+  window.addEventListener('online', () => syncRecord());
+
+  function nameScreen() {
+    drawSky();
+    const prev = (save.player && save.player.name) || '';
+    render(`
+      <section class="title split name-screen">
+        <div class="side"><div class="hero-big">${albaSVG('happy', true)}</div></div>
+        <div class="main">
+          <h1>¿Cómo te llamas?</h1>
+          <p class="name-help">Tu nombre saldrá en el ranking con las estrellas que consigas.</p>
+          <form id="nameform" autocomplete="off">
+            <input id="pname" type="text" maxlength="${MAX_NAME}" value="${esc(prev)}" placeholder="Tu nombre" aria-label="Tu nombre" enterkeyhint="go">
+            <p class="name-err" id="nerr" aria-live="polite"></p>
+            <button class="btn big" type="submit" id="nok">¡A la aventura!</button>
+          </form>
+          <button class="btn ghost all" id="nback">Volver</button>
+        </div>
+      </section>`, 'screen-title');
+    const input = document.getElementById('pname'), err = document.getElementById('nerr');
+    setTimeout(() => input.focus(), 50);
+    on('#nback', titleScreen);
+    document.getElementById('nameform').addEventListener('submit', async e => {
+      e.preventDefault();
+      const n = cleanName(input.value);
+      if (!nameOk(n)) { err.textContent = `Escribe tu nombre con letras (máximo ${MAX_NAME}).`; return; }
+      const btn = document.getElementById('nok'); btn.disabled = true;
+      const old = save.player;
+      save.player = { id: (old && old.id) || newId(), name: n, synced: -1 };
+      persist();
+      const res = await syncRecord(true);
+      if (res === 'nombre') { save.player = old || null; persist(); btn.disabled = false; err.textContent = 'Ese nombre no vale. ¡Prueba con otro!'; return; }
+      sfx.tap(); mapScreen();
+    });
+  }
+
+  async function rankingScreen() {
+    drawSky();
+    render(`
+      <section class="title split ranking-screen">
+        <div class="side"><div class="hero-big">${albaSVG('cheer', true)}</div></div>
+        <div class="main">
+          <h1><span class="cup">🏆</span> Ranking</h1>
+          <div class="rank-list" id="rlist"><p class="rank-msg">Cargando…</p></div>
+          <button class="btn ghost all" id="rback">Volver</button>
+        </div>
+      </section>`, 'screen-title');
+    on('#rback', titleScreen);
+    syncRecord();
+    const list = document.getElementById('rlist');
+    try {
+      const yo = hasPlayer() ? '&yo=' + save.player.id : '';
+      const r = await fetch(`${API}?aventura=${AVENTURA}${yo}&t=${Date.now()}`, { cache: 'no-store' });
+      const d = await r.json();
+      if (!d.ok) throw new Error();
+      if (!document.body.contains(list)) return;
+      const medal = p => ['🥇', '🥈', '🥉'][p - 1] || p + 'º';
+      const row = (x, me) => `<div class="rank-row ${me ? 'me' : ''}"><span class="pos">${medal(x.puesto)}</span><span class="nm">${esc(x.nombre)}${me ? ' <small>(tú)</small>' : ''}</span><span class="sc">★ ${x.estrellas}</span></div>`;
+      let html = d.top.length ? d.top.map(x => row(x, x.yo)).join('') : '<p class="rank-msg">Todavía no hay nadie. ¡Sé la primera persona en jugar!</p>';
+      if (d.yo && !d.top.some(x => x.yo)) html += `<div class="rank-gap">⋯</div>` + row(d.yo, true);
+      list.innerHTML = html;
+    } catch (e) {
+      if (document.body.contains(list)) list.innerHTML = '<p class="rank-msg">Necesitas conexión a internet para ver el ranking.</p>';
+    }
   }
 
   const STORY = [
@@ -166,7 +259,7 @@
     on('.land', e => { sfx.tap(); landScreen(GAME.subjects[+e.currentTarget.dataset.i]); });
     on('#reset', e => {
       const b = e.currentTarget;
-      if (b.dataset.sure) { save = { seenStory: true, stars: {}, sound: save.sound, done: {} }; persist(); mapScreen(); }
+      if (b.dataset.sure) { save = { seenStory: true, stars: {}, sound: save.sound, done: {}, player: save.player ? { name: save.player.name } : null }; persist(); nameScreen(); }
       else { b.dataset.sure = 1; b.textContent = '¿Seguro? Pulsa otra vez para borrar'; }
     });
   }
@@ -248,6 +341,7 @@
       const newlyDone = allDone && !save.done[s.id];
       if (allDone) save.done[s.id] = true;
       persist();
+      syncRecord();
       drawSky();
       const msg = st === 3 ? '¡Increíble! ¡Todas las estrellas!' : st === 2 ? '¡Muy bien! Ya casi lo tienes.' : st === 1 ? '¡Bien hecho! Puedes intentarlo otra vez para conseguir más estrellas.' : 'La niebla aún es fuerte… ¡Inténtalo otra vez, tú puedes!';
       render(`${header(true)}
@@ -300,4 +394,5 @@
     navigator.serviceWorker.register('../sw.js').catch(() => {});
   }
   titleScreen();
+  syncRecord();
 })();

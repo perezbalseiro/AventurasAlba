@@ -306,3 +306,28 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
   .screen-quiz .fb b { font-size: min(1.8rem, 3.8vh); } .screen-quiz .fb span { font-size: min(1.35rem, 2.8vh); line-height: 1.25; }
   .screen-quiz .fb .btn { flex: none; font-size: min(1.6rem, 3.6vh); padding: 1.4vh 34px; }
 }
+
+/* =====================================================================
+   RANKING Y NOMBRE DEL JUGADOR
+   ===================================================================== */
+.split .btn.rank-btn { margin-top: 3vh; font-size: min(1.4rem, 3.8vh); padding: 1.8vh 36px; background: linear-gradient(180deg, #ffe082, #ffb300); }
+.split .btn.all { margin-top: 2.4vh; }
+.cup { display: inline-block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.name-screen form { display: flex; flex-direction: column; align-items: center; width: min(100%, 30em); }
+.name-help { font-size: min(1.3rem, 3.4vh); margin: -2vh 0 2.5vh; opacity: .9; }
+#pname { width: 100%; box-sizing: border-box; font: inherit; font-weight: 800; font-size: min(2rem, 5.5vh); text-align: center; padding: 1.6vh 20px;
+  border: 4px solid var(--gold); border-radius: 999px; background: var(--card); color: var(--ink); outline: none; }
+#pname:focus { box-shadow: 0 0 0 6px rgba(255,213,79,.35); }
+.name-err { min-height: 1.4em; margin: 1vh 0; color: #ffcdd2; font-weight: 800; font-size: min(1.1rem, 3vh); }
+.ranking-screen h1 { margin-bottom: 3vh; }
+.rank-list { width: min(100%, 34em); display: grid; gap: 1.4vh; }
+.rank-row { display: grid; grid-template-columns: 3.2em 1fr auto; align-items: center; gap: 1vw; background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 1.2vh 2vw; font-weight: 800; font-size: min(1.5rem, 4.2vh); box-shadow: inset 0 -5px 0 #c9c1e6; text-align: left; }
+.rank-row .pos { text-align: center; font-size: 1.15em; }
+.rank-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-row .nm small { font-size: .65em; opacity: .7; }
+.rank-row .sc { color: #b8860b; white-space: nowrap; }
+.rank-row.me { background: var(--gold); box-shadow: inset 0 -5px 0 #c9a227, 0 0 18px rgba(255,213,79,.5); }
+.rank-row.me .sc { color: var(--ink); }
+.rank-gap { text-align: center; opacity: .7; line-height: .6; font-size: min(1.6rem, 4vh); }
+.rank-msg { font-size: min(1.3rem, 3.6vh); opacity: .9; }
