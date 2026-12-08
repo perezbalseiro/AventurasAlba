@@ -17,6 +17,8 @@
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
   RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
   # 2) La dirección limpia sirve el fichero .html o .php que corresponda
+  #    (/canciones es también la carpeta de los MP3: la página tiene prioridad)
+  RewriteRule ^canciones/?$ canciones.html [L]
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
