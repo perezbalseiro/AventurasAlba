@@ -267,3 +267,8 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
   .level { padding: 2vh 2vw; } .level .t { font-size: min(1.8rem, 3.4vh); }
   .land-view h2 { font-size: min(2.4rem, 5vh); } .land-view .intro { font-size: min(1.6rem, 3vh); }
 }
+/* Historia: la viñeta de texto llena mejor los dos tercios de la derecha */
+.split .main { align-self: stretch; }
+.story.split .bubble { width: 100%; max-width: none; min-height: 48vh; display: flex; align-items: center; justify-content: center;
+  font-size: min(2.3rem, 5vh, 2.7vw); line-height: 1.4; padding: 4vh 3vw; border-radius: 3vh; }
+.story.split .bubble p { margin: 0; }
