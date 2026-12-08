@@ -13,7 +13,7 @@ header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 
 // Aventuras con ranking y su máximo de estrellas
-const AVENTURAS = ['bosque-estrellas' => 72];
+const AVENTURAS = ['bosque-estrellas' => 72, 'salva-navidad' => 72];
 const TOP = 5;
 const MAX_NOMBRE = 12;
 

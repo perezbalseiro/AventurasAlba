@@ -12,7 +12,8 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
 ├── contacto.php            ← envía el formulario de contacto por correo
 ├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog
 ├── descargas/              ← la APK (la pone GitHub Actions)
-└── BosqueDeLasEstrellas/   ← 1ª aventura (cada aventura, su carpeta)
+├── BosqueDeLasEstrellas/   ← 1ª aventura (cada aventura, su carpeta)
+└── SalvaLaNavidad/         ← «Alba Saves Christmas», aventura de inglés (preguntas en js/data/)
 ```
 
 ## Web y app

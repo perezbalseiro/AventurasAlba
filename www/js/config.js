@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.1.0',
+  version: '1.2.0',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -26,6 +26,18 @@ window.AVENTURAS = [
     color: '#f06292',
     notes: true,                              // notas musicales flotando en la tarjeta
     tags: ['Música', '9 canciones', 'Karaoke'],
+    nueva: false
+  },
+  {
+    id: 'navidad',
+    title: 'Alba Saves Christmas',
+    desc: 'Mister Muddle, el Viento Revoltoso, ha enredado las palabras inglesas del Polo Norte. Practica inglés de 3º de Primaria para encender las luces y salvar la Navidad.',
+    url: 'SalvaLaNavidad/',
+    image: 'SalvaLaNavidad/img/alba.jpg',
+    short: 'Alba Saves Christmas',
+    color: '#e53935',
+    progressKey: 'alba-navidad-v1',
+    tags: ['English', 'Christmas', 'There is / are', 'Plurals', 'Animals'],
     nueva: true
   },
   {
@@ -45,6 +57,17 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.2.0', date: '2026-12-08',
+    changes: [
+      'Nueva aventura en inglés: «Alba Saves Christmas», con Alba vestida de ayudante de Santa Claus.',
+      'Historia nueva: Mister Muddle, el Viento Revoltoso, ha enredado las palabras inglesas del Polo Norte. Pip, un petirrojo con gorro, acompaña a Alba.',
+      '6 lugares del Polo Norte con 4 bloques de 10 preguntas cada uno (240 preguntas de inglés de 3º de Primaria): vocabulario de Navidad, There is / There are, números y plurales, animales, frases desordenadas, y ropa, comida, tiempo y familia.',
+      'Cada respuesta correcta enciende una bombilla de las guirnaldas del cielo, y la nieve cae mientras juegas.',
+      'Las preguntas pueden llevar dibujos para contar o mirar, y el botón 🗣️ lee la instrucción en castellano y el inglés con voz inglesa.',
+      'Ranking propio para la aventura de Navidad.'
+    ]
+  },
   {
     version: '1.1.0', date: '2026-12-08',
     changes: [
