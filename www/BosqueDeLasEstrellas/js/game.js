@@ -84,9 +84,11 @@
         <div class="main">
           ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
           <h1>Alba <small>y el</small> Bosque de las Estrellas</h1>
-          <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
-          ${save.seenStory ? '<button class="btn ghost" id="story">Ver la historia</button>' : ''}
-          <a class="btn ghost all" href="../aventuras.html">⟵ Todas las aventuras</a>
+          <div class="title-btns">
+            <button class="btn big" id="play">${save.seenStory ? '¡A jugar!' : 'Empezar la aventura'}</button>
+            ${save.seenStory ? '<button class="btn big ghost" id="story">Ver la historia</button>' : ''}
+          </div>
+          <a class="btn ghost all" href="../aventuras.html">⟵ Volver al catálogo</a>
         </div>
       </section>`, 'screen-title');
     if (bday) confetti();
