@@ -1,3 +1,9 @@
+# Sin listados de carpetas; la barra final de las carpetas la pone mod_rewrite (más abajo)
+Options -Indexes
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 # Forzar HTTPS (método recomendado por OVH)
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -17,8 +23,12 @@
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
   RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
   # 2) La dirección limpia sirve el fichero .html o .php que corresponda
-  #    (/canciones es también la carpeta de los MP3: la página tiene prioridad)
-  RewriteRule ^canciones/?$ canciones.html [L]
+  #    /canciones es también la carpeta de los MP3: la página tiene prioridad
+  RewriteRule ^canciones/$ https://%{HTTP_HOST}/canciones [R=301,L]
+  RewriteRule ^canciones$ canciones.html [L]
+  # Como DirectorySlash está desactivado, las demás carpetas reciben aquí su barra final
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
