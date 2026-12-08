@@ -54,7 +54,7 @@ window.CHANGELOG = [
       'Las aventuras se juegan siempre en horizontal, aunque se ponga la tablet o el móvil en vertical (nueva APK).',
       'La app ocupa toda la pantalla: ya no aparecen la hora ni los iconos del sistema encima de los botones (nueva APK).',
       'Botón «Salir» en el catálogo de aventuras para cerrar la app (nueva APK).',
-      'Bosque de las Estrellas: cabecera al estilo de «Canta con Alba» (botón de inicio dorado, cara de la bruja con borde dorado y el título de la aventura).',
+      'Bosque de las Estrellas: cabecera al estilo de «Canta con Alba» (botón dorado con la casita, cara de la bruja con borde dorado y el título completo de la aventura); en las dos aventuras, iconos más pequeños y el mismo botón con la casita.',
       'Bosque de las Estrellas: nueva imagen de Alba bruja, más detallada, también en la carita de las preguntas.',
       'Bosque de las Estrellas: nueva portada e historia con Alba a la izquierda, y botón para saltar la historia.',
       'Bosque de las Estrellas: las 6 tierras se ven del mismo tamaño y cada una tiene 4 bloques de 10 preguntas (240 en total).'

@@ -247,3 +247,6 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .top .me b { color: var(--gold); font-size: clamp(1.2rem, 4.2vh, 2rem); text-shadow: 0 2px 0 #6b4c00, 0 0 14px rgba(255,213,79,.35); }
 .top .me b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .top .me { min-width: 0; }
 .top { container-type: inline-size; } .top .me b { font-size: clamp(1rem, min(4.2vh, 3cqi), 2rem); }
+/* Iconos más pequeños para que quepa el título entero (mismo tamaño que en «Canta con Alba») */
+.top .icon.nav, .top .me .alba, .top #snd { width: max(38px, 6vh); height: max(38px, 6vh); }
+.top .me b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.05; font-size: clamp(.95rem, min(4.2vh, 3.4cqi), 2rem); }
