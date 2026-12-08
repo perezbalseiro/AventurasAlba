@@ -68,6 +68,11 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USERNAME || secrets.FTP_USER || secrets.FTP_USUARIO }}
           FTP_PASS: ${{ secrets.FTP_PASSWORD || secrets.FTP_PASS || secrets.FTP_CONTRASENA }}
           FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
           if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
             echo "::error::Faltan secretos FTP (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)."; exit 1
@@ -78,5 +83,16 @@ jobs:
           echo "== Raíz del FTP =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
           DEST=/proyectos/aventurasalba
+          # Configuración de la base de datos (solo en el servidor, nunca en el repo ni en el artifact)
+          mkdir -p www/api
+          php -r '$c=["host"=>getenv("DB_HOST"),"port"=>getenv("DB_PORT"),"name"=>getenv("DB_NAME"),"user"=>getenv("DB_USER"),"pass"=>getenv("DB_PASSWORD")]; file_put_contents("www/api/db-config.php","<?php\nreturn ".var_export($c,true).";\n");'
+          # Prueba temporal de conexión: se sube, se consulta y se borra
+          TEST="dbtest-${GITHUB_RUN_ID}.php"
+          cp tools/ci/dbtest.php "www/api/$TEST"
           echo "== Publicando en $DEST =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
+          echo "== Prueba de la base de datos =="
+          sleep 5
+          curl -sS --max-time 30 "https://aventurasalba.es/api/$TEST" || echo "(no se pudo consultar)"
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; rm -f $DEST/api/$TEST; cls -1 $DEST/api; bye"
+          rm -f "www/api/$TEST"

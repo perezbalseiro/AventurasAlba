@@ -1,0 +1,4 @@
+<Files "db-config.php">
+  Require all denied
+</Files>
+Options -Indexes
