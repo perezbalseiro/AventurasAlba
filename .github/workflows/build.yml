@@ -86,13 +86,5 @@ jobs:
           # Configuración de la base de datos (solo en el servidor, nunca en el repo ni en el artifact)
           mkdir -p www/api
           php -r '$c=["host"=>getenv("DB_HOST"),"port"=>getenv("DB_PORT"),"name"=>getenv("DB_NAME"),"user"=>getenv("DB_USER"),"pass"=>getenv("DB_PASSWORD")]; file_put_contents("www/api/db-config.php","<?php\nreturn ".var_export($c,true).";\n");'
-          # Prueba temporal de conexión: se sube, se consulta y se borra
-          TEST="dbtest-${GITHUB_RUN_ID}.php"
-          cp tools/ci/dbtest.php "www/api/$TEST"
           echo "== Publicando en $DEST =="
           lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
-          echo "== Prueba de la base de datos =="
-          sleep 5
-          curl -sS --max-time 30 "https://aventurasalba.es/api/$TEST" || echo "(no se pudo consultar)"
-          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; rm -f $DEST/api/$TEST; cls -1 $DEST/api; bye"
-          rm -f "www/api/$TEST"
