@@ -31,6 +31,8 @@ jobs:
           perl -0pi -e 's/<activity(\s)/<activity android:screenOrientation="sensorLandscape"$1/' android/app/src/main/AndroidManifest.xml
           grep -n -A3 '<activity' android/app/src/main/AndroidManifest.xml
           grep -q 'sensorLandscape' android/app/src/main/AndroidManifest.xml
+          # Pantalla completa: sin barra de estado ni de navegación (modo inmersivo)
+          cp android-extra/MainActivity.java android/app/src/main/java/com/perezbalseiro/aventurasalba/MainActivity.java
           # Icono (logo de Alba) y pantalla de carga desde assets/
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#00000000' --splashBackgroundColor '#ffd8a8'
           # Las canciones se escuchan desde la web: no se meten en la APK

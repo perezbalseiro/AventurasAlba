@@ -52,6 +52,7 @@ window.CHANGELOG = [
       'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.',
       'Nuevo logo con la cara de Alba rubia: en la web, en la pestaña del navegador y en el icono de la app.',
       'Las aventuras se juegan siempre en horizontal, aunque se ponga la tablet o el móvil en vertical (nueva APK).',
+      'La app ocupa toda la pantalla: ya no aparecen la hora ni los iconos del sistema encima de los botones (nueva APK).',
       'Bosque de las Estrellas: nueva imagen de Alba bruja, más detallada, también en la carita de las preguntas.',
       'Bosque de las Estrellas: nueva portada e historia con Alba a la izquierda, y botón para saltar la historia.',
       'Bosque de las Estrellas: las 6 tierras se ven del mismo tamaño y cada una tiene 4 bloques de 10 preguntas (240 en total).'
