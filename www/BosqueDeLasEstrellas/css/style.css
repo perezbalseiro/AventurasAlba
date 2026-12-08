@@ -272,3 +272,17 @@ h1 small { display: block; font-size: .5em; color: #fff; text-shadow: none; }
 .story.split .bubble { width: 100%; max-width: none; min-height: 48vh; display: flex; align-items: center; justify-content: center;
   font-size: min(2.3rem, 5vh, 2.7vw); line-height: 1.4; padding: 4vh 3vw; border-radius: 3vh; }
 .story.split .bubble p { margin: 0; }
+/* Preguntas: la pregunta y las respuestas llenan todo el alto disponible */
+@media (orientation: landscape) {
+  #app.screen-quiz { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  #app.screen-quiz .quiz { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .screen-quiz .qcard { flex: none; padding: 3vh 2.5vw; gap: 2vw; }
+  .screen-quiz .hero-sm { width: min(170px, 17vh); }
+  .screen-quiz .q { font-size: min(3.2rem, 6.4vh, 3.4vw); }
+  .screen-quiz .say { width: max(44px, 9vh); height: max(44px, 9vh); font-size: max(1.2rem, 4vh); }
+  .screen-quiz .opts { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; gap: 2.4vh 1.6vw; margin-top: 2.4vh; }
+  .screen-quiz .opt { min-height: 0; height: 100%; padding: 1vh 1.5vw; font-size: min(3.2rem, 7vh, 3.4vw); line-height: 1.15; border-radius: 3vh; }
+  .screen-quiz #feedback { flex: none; }
+  .screen-quiz .fb b { font-size: min(2rem, 4vh); } .screen-quiz .fb span { font-size: min(1.5rem, 3vh); }
+  .screen-quiz .fb .btn { font-size: min(1.6rem, 3.6vh); padding: 1.4vh 34px; }
+}
