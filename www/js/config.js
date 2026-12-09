@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.3.1',
+  version: '1.3.2',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -57,6 +57,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.3.2', date: '2026-12-09',
+    changes: [
+      'Textos revisados en las dos aventuras con un mismo criterio: las respuestas que son palabras sueltas van en minúscula (salvo nombres propios), y las frases completas empiezan con mayúscula y terminan con punto, interrogación o exclamación.',
+      'Pequeñas correcciones de ortografía y puntuación en preguntas y pistas.'
+    ]
+  },
   {
     version: '1.3.1', date: '2026-12-09',
     changes: [

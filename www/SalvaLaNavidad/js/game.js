@@ -372,7 +372,7 @@
       syncRecord();
       drawSky();
       const nm = who() ? ', ' + esc(who()) : '';
-      const msg = st === 3 ? `Amazing${nm}! ¡Todas las estrellas!` : st === 2 ? '¡Muy bien! Ya casi lo tienes.' : st === 1 ? '¡Bien hecho! Puedes intentarlo otra vez para conseguir más estrellas.' : 'Mister Muddle aún sopla fuerte… ¡Inténtalo otra vez, you can do it!';
+      const msg = st === 3 ? `Amazing${nm}! ¡Todas las estrellas!` : st === 2 ? '¡Muy bien! Ya casi lo tienes.' : st === 1 ? '¡Bien hecho! Puedes intentarlo otra vez para conseguir más estrellas.' : 'Mister Muddle aún sopla fuerte… ¡Inténtalo otra vez! You can do it!';
       render(`${header(true)}
         <section class="result" style="--c:${s.color}">
           <div class="hero-mid">${albaSVG(st > 0 ? 'cheer' : 'think')}</div>

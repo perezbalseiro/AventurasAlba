@@ -12,14 +12,14 @@ GAME.addSubject({
       title: 'Números y sumas',
       questions: [
         { q: '¿Qué número tiene 3 centenas, 4 decenas y 5 unidades?', options: ['345', '543', '354', '3045'] },
-        { q: '¿Cuánto es 248 + 135?', options: ['383', '373', '393', '283'], tip: '8+5=13 (me llevo 1), 4+3+1=8, 2+1=3 → 383' },
+        { q: '¿Cuánto es 248 + 135?', options: ['383', '373', '393', '283'], tip: '8 + 5 = 13 (me llevo 1), 4 + 3 + 1 = 8, 2 + 1 = 3 → 383' },
         { q: '¿Qué número va justo después del 699?', options: ['700', '600', '698', '710'] },
         { q: '¿Cuál es el número mayor?', options: ['920', '902', '899', '290'] },
         { q: '¿Cuánto es 500 − 230?', options: ['270', '330', '280', '370'] },
-        { q: 'Redondea 47 a la decena más cercana', options: ['50', '40', '45', '47'] },
+        { q: 'Redondea 47 a la decena más cercana.', options: ['50', '40', '45', '47'] },
         { q: '¿Cómo se escribe «seiscientos ocho»?', options: ['608', '680', '6008', '618'] },
         { q: 'Alba tiene 125 cromos y le regalan 60. ¿Cuántos tiene ahora?', options: ['185', '175', '65', '195'] },
-        { q: '¿Cuánto es 356 + 427?', options: ['783', '773', '683', '793'], tip: '6+7=13 (me llevo 1), 5+2+1=8, 3+4=7 → 783' },
+        { q: '¿Cuánto es 356 + 427?', options: ['783', '773', '683', '793'], tip: '6 + 7 = 13 (me llevo 1), 5 + 2 + 1 = 8, 3 + 4 = 7 → 783' },
         { q: '¿Cuántas decenas hay en 90?', options: ['9', '90', '0', '19'] }
       ]
     },
@@ -43,14 +43,14 @@ GAME.addSubject({
       questions: [
         { q: '¿Cuántos centímetros tiene un metro?', options: ['100', '10', '1000', '50'] },
         { q: '¿Cuántos lados tiene un hexágono?', options: ['6', '5', '8', '7'] },
-        { q: '¿Qué medirías en litros?', options: ['El agua de una botella', 'La altura de un árbol', 'El peso de una manzana', 'La hora que es'] },
+        { q: '¿Qué medirías en litros?', options: ['el agua de una botella', 'la altura de un árbol', 'el peso de una manzana', 'la hora que es'] },
         { q: 'Un libro cuesta 3 € y pagas con un billete de 5 €. ¿Cuánto te devuelven?', options: ['2 €', '3 €', '8 €', '1 €'] },
         { q: '¿Cuántos minutos tiene una hora?', options: ['60', '100', '30', '24'] },
         { q: '¿Cuántos lados tiene un triángulo?', options: ['3', '4', '2', '5'] },
         { q: '¿Cuántos gramos tiene un kilo?', options: ['1000', '100', '10', '500'] },
         { q: 'Son las tres y media. ¿Cómo se escribe en un reloj digital?', options: ['3:30', '3:15', '3:50', '6:03'] },
         { q: '¿Cuántos días tiene una semana?', options: ['7', '5', '10', '30'] },
-        { q: '¿Qué figura tiene 4 lados iguales?', options: ['El cuadrado', 'El triángulo', 'El círculo', 'El pentágono'] }
+        { q: '¿Qué figura tiene 4 lados iguales?', options: ['el cuadrado', 'el triángulo', 'el círculo', 'el pentágono'] }
       ]
     },
     {

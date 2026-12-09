@@ -1,4 +1,4 @@
-/* Tierra 4: animales (granja, mascotas, salvajes, polares), partes del cuerpo, has got, can / can't. */
+/* Tierra 4: animales (granja, mascotas, salvajes, polares), partes del cuerpo, has got, can / can’t. */
 GAME.addSubject({
   id: "animales",
   name: "Animals",
@@ -49,22 +49,22 @@ GAME.addSubject({
         { i: "Elige la palabra", q: "A bird has got two ___.", pic: "🐦", options: ["wings", "arms", "tails", "trunks"] },
         { i: "Completa", q: "A reindeer ___ got four legs.", pic: "🦌", options: ["has", "have", "is", "are"], tip: "He, she, it → has got. I, you, we, they → have got." },
         { i: "Completa", q: "Penguins ___ got two legs.", pic: "🐧🐧", options: ["have", "has", "is", "am"] },
-        { i: "Adivina el animal", q: "It's big and white. It has got four legs. It lives in the Arctic.", options: ["a polar bear", "a penguin", "a cat", "a reindeer"] },
-        { i: "Adivina el animal", q: "It's small and grey. It has got a long tail. It likes cheese.", options: ["a mouse", "an elephant", "a rabbit", "a bird"] }
+        { i: "Adivina el animal", q: "It’s big and white. It has got four legs. It lives in the Arctic.", options: ["a polar bear", "a penguin", "a cat", "a reindeer"] },
+        { i: "Adivina el animal", q: "It’s small and grey. It has got a long tail. It likes cheese.", options: ["a mouse", "an elephant", "a rabbit", "a bird"] }
       ]
     },
     {
       title: "Can it fly?",
       questions: [
-        { i: "Responde", q: "Can a penguin fly?", pic: "🐧", options: ["No, it can't.", "Yes, it can.", "Yes, it is.", "No, it isn't."], tip: "Can…? → Yes, it can. / No, it can't." },
-        { i: "Responde", q: "Can a fish swim?", pic: "🐟", options: ["Yes, it can.", "No, it can't.", "Yes, it has.", "No, it isn't."] },
-        { i: "Responde", q: "Can a horse run?", pic: "🐴", options: ["Yes, it can.", "No, it can't.", "Yes, there is.", "No, there aren't."] },
-        { i: "Responde", q: "Can a snake jump?", pic: "🐍", options: ["No, it can't.", "Yes, it can.", "No, there isn't.", "Yes, it is."] },
-        { i: "Responde", q: "Can Santa's reindeer fly?", pic: "🦌✨", options: ["Yes, they can!", "No, they can't.", "Yes, it is.", "No, there aren't."] },
+        { i: "Responde", q: "Can a penguin fly?", pic: "🐧", options: ["No, it can’t.", "Yes, it can.", "Yes, it is.", "No, it isn’t."], tip: "Can…? → Yes, it can. / No, it can’t." },
+        { i: "Responde", q: "Can a fish swim?", pic: "🐟", options: ["Yes, it can.", "No, it can’t.", "Yes, it has.", "No, it isn’t."] },
+        { i: "Responde", q: "Can a horse run?", pic: "🐴", options: ["Yes, it can.", "No, it can’t.", "Yes, there is.", "No, there aren’t."] },
+        { i: "Responde", q: "Can a snake jump?", pic: "🐍", options: ["No, it can’t.", "Yes, it can.", "No, there isn’t.", "Yes, it is."] },
+        { i: "Responde", q: "Can Santa’s reindeer fly?", pic: "🦌✨", options: ["Yes, they can!", "No, they can’t.", "Yes, it is.", "No, there aren’t."] },
         { i: "Elige el verbo", q: "A frog can ___.", pic: "🐸", options: ["jump", "fly", "read", "sing"] },
         { i: "Elige el verbo", q: "A bird can ___.", pic: "🐦", options: ["fly", "swim", "drive", "write"] },
         { i: "Elige el verbo", q: "A monkey can ___ trees.", pic: "🐒", options: ["climb", "swim", "cook", "fly"], tip: "Climb = trepar." },
-        { i: "¿Qué significa?", q: "I can't swim.", options: ["No sé nadar.", "Sé nadar.", "Me gusta nadar.", "Estoy nadando."], oes: true },
+        { i: "¿Qué significa?", q: "I can’t swim.", options: ["No sé nadar.", "Sé nadar.", "Me gusta nadar.", "Estoy nadando."], oes: true },
         { i: "Elige la frase correcta", q: "«El pingüino puede nadar.»", pic: "🐧", options: ["The penguin can swim.", "The penguin cans swim.", "The penguin can swims.", "The penguin can to swim."] }
       ]
     }

@@ -16,7 +16,7 @@ GAME.addSubject({
         { q: 'Com es diu «manzana» en valencià?', options: ['poma', 'pera', 'taronja', 'préssec'] },
         { q: 'Quin dia va després de dilluns?', options: ['dimarts', 'dimecres', 'diumenge', 'divendres'] },
         { q: 'Com es diu «escuela» en valencià?', options: ['escola', 'casa', 'biblioteca', 'parc'] },
-        { q: 'Què vol dir «Bon dia»?', options: ['Buenos días', 'Buenas noches', 'Adiós', 'Gracias'] },
+        { q: 'Què vol dir «Bon dia!»?', options: ['¡Buenos días!', '¡Buenas noches!', '¡Adiós!', '¡Gracias!'] },
         { q: 'Quina d’aquestes paraules és un animal?', options: ['conill', 'taula', 'cadira', 'finestra'] },
         { q: 'Com es diu «rojo» en valencià?', options: ['roig', 'groc', 'blanc', 'negre'] },
         { q: 'Com es diu «ventana» en valencià?', options: ['finestra', 'ventana', 'porta', 'balcó'] },
@@ -27,7 +27,7 @@ GAME.addSubject({
       title: 'Gramàtica i ortografia',
       questions: [
         { q: 'Quin article va amb «llibre»?', options: ['el', 'la', 'les', 'l’'] },
-        { q: 'Quin article va amb «aigua»?', options: ['l’', 'el', 'la', 'els'], tip: 'Davant de vocal: l’aigua' },
+        { q: 'Quin article va amb «aigua»?', options: ['l’', 'el', 'la', 'els'], tip: 'Davant de vocal: l’aigua.' },
         { q: 'Quin és el plural de «casa»?', options: ['cases', 'casas', 'casos', 'casses'] },
         { q: 'Quina paraula està ben escrita?', options: ['muntanya', 'muntaña', 'montanya', 'muntanyya'], tip: 'En valencià la ñ s’escriu ny.' },
         { q: 'Quina paraula és un verb?', options: ['cantar', 'cançó', 'alegre', 'ràpid'] },
