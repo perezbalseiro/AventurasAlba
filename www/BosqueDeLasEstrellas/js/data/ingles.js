@@ -33,7 +33,7 @@ GAME.addSubject({
         { q: '¿Qué significa «Monday»?', options: ['lunes', 'martes', 'domingo', 'viernes'] },
         { q: '«What’s your name?» ¿Qué respondes?', options: ['My name is Alba.', 'I’m eight.', 'I like apples.', 'It’s sunny.'] },
         { q: '«How old are you?» ¿Qué respondes?', options: ['I’m eight.', 'My name is Alba.', 'I’m fine.', 'It’s blue.'] },
-        { q: '¿Qué significa «It’s sunny»?', options: ['Hace sol', 'Llueve', 'Hace frío', 'Nieva'] },
+        { q: '¿Qué significa «It’s sunny.»?', options: ['Hace sol.', 'Llueve.', 'Hace frío.', 'Nieva.'] },
         { q: '¿Qué significa «teacher»?', options: ['profesor o profesora', 'pizarra', 'alumno', 'mochila'] },
         { q: '¿Cómo se dice «abuela» en inglés?', options: ['grandmother', 'mother', 'sister', 'aunt'] }
       ]
@@ -45,12 +45,12 @@ GAME.addSubject({
         { q: '¿Cómo se dice «leche» en inglés?', options: ['milk', 'water', 'juice', 'bread'] },
         { q: '¿Qué significa «bread»?', options: ['pan', 'queso', 'huevo', 'pescado'] },
         { q: '¿Cómo se dice «plátano» en inglés?', options: ['banana', 'apple', 'orange', 'lemon'] },
-        { q: '«I like pizza» significa…', options: ['Me gusta la pizza', 'No me gusta la pizza', 'Quiero una pizza', 'Hago una pizza'] },
+        { q: '«I like pizza.» significa…', options: ['Me gusta la pizza.', 'No me gusta la pizza.', 'Quiero una pizza.', 'Hago una pizza.'] },
         { q: '¿Qué significa «T-shirt»?', options: ['camiseta', 'pantalones', 'zapatos', 'gorra'] },
         { q: '¿Cómo se dice «zapatos» en inglés?', options: ['shoes', 'socks', 'shorts', 'shirts'] },
         { q: '¿Qué significa «hat»?', options: ['sombrero', 'gato', 'casa', 'mano'] },
         { q: '¿Cómo se dice «falda» en inglés?', options: ['skirt', 'dress', 'coat', 'scarf'] },
-        { q: '¿Qué significa «I’m hungry»?', options: ['Tengo hambre', 'Tengo sed', 'Tengo sueño', 'Tengo frío'] }
+        { q: '¿Qué significa «I’m hungry.»?', options: ['Tengo hambre.', 'Tengo sed.', 'Tengo sueño.', 'Tengo frío.'] }
       ]
     },
     {
@@ -61,8 +61,8 @@ GAME.addSubject({
         { q: '¿Qué significa «feet»?', options: ['pies', 'dedos', 'piernas', 'brazos'] },
         { q: '¿Qué día es «Friday»?', options: ['viernes', 'lunes', 'domingo', 'martes'] },
         { q: '¿Cómo se dice «domingo» en inglés?', options: ['Sunday', 'Saturday', 'Monday', 'Tuesday'] },
-        { q: '¿Qué significa «It’s raining»?', options: ['Está lloviendo', 'Hace sol', 'Hace viento', 'Está nevando'] },
-        { q: '¿Cómo se dice «hace frío» en inglés?', options: ['It’s cold', 'It’s hot', 'It’s windy', 'It’s sunny'] },
+        { q: '¿Qué significa «It’s raining.»?', options: ['Está lloviendo.', 'Hace sol.', 'Hace viento.', 'Está nevando.'] },
+        { q: '¿Cómo se dice «Hace frío.» en inglés?', options: ['It’s cold.', 'It’s hot.', 'It’s windy.', 'It’s sunny.'] },
         { q: '¿Qué significa «winter»?', options: ['invierno', 'verano', 'otoño', 'primavera'] },
         { q: '«Good night!» significa…', options: ['¡Buenas noches!', '¡Buenos días!', '¡Hola!', '¡Hasta luego!'] },
         { q: '¿Qué significa «happy»?', options: ['feliz', 'triste', 'cansado', 'enfadado'] }

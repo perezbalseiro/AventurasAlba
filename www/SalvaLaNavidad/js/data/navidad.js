@@ -44,7 +44,7 @@ GAME.addSubject({
     {
       title: "Christmas colours",
       questions: [
-        { i: "¿De qué color es?", q: "What colour is Santa's coat?", pic: "🎅", options: ["red", "blue", "purple", "orange"] },
+        { i: "¿De qué color es?", q: "What colour is Santa’s coat?", pic: "🎅", options: ["red", "blue", "purple", "orange"] },
         { i: "¿De qué color es?", q: "What colour is the Christmas tree?", pic: "🎄", options: ["green", "pink", "black", "red"] },
         { i: "¿De qué color es?", q: "What colour is the snow?", pic: "❄️", options: ["white", "brown", "green", "yellow"] },
         { i: "¿De qué color es?", q: "What colour is the star?", pic: "⭐", options: ["yellow", "blue", "grey", "green"] },
@@ -63,12 +63,12 @@ GAME.addSubject({
         { i: "¿Cómo se dice en inglés?", q: "«¡Feliz Año Nuevo!»", options: ["Happy New Year!", "Happy Christmas tree!", "Good morning!", "See you!"] },
         { i: "¿Qué día es Navidad?", q: "Christmas Day is on…", pic: "📅", options: ["the 25th of December", "the 6th of January", "the 1st of May", "the 31st of October"] },
         { i: "¿Qué significa?", q: "Christmas Eve", options: ["Nochebuena", "Nochevieja", "Reyes", "el día de Navidad"], oes: true },
-        { i: "¿Qué significa?", q: "New Year's Eve", options: ["Nochevieja", "Nochebuena", "Año Nuevo", "Navidad"], oes: true },
+        { i: "¿Qué significa?", q: "New Year’s Eve", options: ["Nochevieja", "Nochebuena", "Año Nuevo", "Navidad"], oes: true },
         { i: "¿Por dónde entra Santa en las casas?", q: "Santa comes down the…", pic: "🏠", options: ["chimney", "garden", "door", "window"] },
         { i: "¿Qué tiran los renos?", q: "The reindeer pull the…", pic: "🦌", options: ["sleigh", "chimney", "tree", "bell"] },
         { i: "Completa", q: "We put presents under the…", pic: "🎁", options: ["Christmas tree", "snowman", "moon", "sky"] },
         { i: "Completa", q: "We sing Christmas…", pic: "🎶", options: ["carols", "cookies", "candles", "cards"] },
-        { i: "¿Qué dices cuando te dan un regalo?", q: "Here's a present for you!", pic: "🎁", options: ["Thank you!", "Goodbye!", "I'm sorry!", "Good night!"] }
+        { i: "¿Qué dices cuando te dan un regalo?", q: "Here’s a present for you!", pic: "🎁", options: ["Thank you!", "Goodbye!", "I’m sorry!", "Good night!"] }
       ]
     }
   ]

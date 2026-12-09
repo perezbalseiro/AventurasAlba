@@ -26,13 +26,13 @@ GAME.addSubject({
     {
       title: "Is there…? Are there…?",
       questions: [
-        { i: "Mira el dibujo y responde", q: "Is there a snowman?", pic: "⛄🎄", options: ["Yes, there is.", "No, there isn't.", "Yes, there are.", "No, there aren't."], tip: "Is there…? → Yes, there is. / No, there isn't." },
-        { i: "Mira el dibujo y responde", q: "Is there a cat?", pic: "🐶🎁", options: ["No, there isn't.", "Yes, there is.", "Yes, there are.", "No, there aren't."] },
-        { i: "Mira el dibujo y responde", q: "Are there any presents?", pic: "🎁🎁🎁", options: ["Yes, there are.", "No, there aren't.", "Yes, there is.", "No, there isn't."], tip: "Are there…? → Yes, there are. / No, there aren't." },
-        { i: "Mira el dibujo y responde", q: "Are there any reindeer?", pic: "⛄⛄", options: ["No, there aren't.", "Yes, there are.", "Yes, there is.", "No, there isn't."] },
-        { i: "Mira el dibujo y responde", q: "Is there a star?", pic: "⭐", options: ["Yes, there is.", "No, there isn't.", "Yes, there are.", "No, there aren't."] },
-        { i: "Mira el dibujo y responde", q: "Are there any bells?", pic: "🔔🔔", options: ["Yes, there are.", "Yes, there is.", "No, there aren't.", "No, there isn't."] },
-        { i: "Mira el dibujo y responde", q: "Is there an elf?", pic: "🎅🦌", options: ["No, there isn't.", "Yes, there is.", "No, there aren't.", "Yes, there are."] },
+        { i: "Mira el dibujo y responde", q: "Is there a snowman?", pic: "⛄🎄", options: ["Yes, there is.", "No, there isn’t.", "Yes, there are.", "No, there aren’t."], tip: "Is there…? → Yes, there is. / No, there isn’t." },
+        { i: "Mira el dibujo y responde", q: "Is there a cat?", pic: "🐶🎁", options: ["No, there isn’t.", "Yes, there is.", "Yes, there are.", "No, there aren’t."] },
+        { i: "Mira el dibujo y responde", q: "Are there any presents?", pic: "🎁🎁🎁", options: ["Yes, there are.", "No, there aren’t.", "Yes, there is.", "No, there isn’t."], tip: "Are there…? → Yes, there are. / No, there aren’t." },
+        { i: "Mira el dibujo y responde", q: "Are there any reindeer?", pic: "⛄⛄", options: ["No, there aren’t.", "Yes, there are.", "Yes, there is.", "No, there isn’t."] },
+        { i: "Mira el dibujo y responde", q: "Is there a star?", pic: "⭐", options: ["Yes, there is.", "No, there isn’t.", "Yes, there are.", "No, there aren’t."] },
+        { i: "Mira el dibujo y responde", q: "Are there any bells?", pic: "🔔🔔", options: ["Yes, there are.", "Yes, there is.", "No, there aren’t.", "No, there isn’t."] },
+        { i: "Mira el dibujo y responde", q: "Is there an elf?", pic: "🎅🦌", options: ["No, there isn’t.", "Yes, there is.", "No, there aren’t.", "Yes, there are."] },
         { i: "Elige la pregunta correcta", q: "¿Hay un árbol?", qes: true, options: ["Is there a tree?", "Are there a tree?", "There is a tree?", "Is a tree there is?"] },
         { i: "Elige la pregunta correcta", q: "¿Hay galletas?", qes: true, pic: "🍪", options: ["Are there any cookies?", "Is there any cookies?", "There are cookies?", "Are there a cookie?"] },
         { i: "Completa la pregunta", q: "___ any candles on the table?", pic: "🕯️🕯️", options: ["Are there", "Is there", "There is", "There are"] }
@@ -48,7 +48,7 @@ GAME.addSubject({
         { i: "Cuenta y responde", q: "How many bells are there?", pic: "🔔🔔🔔🔔🔔", options: ["There are five.", "There are four.", "There are six.", "There are nine."] },
         { i: "Cuenta y responde", q: "How many candles are there?", pic: "🕯️🕯️🕯️🕯️🕯️🕯️🕯️", options: ["There are seven.", "There are six.", "There are eight.", "There are eleven."] },
         { i: "Cuenta y responde", q: "How many socks are there?", pic: "🧦🧦🧦🧦🧦🧦🧦🧦", options: ["There are eight.", "There are seven.", "There are nine.", "There are three."] },
-        { i: "Cuenta y responde", q: "How many cookies are there?", pic: "🍪", options: ["There is one.", "There are one.", "There are two.", "There isn't."] },
+        { i: "Cuenta y responde", q: "How many cookies are there?", pic: "🍪", options: ["There is one.", "There are one.", "There are two.", "There isn’t."] },
         { i: "¿Qué significa?", q: "How many…?", options: ["¿Cuántos…?", "¿Cómo…?", "¿Dónde…?", "¿Qué…?"], oes: true },
         { i: "Cuenta y responde", q: "How many reindeer are there?", pic: "🦌🦌🦌🦌🦌🦌🦌🦌🦌", options: ["There are nine.", "There are eight.", "There are ten.", "There are nineteen."] }
       ]
@@ -64,7 +64,7 @@ GAME.addSubject({
         { i: "Completa la frase", q: "The star is ___ the top of the tree.", pic: "⭐🎄", options: ["on", "under", "in", "next"] },
         { i: "Completa la frase", q: "The toys are ___ the box.", pic: "📦🧸", options: ["in", "under", "next", "at"] },
         { i: "Completa la frase", q: "The cat is ___ the dog.", pic: "🐱🐶", options: ["next to", "in", "on top", "under to"] },
-        { i: "Elige la frase correcta", q: "Hay un calcetín al lado de la chimenea.", qes: true, options: ["There is a sock next to the chimney.", "There are a sock next to the chimney.", "There is a sock under the chimney.", "Is there a sock in the chimney."] },
+        { i: "Elige la frase correcta", q: "Hay un calcetín al lado de la chimenea.", qes: true, options: ["There is a sock next to the chimney.", "There are a sock next to the chimney.", "There is a sock under the chimney.", "Is there a sock in the chimney?"] },
         { i: "Responde", q: "Where is Santa? He is ___ his sleigh.", pic: "🛷🎅", options: ["in", "under", "next", "at the"] }
       ]
     }
