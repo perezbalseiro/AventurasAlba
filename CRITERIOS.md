@@ -1,0 +1,161 @@
+# Criterios estándar de «Las Aventuras de Alba»
+
+Este es el estándar del proyecto: todo lo que Jorge ha ido pidiendo y que se aplica **siempre**, sin que haga falta repetirlo.
+Cualquier trabajo nuevo (una aventura, una canción, un cambio de la web) debe cumplirlo. Si un pedido concreto contradice algo de aquí,
+manda el pedido, y se actualiza este documento.
+
+Índice: [1. Diseño general](#1-diseño-general) · [2. Web y portal](#2-web-y-portal) · [3. SEO y URLs](#3-seo-y-urls) ·
+[4. Aventuras: estructura común](#4-aventuras-estructura-común) · [5. Tipos de juego](#5-tipos-de-juego) ·
+[6. Contenido y textos](#6-contenido-y-textos) · [7. Jugador, progreso y ranking](#7-jugador-progreso-y-ranking) ·
+[8. Canta con Alba](#8-canta-con-alba) · [9. APK Android](#9-apk-android) · [10. Imágenes y personaje](#10-imágenes-y-personaje) ·
+[11. Versiones y publicación](#11-versiones-y-publicación) · [12. Checklist de una aventura nueva](#12-checklist-de-una-aventura-nueva)
+
+---
+
+## 1. Diseño general
+
+- **Tablet en horizontal, sin scroll.** Las aventuras y el catálogo se ven siempre en horizontal (web y APK) y todo cabe en la pantalla sin desplazarse,
+  aunque eso reduzca el tamaño en la web. En vertical se muestra el aviso «Gira la tablet».
+- **Diseño en rejilla (grid) definida en %/vh**, no a base de probar tamaños. Cada pantalla se maqueta con filas y columnas en proporciones fijas y
+  **una única separación** entre bloques (variable `--g`). Ejemplo de referencia: la pantalla de preguntas del Bosque
+  (`#app.screen-quiz`: 2 % arriba, enunciado 18 %, hueco fijo de respuesta 14 %, margen inferior 10,2 %, `--g: 2.4vh`).
+- **Huecos fijos**: lo que aparece después (el mensaje de acierto/fallo) tiene su hueco reservado para que nada salte ni se mueva.
+- **Márgenes proporcionados**: el margen de abajo parecido al de arriba; el contenido solo pisa un poco (≈15 %) la franja decorativa del fondo.
+- **Ocupar todo el ancho del navegador** (sin `max-width`), como «Canta con Alba». No dejar pantallas vacías: preguntas y respuestas llenan el espacio.
+- **Portada e historia de cada aventura en dos columnas** (clase `.split`): el personaje de Alba en el tercio izquierdo; título, botones y viñeta
+  centrados en los dos tercios derechos. Resto de pantallas, una columna.
+- **Cabeceras unificadas** en todas las aventuras: botón dorado con flecha ← (no la casita), la cara de Alba en un círculo con borde, iconos pequeños
+  (≈4vh, unos 2/3 del tamaño original) y el **título completo de la aventura en UNA línea**.
+- **Botones de la portada de una aventura**: «Empezar la aventura» y «Ver la historia» en la misma línea y con la misma altura; debajo «🏆 Ranking»;
+  debajo «Salir» (vuelve al catálogo).
+- **Botones de texto**, sin logos de marcas (se rechazó el logo de Android). Los iconos son emojis o dibujos propios.
+- **Títulos en una sola línea** aunque haya que reducir la letra (tamaño con `cqi`/`vh`).
+- Cada aventura tiene su propia paleta y ambientación, pero los mismos componentes (cabecera, botones, rejilla, iconos) que las demás.
+
+## 2. Web y portal
+
+- `index.html` es la **landing solo web**: presentación de Alba (foto cotidiana, ambiente cálido de barrio), botón **JUGAR** muy visible.
+  `aventuras.html` es el **catálogo** visual para tablet en horizontal, y es lo que abre la APK.
+- Páginas aparte (no dentro de la landing): Changelog, Contacto, Canciones, Descargar APK (`descargar`, guía de instalación con Family Link).
+- **Menú**: «Descargar APK Android» en negrita terracota. En móvil (≤1000px) todo en una fila: logo y título a la izquierda, «Jugar» y ☰ a la derecha.
+- **Título de la portada** «Las Aventuras de Alba» en una línea. Texto de presentación **justificado** (alineado a la izquierda), JUGAR centrado debajo.
+- **Pie**: «Hecho con cariño para mi hija Alba - perezbalseiro.com», con enlace a https://perezbalseiro.com.
+- **Catálogo**: caben 4 tarjetas; con más, se desliza en horizontal **sin barra de scroll y con flechas discretas** a los lados.
+  «Canta con Alba» va la primera. Arriba, el saludo «👋 ¡Hola, …!» con el nombre del jugador.
+- **Pantalla completa** al tocar en el catálogo y en los juegos (web en tablet), con la orientación bloqueada en horizontal.
+- **Rutas relativas** siempre (el sitio debe funcionar igual con otro dominio o carpeta).
+- **HTTPS obligatorio** (`.htaccess` redirige http → https y www → raíz).
+- **Sin cookies ni Google Analytics.** Si se mide algo, analítica sin cookies.
+- Datos públicos de Alba aprobados: 8 años (la edad se calcula sola), vive en Montroi, colegio Sant Pere Apòstol de Real (en un colegio dibujado).
+  El correo de contacto **no** aparece en la web, solo dentro de `api/contacto.php`.
+
+## 3. SEO y URLs
+
+- **URLs limpias** (enmascaramiento): `/aventuras`, `/canciones`, `/contacto`… sin `.html` ni `.php`. Las antiguas redirigen con 301. Nunca listados de carpetas.
+  Ojo: una carpeta no puede llamarse igual que una página (pasó con `/canciones`).
+- **La web está abierta a Google**: `robots.txt` permite rastrear y hay `sitemap.xml`.
+- **Cada página pública** lleva `<title>` y `meta description` propios, `canonical`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `es_ES`)
+  y se añade al `sitemap.xml`. Títulos orientados a búsquedas reales: «Juego de … para 3º de Primaria».
+- **Cada aventura nueva**: su `index.html` con estos metadatos y su línea en el sitemap.
+- **`/aventuras` lleva `noindex` a propósito** (es el catálogo de la app, casi sin texto). No quitarlo.
+- Search Console ya está verificado; tras publicar páginas nuevas, pedir indexación.
+
+## 4. Aventuras: estructura común
+
+- **Una carpeta por aventura** en `www/` con nombre en PascalCase (p. ej. `BosqueDeLasEstrellas/`, `SalvaLaNavidad/`), copiando una aventura existente como base.
+- **Historia y lore**: cada aventura tiene una historia de introducción con ambientación, un **villano** que causa el problema (la Niebla del Olvido,
+  Mister Muddle) y un **guía** que acompaña a Alba (Lumi la luciérnaga, Pip el petirrojo). La historia se cuenta en viñetas con «Seguir» y
+  un botón **«Saltar la historia»**.
+- **Alba lleva un disfraz distinto en cada aventura** (bruja, ayudante de Santa…), con la imagen que da Jorge, **sin modificarla**.
+- **Estructura de juego**: un mapa con **6 tierras iguales (rejilla 3×2)**, cada tierra con **4 bloques de 10 preguntas** (240 preguntas por aventura).
+  Cada tierra tiene su intro y su final de historia.
+- **Nivel**: 3º de Primaria (curso 2026-27), currículo de la Comunitat Valenciana / España. Asignaturas posibles: Mates, Lengua, Valencià,
+  Naturales, Sociales, English.
+- **Voz**: las preguntas se pueden escuchar (síntesis de voz del navegador, en el idioma de la pregunta).
+- Registrar la aventura en `www/js/config.js` (`AVENTURAS`), con `progressKey`, `tags` y `nueva: true` mientras sea la última.
+
+## 5. Tipos de juego
+
+### Quiz (el actual)
+- Pregunta + **4 opciones**; en los datos **la primera opción es la correcta** (el juego las baraja). `tip` opcional para explicar el fallo.
+- Formatos ya usados: pregunta directa, completar el hueco (`___`), contar (emojis), elegir la frase bien ordenada (frases desordenadas, solo una bien),
+  singular/plural, vocabulario con imagen (emoji).
+- Aventuras de idiomas: enunciado en castellano (`i`) y pregunta en el idioma (`q`), con dibujo (`pic`) si ayuda.
+
+### Juegos de imágenes (próximo tipo)
+- Mismas reglas de diseño (rejilla, horizontal, sin scroll, cabecera común, ranking, nombre del jugador).
+- Propuesta de formatos: elegir la imagen correcta entre 4, emparejar palabra e imagen, encontrar la diferencia, ordenar imágenes de una secuencia.
+- Imágenes ligeras (WebP/JPG optimizado o SVG/emoji) para que cargue rápido en la tablet.
+
+### Música / karaoke
+- «Canta con Alba» (ver el apartado 8).
+
+## 6. Contenido y textos
+
+- **Idioma**: castellano en toda la web; las aventuras de idiomas usan el idioma que practican, con ayudas en castellano.
+- **Mayúsculas y puntuación, el mismo criterio en todo**:
+  - Respuestas que son **palabras o expresiones sueltas → en minúscula** (salvo nombres propios y, en inglés, días, meses e «I»).
+  - **Frases completas → mayúscula inicial y terminan en `.`, `?` o `!`** (con `¿`/`¡` de apertura en castellano).
+  - Huecos al inicio de frase mantienen la mayúscula de la palabra que va ahí.
+  - Apóstrofo tipográfico `’` (It’s, don’t).
+  - Comillas latinas «…» en los textos en castellano.
+- Las opciones incorrectas deben ser **plausibles** y del mismo tipo/forma que la correcta.
+- Textos cortos, cercanos y dirigidos al jugador **por su nombre**.
+- Contenido adecuado para 8 años; nada de miedo de verdad: los villanos son traviesos, no malvados.
+
+## 7. Jugador, progreso y ranking
+
+- El **nombre del jugador se pide una sola vez, en el catálogo** (`js/jugador.js`) y lo usan todas las aventuras para hablarle y para el ranking.
+  Se cambia tocando «¡Hola, X!». Máximo 12 letras y filtro de palabrotas (lo valida el servidor).
+- **Progreso por dispositivo** (localStorage, una clave por aventura: `alba-<aventura>-v1`). La app tiene su propio progreso, aparte de la web.
+- **Ranking global por aventura**: Top 5 en una pantalla aparte desde la portada de la aventura. API `api/ranking.php` (PHP 8.5 + MySQL),
+  columna `aventura` con un id propio (p. ej. `bosque-estrellas`, `salva-navidad`). Se guarda el mejor récord del dispositivo;
+  **borrar el progreso crea un id nuevo** y el récord viejo se queda.
+- Sin conexión, el juego funciona y el ranking muestra un aviso.
+
+## 8. Canta con Alba
+
+- Canciones en `www/canciones/audio/` y la lista en `js/canciones.js`; las letras para el karaoke en `js/letras.js` (`[segundo, línea]`).
+- **La canción más reciente siempre la primera** de la lista (la rejilla se llena por columnas).
+- Cada canción nueva lleva su **karaoke** sincronizado (ajustable con `canciones.html?ajustar`).
+- Portadas en 2 filas que se deslizan con flechas, sin barra de scroll.
+- Los MP3 no van dentro de la APK ni en la caché del service worker.
+
+## 9. APK Android
+
+- La APK abre el catálogo online (`https://aventurasalba.es/aventuras?app`), así las novedades llegan **sin reinstalar**. Sin internet, `offline.html`.
+- **Siempre en horizontal** (sensorLandscape) y **pantalla completa inmersiva**: sin barra de estado ni de navegación.
+- Botón **«Salir»** en el catálogo (solo dentro de la APK).
+- **Firma fija** (`android-extra/debug.keystore`) para actualizar sin desinstalar.
+- **Aviso de versión**: si cambia algo de la app nativa, subir `SITE.apkVersion` (+1) en `config.js`; las tablets con versión menor verán «Actualizar».
+  Avisar siempre a Jorge cuando haya que instalar una APK nueva.
+- **Icono**: la cara de Alba llenando el icono (cuadrado con esquinas redondeadas), fondo cálido `#ffd8a8`. Nada de círculo pequeño con fondo negro.
+
+## 10. Imágenes y personaje
+
+- **Las imágenes que da Jorge se usan sin modificar**, solo adaptándolas al juego (recortes, tamaños).
+- **Logo**: la cara de Alba rubia (de `img/alba-calle.jpg`), circular y con **fondo transparente**. El mismo en cabecera, favicon, iconos PWA y APK
+  (lo genera `tools/logo.py`).
+- En la landing, la foto cotidiana; los disfraces solo dentro de cada aventura.
+
+## 11. Versiones y publicación
+
+- **Versionado semántico** en `SITE.version` (`config.js`): parche (1.3.x) para correcciones, menor (1.x.0) para novedades (aventura nueva, canción, funcionalidad).
+  Si Jorge dice «mantener la versión», se cambia sin subir el número.
+- Cada versión con su **entrada en el Changelog** (`CHANGELOG` en `config.js`), la más reciente arriba, contando lo nuevo para el jugador.
+- **Subir `VERSION` del service worker** (`www/sw.js`) en cada publicación para que no se quede la versión antigua, y añadir ahí los ficheros nuevos.
+- **Flujo de trabajo**: rama → Pull Request → Jorge lo fusiona (o pide que se fusione) → el CI compila la APK y publica por FTP en `/proyectos/aventurasalba`
+  (dominio aventurasalba.es) y comprueba las URLs y la API.
+- **Antes de tocar algo del servidor** (BD, credenciales nuevas): probar el acceso con una prueba temporal, borrarla y confirmárselo a Jorge.
+- Comprobar siempre con capturas de tablet en horizontal (sin scroll) antes de dar algo por terminado.
+
+## 12. Checklist de una aventura nueva
+
+1. Carpeta `www/<NombreAventura>/` copiando una existente; imagen de Alba disfrazada que da Jorge, sin modificar.
+2. Historia con lore, villano, guía, viñetas y «Saltar la historia».
+3. Portada en dos columnas, cabecera común con título en una línea, botones estándar (Empezar + Ver historia, Ranking, Salir).
+4. Mapa 3×2 con 6 tierras × 4 bloques × 10 preguntas, nivel 3º de Primaria, criterio de mayúsculas y puntuación.
+5. Rejilla en %/vh, horizontal, sin scroll, ancho completo.
+6. Nombre del jugador común, progreso `alba-<id>-v1`, ranking con su id de aventura.
+7. Metadatos SEO + sitemap; añadirla a `AVENTURAS` (`nueva: true`), Changelog, `SITE.version` y `sw.js`.
+8. Capturas en tablet horizontal y PR para Jorge.
