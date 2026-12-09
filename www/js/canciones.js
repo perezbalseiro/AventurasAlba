@@ -9,5 +9,6 @@ window.CANCIONES = [
   { id: 'zampona-2', title: 'Zampona II – El terror de las ovejas', file: 'canciones/audio/zampona-2.mp3', duration: 186, icon: '🐑', colors: ['#aed581', '#689f38'] },
   { id: 'caraculo', title: 'Caraculo', file: 'canciones/audio/caraculo.mp3', duration: 170, icon: '😜', colors: ['#ffd54f', '#ff8a65'] },
   { id: 'alberto', title: 'Alberto', file: 'canciones/audio/alberto.mp3', duration: 160, icon: '🐱', colors: ['#ffcc80', '#a1887f'] },
-  { id: 'nana', title: 'Nana', file: 'canciones/audio/nana.mp3', duration: 205, icon: '🌙', colors: ['#5c6bc0', '#1b1446'] }
+  { id: 'nana', title: 'Nana', file: 'canciones/audio/nana.mp3', duration: 205, icon: '🌙', colors: ['#5c6bc0', '#1b1446'] },
+  { id: 'la-lista-de-alba', title: 'La lista de Alba', file: 'canciones/audio/la-lista-de-alba.mp3', duration: 213, icon: '🎄', colors: ['#e53935', '#2e7d32'] }
 ];

@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.2.1',
+  version: '1.3.0',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -19,13 +19,13 @@ window.AVENTURAS = [
   {
     id: 'canciones',
     title: 'Canta con Alba',
-    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto y una nana para dormir. Toca una portada y canta con la letra en modo karaoke.',
+    desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto, una nana para dormir y «La lista de Alba» para Navidad. Toca una portada y canta con la letra en modo karaoke.',
     url: 'cantar',
     image: 'img/alba-cantando.jpg',
     short: 'Canta con Alba',
     color: '#f06292',
     notes: true,                              // notas musicales flotando en la tarjeta
-    tags: ['Música', '9 canciones', 'Karaoke'],
+    tags: ['Música', '10 canciones', 'Karaoke'],
     nueva: false
   },
   {
@@ -57,6 +57,12 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.3.0', date: '2026-12-09',
+    changes: [
+      'Nueva canción de Navidad en «Canta con Alba»: «La lista de Alba», con su letra en modo karaoke.'
+    ]
+  },
   {
     version: '1.2.1', date: '2026-12-09',
     changes: [
