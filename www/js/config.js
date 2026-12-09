@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.3.0',
+  version: '1.3.1',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -57,6 +57,12 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.3.1', date: '2026-12-09',
+    changes: [
+      'Las canciones salen de la más nueva a la más antigua: primero «La lista de Alba (Villancico 2026)» y después la del cumpleaños.'
+    ]
+  },
   {
     version: '1.3.0', date: '2026-12-09',
     changes: [

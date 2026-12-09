@@ -1,5 +1,5 @@
 /* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'aventuras-alba-v46';
+const VERSION = 'aventuras-alba-v47';
 const G = 'BosqueDeLasEstrellas/';
 const N = 'SalvaLaNavidad/';
 const FILES = ['./', 'css/portal.css', 'js/config.js', 'js/portal.js', 'aventuras', 'changelog', 'contacto', 'descargar', 'canciones', 'cantar', 'css/reproductor.css', 'css/cantar.css', 'js/canciones.js', 'js/reproductor.js', 'js/letras.js', 'css/catalogo.css', 'js/catalogo.js', 'js/fullscreen.js', 'js/jugador.js', 'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/alba-cantando.jpg', 'img/barrio.svg', 'favicon.ico', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png', 'manifest.webmanifest', 'offline.html',
