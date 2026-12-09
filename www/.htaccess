@@ -37,11 +37,13 @@ Options -Indexes
   RewriteRule ^(.+?)/?$ $1.php [L]
 </IfModule>
 
-# Evita que buscadores indexen el juego
 <IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow"
+  # Las páginas son indexables (cada una lleva su <meta name="robots">); la APK y la página sin conexión no
+  <FilesMatch "\.(apk|php)$|^offline\.html$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
   # Que el navegador (y la app) pregunte siempre si hay versión nueva antes de usar lo guardado
-  <FilesMatch "\.(html|js|css|webmanifest|json|jpg|jpeg|png|svg|ico)$">
+  <FilesMatch "\.(html|js|css|webmanifest|json|jpg|jpeg|png|svg|ico|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

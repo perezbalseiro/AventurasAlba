@@ -2,3 +2,8 @@
   Require all denied
 </Files>
 Options -Indexes
+
+# Que los buscadores no indexen la API
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

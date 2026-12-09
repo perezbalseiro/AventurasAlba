@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.2.0',
+  version: '1.2.1',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -57,6 +57,13 @@ window.AVENTURAS = [
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.2.1', date: '2026-12-09',
+    changes: [
+      'La web ya se puede encontrar en Google: se quita el bloqueo a los buscadores y se añaden robots.txt y sitemap.xml.',
+      'Cada página tiene su título y su descripción para los buscadores, y una imagen para cuando se comparte por WhatsApp o redes.'
+    ]
+  },
   {
     version: '1.2.0', date: '2026-12-08',
     changes: [
