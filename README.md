@@ -24,7 +24,9 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
   El modo app se activa solo dentro de la APK (o con `?app` en la URL, para probarlo en el navegador).
 
 Todas las rutas son relativas: funcionará igual cuando se apunte un dominio propio.
-No se indexa en buscadores (`robots.txt`, `noindex` y `X-Robots-Tag`).
+Abierta a Google (`robots.txt` y `sitemap.xml`); solo `/aventuras` lleva `noindex` a propósito.
+
+**Criterios del proyecto:** ver [CRITERIOS.md](CRITERIOS.md).
 
 ## Añadir una aventura nueva
 
