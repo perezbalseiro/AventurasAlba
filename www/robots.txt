@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Disallow: /api/
+Disallow: /descargas/
+Disallow: /aventuras?app
+
+Sitemap: https://aventurasalba.es/sitemap.xml
