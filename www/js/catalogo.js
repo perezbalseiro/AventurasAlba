@@ -10,6 +10,10 @@
     catch (e) { return null; }
   }
 
+  // Etiquetas fijas de cada aventura: tipo de juego y asignatura
+  const chips = a => [a.tipo, a.asignatura].filter(Boolean).length
+    ? `<span class="chips">${[a.tipo, a.asignatura].filter(Boolean).map((t, i) => `<i class="${i ? 'subj' : 'kind'}">${esc(t)}</i>`).join('')}</span>` : '';
+
   let total = 0;
   document.getElementById('shelf').innerHTML = AVENTURAS.map((a, i) => {
     const st = stars(a); if (st) total += st;
@@ -18,7 +22,7 @@
       ${a.notes ? '<span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span>' : ''}
       ${a.nueva ? '<span class="badge">¡Nueva!</span>' : ''}
       ${st ? `<span class="got">★ ${st}</span>` : ''}
-      <span class="label"><b>${esc(a.short || a.title)}</b><span class="play">▶</span></span>
+      <span class="label"><span class="txt">${chips(a)}<b>${esc(a.short || a.title)}</b></span><span class="play">▶</span></span>
     </a>`;
   }).join('') + `<div class="tile soon" style="animation-delay:${AVENTURAS.length * 0.12}s"><span class="q">?</span><span class="label"><b>Próximamente</b></span></div>`;
 

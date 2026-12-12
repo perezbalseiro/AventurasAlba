@@ -1,0 +1,4 @@
+/* Tesoro del Mar: azul de mar, burbujas que suben y arena en la orilla */
+:root { --bg1: #01365c; --bg2: #015a8a; --bg3: #0a8bb0; --title: #fff; --title-sh: #006064; --glow: rgba(128,222,234,.55);
+  --fog: #b2ebf2; --ground: #e8c98e; --ground2: #f3dcaa; --pt: #e0f7fa; }
+#sky .pt { font-weight: 300; opacity: .5; }

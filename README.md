@@ -12,8 +12,14 @@ www/                        ← se sube por FTP a /proyectos/aventurasalba
 ├── contacto.php            ← envía el formulario de contacto por correo
 ├── js/config.js            ← AQUÍ se añaden aventuras y entradas del changelog
 ├── descargas/              ← la APK (la pone GitHub Actions)
-├── BosqueDeLasEstrellas/   ← 1ª aventura (cada aventura, su carpeta)
-└── SalvaLaNavidad/         ← «Alba Saves Christmas», aventura de inglés (preguntas en js/data/)
+├── css/quiz.css + js/quiz/motor.js ← motor común de las aventuras de tipo Quiz
+├── BosqueDeLasEstrellas/   ← 1ª aventura, Cultura general (cada aventura, su carpeta)
+├── SalvaLaNavidad/         ← «Alba Saves Christmas», Inglés (preguntas en js/data/)
+├── EscuelaDeLosNumeros/    ← Matemáticas      ┐
+├── OlimpiadasDeLasPalabras/← Lengua Castellana │ usan el motor común:
+├── FallesMagiques/         ← Valencià          │ js/aventura.js (textos), css/tema.css (colores)
+├── TesoroDelMar/           ← Ciencias Naturales│ y js/data/ (6 tierras × 4 bloques × 10 preguntas)
+└── MapaPerdido/            ← Ciencias Sociales ┘
 ```
 
 ## Web y app
@@ -30,8 +36,9 @@ Abierta a Google (`robots.txt` y `sitemap.xml`); solo `/aventuras` lleva `noinde
 
 ## Añadir una aventura nueva
 
-1. Crea la carpeta `www/<NombreDeLaAventura>/` con su `index.html` (puedes copiar `BosqueDeLasEstrellas/` como base).
-2. Añádela a `AVENTURAS` en `www/js/config.js`.
+1. Crea la carpeta `www/<NombreDeLaAventura>/`. Para un Quiz, copia una de las aventuras con motor común (p. ej. `MapaPerdido/`):
+   cambia `js/aventura.js` (títulos, historia, guía, ranking), `css/tema.css` (colores), `img/` y las preguntas de `js/data/`.
+2. Añádela a `AVENTURAS` en `www/js/config.js`, con `tipo` y `asignatura`, y su id de ranking en `www/api/ranking.php`.
 3. Añade una entrada en `CHANGELOG` y sube `SITE.version`.
 4. Añade sus ficheros a la lista de `www/sw.js` y sube su `VERSION`.
 

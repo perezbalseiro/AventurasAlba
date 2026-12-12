@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.3.2',
+  version: '1.4.0',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -14,7 +14,12 @@ window.SITE = {
   apk: 'descargas/AventurasAlba.apk'
 };
 
-/* Aventuras publicadas. La primera de la lista es la más nueva si pones nueva: true. */
+/* Aventuras publicadas. La primera de la lista es la más nueva si pones nueva: true.
+   Cada aventura lleva dos etiquetas fijas, que se ven en el catálogo y en la web:
+     tipo:       'Quiz' (preguntas con 4 respuestas), 'Música'… (en el futuro, otros tipos de juego)
+     asignatura: 'Matemáticas', 'Lengua Castellana', 'Valencià', 'Ciencias Naturales', 'Ciencias Sociales',
+                 'Inglés' o 'Cultura general' (las que mezclan varias asignaturas)
+   y en tags, los temas que trata. */
 window.AVENTURAS = [
   {
     id: 'canciones',
@@ -25,8 +30,79 @@ window.AVENTURAS = [
     short: 'Canta con Alba',
     color: '#f06292',
     notes: true,                              // notas musicales flotando en la tarjeta
-    tags: ['Música', '10 canciones', 'Karaoke'],
+    tipo: 'Música',
+    tags: ['10 canciones', 'Karaoke'],
     nueva: false
+  },
+  {
+    id: 'numeros',
+    title: 'Alba y la Escuela de los Números',
+    desc: 'Borratón, el Borrador Travieso, ha borrado los números de la escuela y le pone orejas de burro a quien se lía. Sumas, restas, tablas, repartos, medidas y geometría de 3º de Primaria.',
+    url: 'EscuelaDeLosNumeros/',
+    image: 'EscuelaDeLosNumeros/img/alba.jpg',
+    short: 'La Escuela de los Números',
+    color: '#43a047',
+    progressKey: 'alba-numeros-v1',
+    tipo: 'Quiz',
+    asignatura: 'Matemáticas',
+    tags: ['Números', 'Sumas y restas', 'Tablas', 'Medidas', 'Geometría'],
+    nueva: true
+  },
+  {
+    id: 'palabras',
+    title: 'Alba y las Olimpiadas de las Palabras',
+    desc: 'El Duende Tachón ha llenado de faltas las Olimpiadas del parque. Ortografía, tildes, gramática, verbos, vocabulario y oraciones de 3º de Primaria.',
+    url: 'OlimpiadasDeLasPalabras/',
+    image: 'OlimpiadasDeLasPalabras/img/alba.jpg',
+    short: 'Las Olimpiadas de las Palabras',
+    color: '#1e88e5',
+    progressKey: 'alba-palabras-v1',
+    tipo: 'Quiz',
+    asignatura: 'Lengua Castellana',
+    tags: ['Ortografía', 'Tildes', 'Gramática', 'Verbos', 'Vocabulario'],
+    nueva: true
+  },
+  {
+    id: 'falles',
+    title: 'Alba i les Falles Màgiques',
+    desc: 'El Ninot Embolicaire ha cobrado vida y ha embolicado las palabras de las Fallas. Ortografia, vocabulari, gramàtica, verbs i cultura valenciana de 3r de Primària.',
+    url: 'FallesMagiques/',
+    image: 'FallesMagiques/img/alba.jpg',
+    short: 'Les Falles Màgiques',
+    color: '#ff7043',
+    progressKey: 'alba-falles-v1',
+    tipo: 'Quiz',
+    asignatura: 'Valencià',
+    tags: ['Ortografia', 'Vocabulari', 'Verbs', 'Falles'],
+    nueva: true
+  },
+  {
+    id: 'mar',
+    title: 'Alba y el Tesoro del Mar',
+    desc: 'El Pirata Plasticón está llenando la playa de plástico. Animales, plantas, cuerpo humano, materia, energía y ecosistemas de 3º de Primaria.',
+    url: 'TesoroDelMar/',
+    image: 'TesoroDelMar/img/alba.jpg',
+    short: 'El Tesoro del Mar',
+    color: '#00acc1',
+    progressKey: 'alba-mar-v1',
+    tipo: 'Quiz',
+    asignatura: 'Ciencias Naturales',
+    tags: ['Animales', 'Plantas', 'Cuerpo humano', 'Materia', 'Ecosistemas'],
+    nueva: true
+  },
+  {
+    id: 'mapa',
+    title: 'Alba y el Mapa Perdido',
+    desc: 'Tiquitaca, la urraca, ha roto el Mapa de los Exploradores. Orientación, paisajes, el universo, la Comunitat Valenciana, la localidad y la historia de 3º de Primaria.',
+    url: 'MapaPerdido/',
+    image: 'MapaPerdido/img/alba.jpg',
+    short: 'El Mapa Perdido',
+    color: '#fb8c00',
+    progressKey: 'alba-mapa-v1',
+    tipo: 'Quiz',
+    asignatura: 'Ciencias Sociales',
+    tags: ['Mapas', 'Paisaje', 'Universo', 'Comunitat Valenciana', 'Historia'],
+    nueva: true
   },
   {
     id: 'navidad',
@@ -37,8 +113,10 @@ window.AVENTURAS = [
     short: 'Alba Saves Christmas',
     color: '#e53935',
     progressKey: 'alba-navidad-v1',
+    tipo: 'Quiz',
+    asignatura: 'Inglés',
     tags: ['English', 'Christmas', 'There is / are', 'Plurals', 'Animals'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'estrellas',
@@ -49,6 +127,8 @@ window.AVENTURAS = [
     short: 'El Bosque de las Estrellas',      // título corto para el catálogo
     color: '#7c4dff',                         // brillo de la tarjeta en el catálogo
     progressKey: 'alba-estrellas-v1',         // para mostrar las estrellas conseguidas
+    tipo: 'Quiz',                             // tipo de juego
+    asignatura: 'Cultura general',            // mezcla todas las asignaturas
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: false
   }
@@ -58,7 +138,20 @@ window.AVENTURAS = [
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
   {
-    version: '1.3.2', date: '2026-12-09',
+    version: '1.4.0', date: '2026-12-12',
+    changes: [
+      '¡Cinco aventuras nuevas, una por asignatura, con 240 preguntas de 3º de Primaria cada una!',
+      'Matemáticas: «Alba y la Escuela de los Números». Borratón, el Borrador Travieso, ha borrado los números de la escuela. Te ayuda Ábaco, un búho con gafas.',
+      'Lengua Castellana: «Alba y las Olimpiadas de las Palabras». El Duende Tachón ha llenado de faltas las pruebas del parque. Te ayuda Ardi, la ardilla entrenadora.',
+      'Valencià: «Alba i les Falles Màgiques», con Alba vestida de fallera. El Ninot Embolicaire ha embolicado las palabras de las Fallas. Te ayuda Taronjeta.',
+      'Ciencias Naturales: «Alba y el Tesoro del Mar». El Pirata Plasticón está llenando la playa de plástico. Te ayuda Estela, la estrella de mar.',
+      'Ciencias Sociales: «Alba y el Mapa Perdido». Tiquitaca, la urraca, ha roto el Mapa de los Exploradores. Te ayuda Rumbo, la brújula.',
+      'Cada aventura tiene su historia, su mapa con 6 lugares de 4 bloques de 10 preguntas, voz para escuchar las preguntas y su propio ranking.',
+      'Las aventuras llevan etiquetas: el tipo de juego (Quiz) y la asignatura. El Bosque de las Estrellas es de Cultura general y Alba Saves Christmas, de Inglés.'
+    ]
+  },
+  {
+    version: '1.4.0', date: '2026-12-09',
     changes: [
       'Textos revisados en las dos aventuras con un mismo criterio: las respuestas que son palabras sueltas van en minúscula (salvo nombres propios), y las frases completas empiezan con mayúscula y terminan con punto, interrogación o exclamación.',
       'Pequeñas correcciones de ortografía y puntuación en preguntas y pistas.'

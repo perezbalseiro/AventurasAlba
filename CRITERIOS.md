@@ -62,7 +62,12 @@ manda el pedido, y se actualiza este documento.
 
 ## 4. Aventuras: estructura común
 
-- **Una carpeta por aventura** en `www/` con nombre en PascalCase (p. ej. `BosqueDeLasEstrellas/`, `SalvaLaNavidad/`), copiando una aventura existente como base.
+- **Una carpeta por aventura** en `www/` con nombre en PascalCase (p. ej. `BosqueDeLasEstrellas/`, `SalvaLaNavidad/`, `MapaPerdido/`).
+- **Las aventuras de tipo Quiz usan el motor común** (`www/js/quiz/motor.js` + `www/css/quiz.css`). Cada aventura solo aporta `js/aventura.js`
+  (títulos, historia, guía, textos de ánimo, id de ranking, idioma de la voz y adornos del cielo), `css/tema.css` (paleta), `img/` y `js/data/`.
+  Una aventura Quiz nueva se hace copiando una de las que ya usan el motor (Escuela de los Números, Olimpiadas de las Palabras, Falles Màgiques,
+  Tesoro del Mar, Mapa Perdido). El Bosque y la Navidad tienen su propio código (anterior al motor).
+- **Una aventura por asignatura** (desde 1.4.0), además de la de Cultura general (Bosque) y la de Inglés (Navidad).
 - **Historia y lore**: cada aventura tiene una historia de introducción con ambientación, un **villano** que causa el problema (la Niebla del Olvido,
   Mister Muddle) y un **guía** que acompaña a Alba (Lumi la luciérnaga, Pip el petirrojo). La historia se cuenta en viñetas con «Seguir» y
   un botón **«Saltar la historia»**.
@@ -72,15 +77,25 @@ manda el pedido, y se actualiza este documento.
 - **Nivel**: 3º de Primaria (curso 2026-27), currículo de la Comunitat Valenciana / España. Asignaturas posibles: Mates, Lengua, Valencià,
   Naturales, Sociales, English.
 - **Voz**: las preguntas se pueden escuchar (síntesis de voz del navegador, en el idioma de la pregunta).
-- Registrar la aventura en `www/js/config.js` (`AVENTURAS`), con `progressKey`, `tags` y `nueva: true` mientras sea la última.
+- Registrar la aventura en `www/js/config.js` (`AVENTURAS`), con `progressKey`, `tipo`, `asignatura`, `tags` y `nueva: true` mientras sea de las últimas.
 
 ## 5. Tipos de juego
+
+### Etiquetas de cada aventura
+- Cada aventura lleva **dos etiquetas fijas** en `config.js`, que se ven en el catálogo (chapas sobre el título) y en la web:
+  - `tipo`: el tipo de juego. **«Quiz»** para las de preguntas con 4 respuestas (se eligió «Quiz» y no «Trivia» porque es un juego para aprender
+    de una asignatura, no de curiosidades). Otros tipos futuros tendrán su nombre (p. ej. «Imágenes»); «Canta con Alba» es «Música».
+  - `asignatura`: «Matemáticas», «Lengua Castellana», «Valencià», «Ciencias Naturales», «Ciencias Sociales», «Inglés»,
+    o **«Cultura general»** para las que mezclan varias asignaturas (el Bosque).
+- `tags` queda para los temas concretos (Tablas, Ortografía, Falles…).
 
 ### Quiz (el actual)
 - Pregunta + **4 opciones**; en los datos **la primera opción es la correcta** (el juego las baraja). `tip` opcional para explicar el fallo.
 - Formatos ya usados: pregunta directa, completar el hueco (`___`), contar (emojis), elegir la frase bien ordenada (frases desordenadas, solo una bien),
   singular/plural, vocabulario con imagen (emoji).
 - Aventuras de idiomas: enunciado en castellano (`i`) y pregunta en el idioma (`q`), con dibujo (`pic`) si ayuda.
+  Así está hecha también la de Valencià: instrucción en castellano, pregunta y respuestas en valenciano (voz `ca-ES`);
+  `qes: true` / `oes: true` cuando la pregunta o las respuestas van en castellano (p. ej. «¿Cómo se dice en valenciano?»).
 
 ### Juegos de imágenes (próximo tipo)
 - Mismas reglas de diseño (rejilla, horizontal, sin scroll, cabecera común, ranking, nombre del jugador).
@@ -109,7 +124,8 @@ manda el pedido, y se actualiza este documento.
   Se cambia tocando «¡Hola, X!». Máximo 12 letras y filtro de palabrotas (lo valida el servidor).
 - **Progreso por dispositivo** (localStorage, una clave por aventura: `alba-<aventura>-v1`). La app tiene su propio progreso, aparte de la web.
 - **Ranking global por aventura**: Top 5 en una pantalla aparte desde la portada de la aventura. API `api/ranking.php` (PHP 8.5 + MySQL),
-  columna `aventura` con un id propio (p. ej. `bosque-estrellas`, `salva-navidad`). Se guarda el mejor récord del dispositivo;
+  columna `aventura` con un id propio (`bosque-estrellas`, `salva-navidad`, `escuela-numeros`, `olimpiadas-palabras`, `falles-magiques`,
+  `tesoro-mar`, `mapa-perdido`). **Cada id nuevo hay que añadirlo a la lista `AVENTURAS` de `api/ranking.php`**, o el ranking lo rechaza. Se guarda el mejor récord del dispositivo;
   **borrar el progreso crea un id nuevo** y el récord viejo se queda.
 - Sin conexión, el juego funciona y el ranking muestra un aviso.
 
@@ -151,11 +167,12 @@ manda el pedido, y se actualiza este documento.
 
 ## 12. Checklist de una aventura nueva
 
-1. Carpeta `www/<NombreAventura>/` copiando una existente; imagen de Alba disfrazada que da Jorge, sin modificar.
+1. Carpeta `www/<NombreAventura>/` copiando una que use el motor común; imagen de Alba disfrazada que da Jorge, sin modificar (y su recorte de la cara).
 2. Historia con lore, villano, guía, viñetas y «Saltar la historia».
 3. Portada en dos columnas, cabecera común con título en una línea, botones estándar (Empezar + Ver historia, Ranking, Salir).
 4. Mapa 3×2 con 6 tierras × 4 bloques × 10 preguntas, nivel 3º de Primaria, criterio de mayúsculas y puntuación.
 5. Rejilla en %/vh, horizontal, sin scroll, ancho completo.
-6. Nombre del jugador común, progreso `alba-<id>-v1`, ranking con su id de aventura.
-7. Metadatos SEO + sitemap; añadirla a `AVENTURAS` (`nueva: true`), Changelog, `SITE.version` y `sw.js`.
+6. Nombre del jugador común, progreso `alba-<id>-v1`, ranking con su id de aventura (también en `api/ranking.php`).
+7. Metadatos SEO + sitemap; añadirla a `AVENTURAS` con `tipo`, `asignatura` y `nueva: true`; Changelog, `SITE.version`, `sw.js`
+   y la comprobación de URLs del CI (`.github/workflows/build.yml`).
 8. Capturas en tablet horizontal y PR para Jorge.
