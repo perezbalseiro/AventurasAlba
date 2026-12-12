@@ -1,0 +1,4 @@
+/* Falles Màgiques: cielo de la Nit del Foc, chispas de colores y la plaza al fondo */
+:root { --bg1: #22103d; --bg2: #4a1a5e; --bg3: #8a2f5c; --title: #ffd54f; --title-sh: #b71c1c; --glow: rgba(255,112,67,.5);
+  --fog: #ffccbc; --ground: #a1887f; --ground2: #bcaaa4; --pt: #ffd54f; }
+#sky .pt:nth-child(3n) { color: #ff8a80; } #sky .pt:nth-child(3n+1) { color: #80d8ff; }

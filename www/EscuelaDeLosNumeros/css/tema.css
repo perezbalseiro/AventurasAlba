@@ -1,0 +1,4 @@
+/* Escuela de los Números: pizarra verde, tizas y números que flotan */
+:root { --bg1: #12352a; --bg2: #1d5240; --bg3: #2a6b52; --title: #fff; --title-sh: #1b5e20; --glow: rgba(255,241,118,.45);
+  --fog: #e8f5e9; --ground: #8d6e63; --ground2: #a1887f; --pt: #f1f8e9; }
+#sky .pt { font-family: "Comic Sans MS", "Chalkboard SE", cursive; font-weight: 700; opacity: .35; }

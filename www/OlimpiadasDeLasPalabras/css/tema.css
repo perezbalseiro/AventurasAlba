@@ -1,0 +1,4 @@
+/* Olimpiadas de las Palabras: atardecer en el parque, pista de atletismo y letras que caen como hojas */
+:root { --bg1: #0f2c55; --bg2: #1d4f8c; --bg3: #3a78b5; --title: #ffd54f; --title-sh: #0d47a1; --glow: rgba(255,213,79,.5);
+  --fog: #ffe0b2; --ground: #c1543a; --ground2: #4f8a3a; --pt: #ffcc80; }
+#sky .pt { font-weight: 900; opacity: .45; }

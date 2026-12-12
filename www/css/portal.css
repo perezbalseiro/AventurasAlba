@@ -91,6 +91,7 @@ h3 { color: var(--terra-d); font-size: 1.4rem; }
 .ginfo .new { background: var(--terra); color: #fff; font-weight: 800; padding: 2px 10px; border-radius: 999px; font-size: .85rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags i { font-style: normal; font-size: .8rem; background: #fdebd8; color: var(--terra-d); padding: 3px 10px; border-radius: 999px; font-weight: 800; }
+.tags i.main { background: var(--terra-d); color: #fff; }
 .center { text-align: center; margin-top: 26px; }
 
 .download { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }

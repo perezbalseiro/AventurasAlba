@@ -11,7 +11,7 @@
       <div>
         <b>${esc(a.title)}</b>${a.nueva ? ' <span class="new">¡Nueva!</span>' : ''}
         <p>${esc(a.desc)}</p>
-        <span class="tags">${(a.tags || []).map(t => `<i>${esc(t)}</i>`).join('')}</span>
+        <span class="tags">${[a.tipo, a.asignatura].filter(Boolean).map(t => `<i class="main">${esc(t)}</i>`).join('')}${(a.tags || []).map(t => `<i>${esc(t)}</i>`).join('')}</span>
       </div>
     </article>`).join('');
 
