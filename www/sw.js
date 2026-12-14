@@ -1,5 +1,5 @@
 /* Caché para jugar sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'aventuras-alba-v49';
+const VERSION = 'aventuras-alba-v50';
 const G = 'BosqueDeLasEstrellas/';
 const N = 'SalvaLaNavidad/';
 const Q = ['EscuelaDeLosNumeros/', 'OlimpiadasDeLasPalabras/', 'FallesMagiques/', 'TesoroDelMar/', 'MapaPerdido/'];

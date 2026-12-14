@@ -59,6 +59,8 @@ manda el pedido, y se actualiza este documento.
 - **Cada aventura nueva**: su `index.html` con estos metadatos y su línea en el sitemap.
 - **`/aventuras` lleva `noindex` a propósito** (es el catálogo de la app, casi sin texto). No quitarlo.
 - Search Console ya está verificado; tras publicar páginas nuevas, pedir indexación.
+- **Nada de redirecciones con JavaScript o `meta refresh`**: una página que cambia de dirección se redirige con 301 en `.htaccess`.
+  Las direcciones que no existen muestran `404.html` (con `noindex` y `<base href="/">`, la única excepción a las rutas relativas).
 
 ## 4. Aventuras: estructura común
 

@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.4.0',
+  version: '1.4.1',
   // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -132,11 +132,17 @@ window.AVENTURAS = [
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: false
   }
-  // { id: 'otra', title: '...', desc: '...', url: 'OtraAventura/', image: '...', tags: [] },
 ];
 
 /* Changelog: la entrada más reciente arriba. */
 window.CHANGELOG = [
+  {
+    version: '1.4.1', date: '2026-12-14',
+    changes: [
+      'Mejoras para Google: las direcciones antiguas (/juegos e /instalar) redirigen directamente a /aventuras y /descargar.',
+      'Nueva página «No encontrada» con enlaces al inicio y a las aventuras, para cuando una dirección no existe.'
+    ]
+  },
   {
     version: '1.4.0', date: '2026-12-12',
     changes: [
