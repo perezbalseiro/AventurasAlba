@@ -1,6 +1,6 @@
 User-agent: *
 Disallow: /api/
 Disallow: /descargas/
-Disallow: /aventuras?app
+Disallow: /aventuras/?app
 
 Sitemap: https://aventurasalba.es/sitemap.xml

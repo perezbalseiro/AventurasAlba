@@ -1,3 +1,7 @@
+# =====================================================================
+# Configuración del servidor (Apache de OVH) para aventurasalba.es
+# =====================================================================
+
 # Sin listados de carpetas; la barra final de las carpetas la pone mod_rewrite (más abajo)
 Options -Indexes
 # Página propia para las direcciones que no existen (devuelve 404 y no se indexa)
@@ -6,21 +10,27 @@ ErrorDocument 404 /404.html
   DirectorySlash Off
 </IfModule>
 
-# Forzar HTTPS (método recomendado por OVH)
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # --- Dominio único y HTTPS (método recomendado por OVH) ---
   # www.aventurasalba.es -> aventurasalba.es
   RewriteCond %{HTTP_HOST} ^www\.aventurasalba\.es$ [NC]
   RewriteRule ^(.*)$ https://aventurasalba.es/$1 [R=301,L]
   RewriteCond %{SERVER_PORT} 80
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-  # Direcciones antiguas que ya no existen: 301 de verdad (antes eran páginas con redirección por JavaScript)
-  RewriteRule ^juegos(\.html)?$ https://%{HTTP_HOST}/aventuras [R=301,L]
+  # --- Direcciones antiguas: 301 a la nueva (las de la APK conservan ?app) ---
+  RewriteRule ^(juegos|aventuras)(\.html)?$ https://%{HTTP_HOST}/aventuras/ [R=301,L]
   RewriteRule ^instalar(\.html)?$ https://%{HTTP_HOST}/descargar [R=301,L]
+  RewriteRule ^canciones\.html$ https://%{HTTP_HOST}/canciones/ [R=301,L]
+  RewriteRule ^cantar(\.html)?$ https://%{HTTP_HOST}/canciones/cantar [R=301,L]
+  #   Hasta la 1.4 cada aventura estaba en la raíz; desde la 1.5 están dentro de aventuras/
+  RewriteRule ^(BosqueDeLasEstrellas|SalvaLaNavidad|EscuelaDeLosNumeros|OlimpiadasDeLasPalabras|FallesMagiques|TesoroDelMar|MapaPerdido)/?$ https://%{HTTP_HOST}/aventuras/$1/ [R=301,L]
+  RewriteRule ^(BosqueDeLasEstrellas|SalvaLaNavidad|EscuelaDeLosNumeros|OlimpiadasDeLasPalabras|FallesMagiques|TesoroDelMar|MapaPerdido)/(.+)$ https://%{HTTP_HOST}/aventuras/$1/$2 [R=301,L,NE]
 
-  # URLs limpias (sin .html ni .php)
-  # 1) Las direcciones antiguas con .html redirigen a la limpia (conserva ?app de la APK)
+  # --- URLs limpias (sin .html ni .php) ---
+  # 1) Si se pide con .html (o index.html), 301 a la dirección limpia
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)index\.html[?\s]
   RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
@@ -28,13 +38,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} !^/offline\.html$
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
   RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
-  # 2) La dirección limpia sirve el fichero .html o .php que corresponda
-  #    /canciones es también la carpeta de los MP3: la página tiene prioridad
-  RewriteRule ^canciones/$ https://%{HTTP_HOST}/canciones [R=301,L]
-  RewriteRule ^canciones$ canciones.html [L]
-  # Como DirectorySlash está desactivado, las demás carpetas reciben aquí su barra final
+  # 2) Las carpetas (aventuras/, canciones/…) reciben su barra final, porque DirectorySlash está desactivado
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+  # 3) La dirección limpia sirve el fichero .html o .php que corresponda (/contacto, /canciones/cantar, /api/ranking…)
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
@@ -44,7 +51,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Las páginas son indexables (cada una lleva su <meta name="robots">); la APK y la página sin conexión no
+  # Las páginas son indexables (cada una lleva su <meta name="robots">); la APK, la API y las páginas sin conexión y 404 no
   <FilesMatch "\.(apk|php)$|^(offline|404)\.html$">
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
@@ -53,5 +60,6 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
 AddType application/manifest+json .webmanifest
 AddType application/vnd.android.package-archive .apk

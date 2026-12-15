@@ -8,7 +8,8 @@ manda el pedido, y se actualiza este documento.
 [4. Aventuras: estructura común](#4-aventuras-estructura-común) · [5. Tipos de juego](#5-tipos-de-juego) ·
 [6. Contenido y textos](#6-contenido-y-textos) · [7. Jugador, progreso y ranking](#7-jugador-progreso-y-ranking) ·
 [8. Canta con Alba](#8-canta-con-alba) · [9. APK Android](#9-apk-android) · [10. Imágenes y personaje](#10-imágenes-y-personaje) ·
-[11. Versiones y publicación](#11-versiones-y-publicación) · [12. Checklist de una aventura nueva](#12-checklist-de-una-aventura-nueva)
+[11. Versiones y publicación](#11-versiones-y-publicación) · [12. Checklist de una aventura nueva](#12-checklist-de-una-aventura-nueva) ·
+[13. Código y carpetas](#13-código-y-carpetas)
 
 ---
 
@@ -35,8 +36,8 @@ manda el pedido, y se actualiza este documento.
 ## 2. Web y portal
 
 - `index.html` es la **landing solo web**: presentación de Alba (foto cotidiana, ambiente cálido de barrio), botón **JUGAR** muy visible.
-  `aventuras.html` es el **catálogo** visual para tablet en horizontal, y es lo que abre la APK.
-- Páginas aparte (no dentro de la landing): Changelog, Contacto, Canciones, Descargar APK (`descargar`, guía de instalación con Family Link).
+  `aventuras/index.html` (`/aventuras/`) es el **catálogo** visual para tablet en horizontal, y es lo que abre la APK.
+- Páginas aparte (no dentro de la landing): Changelog, Contacto, Canciones (`/canciones/`), Descargar APK (`descargar`, guía de instalación con Family Link).
 - **Menú**: «Descargar APK Android» en negrita terracota. En móvil (≤1000px) todo en una fila: logo y título a la izquierda, «Jugar» y ☰ a la derecha.
 - **Título de la portada** «Las Aventuras de Alba» en una línea. Texto de presentación **justificado** (alineado a la izquierda), JUGAR centrado debajo.
 - **Pie**: «Hecho con cariño para mi hija Alba - perezbalseiro.com», con enlace a https://perezbalseiro.com.
@@ -51,24 +52,25 @@ manda el pedido, y se actualiza este documento.
 
 ## 3. SEO y URLs
 
-- **URLs limpias** (enmascaramiento): `/aventuras`, `/canciones`, `/contacto`… sin `.html` ni `.php`. Las antiguas redirigen con 301. Nunca listados de carpetas.
-  Ojo: una carpeta no puede llamarse igual que una página (pasó con `/canciones`).
+- **URLs limpias** (enmascaramiento): `/aventuras/`, `/canciones/`, `/contacto`… sin `.html` ni `.php`. Las antiguas redirigen con 301. Nunca listados de carpetas.
+  Una sección con varias páginas es una carpeta con su `index.html` (así no choca una carpeta con una página del mismo nombre).
+  Desde la 1.5.0 las aventuras están en `/aventuras/<Aventura>/` y «Canta con Alba» en `/canciones/cantar`; las direcciones de antes redirigen con 301.
 - **La web está abierta a Google**: `robots.txt` permite rastrear y hay `sitemap.xml`.
 - **Cada página pública** lleva `<title>` y `meta description` propios, `canonical`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `es_ES`)
   y se añade al `sitemap.xml`. Títulos orientados a búsquedas reales: «Juego de … para 3º de Primaria».
 - **Cada aventura nueva**: su `index.html` con estos metadatos y su línea en el sitemap.
-- **`/aventuras` lleva `noindex` a propósito** (es el catálogo de la app, casi sin texto). No quitarlo.
+- **`/aventuras/` lleva `noindex` a propósito** (es el catálogo de la app, casi sin texto). No quitarlo.
 - Search Console ya está verificado; tras publicar páginas nuevas, pedir indexación.
 - **Nada de redirecciones con JavaScript o `meta refresh`**: una página que cambia de dirección se redirige con 301 en `.htaccess`.
   Las direcciones que no existen muestran `404.html` (con `noindex` y `<base href="/">`, la única excepción a las rutas relativas).
 
 ## 4. Aventuras: estructura común
 
-- **Una carpeta por aventura** en `www/` con nombre en PascalCase (p. ej. `BosqueDeLasEstrellas/`, `SalvaLaNavidad/`, `MapaPerdido/`).
-- **Las aventuras de tipo Quiz usan el motor común** (`www/js/quiz/motor.js` + `www/css/quiz.css`). Cada aventura solo aporta `js/aventura.js`
-  (títulos, historia, guía, textos de ánimo, id de ranking, idioma de la voz y adornos del cielo), `css/tema.css` (paleta), `img/` y `js/data/`.
-  Una aventura Quiz nueva se hace copiando una de las que ya usan el motor (Escuela de los Números, Olimpiadas de las Palabras, Falles Màgiques,
-  Tesoro del Mar, Mapa Perdido). El Bosque y la Navidad tienen su propio código (anterior al motor).
+- **Una carpeta por aventura** en `www/aventuras/` con nombre en PascalCase (p. ej. `BosqueDeLasEstrellas/`, `SalvaLaNavidad/`, `MapaPerdido/`).
+- **Todas las aventuras de tipo Quiz usan el motor común** (`www/aventuras/quiz/motor.js` + `quiz.css`), también el Bosque y la Navidad desde la 1.5.0.
+  Cada aventura solo aporta `js/aventura.js` (títulos, historia, guía, textos de ánimo, id de ranking, idioma de la voz y adornos del cielo;
+  con `cielo.pintar` puede dibujar un fondo propio), `css/tema.css` (paleta y adornos), `img/` y `js/data/`.
+  Una aventura Quiz nueva se hace copiando cualquiera de ellas. Nada de copiar el motor dentro de una aventura.
 - **Una aventura por asignatura** (desde 1.4.0), además de la de Cultura general (Bosque) y la de Inglés (Navidad).
 - **Historia y lore**: cada aventura tiene una historia de introducción con ambientación, un **villano** que causa el problema (la Niebla del Olvido,
   Mister Muddle) y un **guía** que acompaña a Alba (Lumi la luciérnaga, Pip el petirrojo). La historia se cuenta en viñetas con «Seguir» y
@@ -133,18 +135,20 @@ manda el pedido, y se actualiza este documento.
 
 ## 8. Canta con Alba
 
-- Canciones en `www/canciones/audio/` y la lista en `js/canciones.js`; las letras para el karaoke en `js/letras.js` (`[segundo, línea]`).
+- Todo lo de las canciones está en `www/canciones/`: MP3 en `audio/`, la lista en `js/canciones.js` y las letras para el karaoke en `js/letras.js` (`[segundo, línea]`).
+  `index.html` es la página de la web y `cantar.html` el karaoke de la app.
 - **La canción más reciente siempre la primera** de la lista (la rejilla se llena por columnas).
-- Cada canción nueva lleva su **karaoke** sincronizado (ajustable con `canciones.html?ajustar`).
+- Cada canción nueva lleva su **karaoke** sincronizado (ajustable con `canciones/?ajustar`).
 - Portadas en 2 filas que se deslizan con flechas, sin barra de scroll.
 - Los MP3 no van dentro de la APK ni en la caché del service worker.
 
 ## 9. APK Android
 
-- La APK abre el catálogo online (`https://aventurasalba.es/aventuras?app`), así las novedades llegan **sin reinstalar**. Sin internet, `offline.html`.
+- La APK abre el catálogo online (`https://aventurasalba.es/aventuras/?app`), así las novedades llegan **sin reinstalar**. Sin internet, `offline.html`.
 - **Siempre en horizontal** (sensorLandscape) y **pantalla completa inmersiva**: sin barra de estado ni de navegación.
 - Botón **«Salir»** en el catálogo (solo dentro de la APK).
-- **Firma fija** (`android-extra/debug.keystore`) para actualizar sin desinstalar.
+- Lo propio de la app está en `apk/`: `MainActivity.java` (pantalla completa, Salir, versión), iconos en `apk/iconos/` y la
+  **firma fija** (`apk/debug.keystore`) para actualizar sin desinstalar.
 - **Aviso de versión**: si cambia algo de la app nativa, subir `SITE.apkVersion` (+1) en `config.js`; las tablets con versión menor verán «Actualizar».
   Avisar siempre a Jorge cuando haya que instalar una APK nueva.
 - **Icono**: la cara de Alba llenando el icono (cuadrado con esquinas redondeadas), fondo cálido `#ffd8a8`. Nada de círculo pequeño con fondo negro.
@@ -169,12 +173,24 @@ manda el pedido, y se actualiza este documento.
 
 ## 12. Checklist de una aventura nueva
 
-1. Carpeta `www/<NombreAventura>/` copiando una que use el motor común; imagen de Alba disfrazada que da Jorge, sin modificar (y su recorte de la cara).
+1. Carpeta `www/aventuras/<NombreAventura>/` copiando otra aventura; imagen de Alba disfrazada que da Jorge, sin modificar (y su recorte de la cara).
 2. Historia con lore, villano, guía, viñetas y «Saltar la historia».
 3. Portada en dos columnas, cabecera común con título en una línea, botones estándar (Empezar + Ver historia, Ranking, Salir).
 4. Mapa 3×2 con 6 tierras × 4 bloques × 10 preguntas, nivel 3º de Primaria, criterio de mayúsculas y puntuación.
 5. Rejilla en %/vh, horizontal, sin scroll, ancho completo.
 6. Nombre del jugador común, progreso `alba-<id>-v1`, ranking con su id de aventura (también en `api/ranking.php`).
-7. Metadatos SEO + sitemap; añadirla a `AVENTURAS` con `tipo`, `asignatura` y `nueva: true`; Changelog, `SITE.version`, `sw.js`
-   y la comprobación de URLs del CI (`.github/workflows/build.yml`).
+7. Metadatos SEO + sitemap; añadirla a `AVENTURAS` con `tipo`, `asignatura` y `nueva: true`; Changelog, `SITE.version`, la lista
+   `AVENTURAS` de `sw.js` y la comprobación de URLs del CI (`.github/workflows/build.yml`).
 8. Capturas en tablet horizontal y PR para Jorge.
+
+## 13. Código y carpetas
+
+- **Todo el código comentado en castellano** (HTML, CSS, JS, PHP, Java, CI y scripts), pensado para que Jorge pueda tocar algo a mano:
+  cada fichero empieza explicando para qué sirve y cada bloque lleva una línea que dice qué hace.
+- **Ordenado por carpetas**: `www/aventuras/` (catálogo, motor Quiz y una carpeta por aventura), `www/canciones/` (páginas, código, imágenes y MP3),
+  `www/css`, `www/js` e `www/img` solo para lo común, `www/api/` (PHP), `apk/` (lo propio de Android) y `tools/`. El mapa completo está en el README.
+- **Sin código duplicado**: lo que comparten varias pantallas va en un solo fichero (motor Quiz, `js/app.js`, `js/jugador.js`, `canciones/js/reproductor.js`).
+  Las rutas entre carpetas se calculan con `SITE.ruta()` (`js/config.js`) o desde la ruta del propio script, nunca a mano.
+- **Nada que no se use**: ficheros, imágenes o reglas CSS sin uso se borran. Las imágenes se guardan ya optimizadas (JPG de calidad ≈88, sin cambiar el dibujo).
+- Al mover o renombrar algo público: redirección 301 en `.htaccess`, `sitemap.xml`, `sw.js`, comprobación de URLs del CI y limpieza en el servidor (paso de FTP del CI).
+
