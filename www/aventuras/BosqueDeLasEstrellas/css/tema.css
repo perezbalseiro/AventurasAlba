@@ -1,0 +1,18 @@
+/* El Bosque de las Estrellas: noche morada, Estrellas del Saber que se encienden y árboles al fondo.
+   Las variables cambian los colores del estilo común (../quiz/quiz.css). */
+:root { --bg1: #1b1446; --bg2: #3b2a7a; --bg3: #2a5a5a; --title: #ffd54f; --title-sh: #6b4c00; --glow: rgba(255,213,79,.4); --fog: #9e9ec9; }
+.alba-full { box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 12px 40px rgba(124,77,255,.45); }
+.guia { filter: drop-shadow(0 0 12px #fff176); }           /* Lumi brilla en amarillo */
+
+/* Fondo (lo dibuja AVENTURA.cielo.pintar en js/aventura.js) */
+#sky .dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .5; animation: tw 3s infinite; }
+#sky .big { position: absolute; font-style: normal; font-size: 18px; color: #4a3f80; transition: color 1s, text-shadow 1s; }
+#sky .big.on { color: var(--gold); text-shadow: 0 0 10px #ffe082, 0 0 22px #ffca28; animation: tw 2.4s infinite; }
+#sky .trees { position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; opacity: .9;
+  background:
+    radial-gradient(circle at 5% 100%, #123 0 60px, transparent 61px),
+    radial-gradient(circle at 18% 100%, #0f2a2e 0 90px, transparent 91px),
+    radial-gradient(circle at 40% 100%, #123 0 70px, transparent 71px),
+    radial-gradient(circle at 62% 100%, #0f2a2e 0 95px, transparent 96px),
+    radial-gradient(circle at 82% 100%, #123 0 75px, transparent 76px),
+    radial-gradient(circle at 97% 100%, #0f2a2e 0 85px, transparent 86px); }

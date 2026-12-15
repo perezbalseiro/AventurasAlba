@@ -1,3 +1,7 @@
+/* =====================================================================
+   PANTALLAS DE LA APP: catálogo de aventuras (aventuras/index.html) y base de «Canta con Alba»
+   (canciones/cantar.html). Tablet en horizontal, sin scroll; medidas en vh/vw.
+   ===================================================================== */
 :root { --gold: #ffd54f; --ink: #2b2250; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }

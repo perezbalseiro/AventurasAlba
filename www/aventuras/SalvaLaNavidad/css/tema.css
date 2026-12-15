@@ -1,0 +1,22 @@
+/* Alba Saves Christmas: noche de invierno, nieve, guirnaldas de luces y colinas nevadas.
+   Las variables cambian los colores del estilo común (../quiz/quiz.css). */
+:root { --bg1: #0b1d3a; --bg2: #16406b; --bg3: #2b5f86; --title: #fff; --title-sh: #b71c1c; --glow: rgba(255,82,82,.55); --fog: #b9c6dd; }
+.alba-full { box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 12px 40px rgba(229,57,53,.45); }
+.map .btn.small { background: rgba(11,29,58,.75); border-color: rgba(11,29,58,.9); }
+
+/* Fondo (lo dibuja AVENTURA.cielo.pintar en js/aventura.js) */
+#sky .flake { position: absolute; top: -20px; color: #fff; opacity: .75; font-style: normal; animation: snow linear infinite; }
+@keyframes snow { to { transform: translate(4vw, 110vh) rotate(180deg); } }
+/* Guirnaldas: tres hilos y una bombilla por estrella; --b es el color de cada bombilla */
+#sky .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+#sky .wires path { fill: none; stroke: #1d2b3f; stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: .9; }
+#sky .bulb { position: absolute; width: 1.1vh; height: 1.6vh; min-width: 7px; min-height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #4a5874; transform: translate(-50%, 2px); transition: background 1s, box-shadow 1s; }
+#sky .bulb::before { content: ''; position: absolute; left: 25%; right: 25%; top: -22%; height: 26%; background: #556; border-radius: 2px; }
+#sky .bulb.on { background: var(--b); box-shadow: 0 0 8px var(--b), 0 0 18px var(--b); animation: tw 2.4s infinite; }
+/* Colinas nevadas con un abeto y un muñeco de nieve */
+#sky .hills { position: absolute; left: -5%; right: -5%; bottom: 0; height: 13vh;
+  background: radial-gradient(ellipse at 20% 100%, #eef5ff 0 55%, transparent 56%), radial-gradient(ellipse at 70% 100%, #dfe9f7 0 60%, transparent 61%); }
+#sky .trees { position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; }
+#sky .trees::before, #sky .trees::after { content: '🎄'; position: absolute; bottom: 1vh; font-size: 9vh; filter: saturate(.8) brightness(.85); }
+#sky .trees::before { left: 3vw; } #sky .trees::after { right: 3vw; content: '⛄'; font-size: 7vh; }

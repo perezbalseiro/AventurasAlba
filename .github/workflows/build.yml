@@ -1,3 +1,7 @@
+# =====================================================================
+# CI: en cada subida compila la APK de Android y, desde la rama por defecto,
+# publica la web (www/) por FTP en el servidor y comprueba las direcciones.
+# =====================================================================
 name: Construir APK y publicar
 
 on:
@@ -31,28 +35,28 @@ jobs:
           perl -0pi -e 's/<activity(\s)/<activity android:screenOrientation="sensorLandscape"$1/' android/app/src/main/AndroidManifest.xml
           grep -n -A3 '<activity' android/app/src/main/AndroidManifest.xml
           grep -q 'sensorLandscape' android/app/src/main/AndroidManifest.xml
-          # Pantalla completa: sin barra de estado ni de navegación (modo inmersivo)
-          cp android-extra/MainActivity.java android/app/src/main/java/com/perezbalseiro/aventurasalba/MainActivity.java
+          # Pantalla completa (modo inmersivo), botón Salir y aviso de versión: apk/MainActivity.java
+          cp apk/MainActivity.java android/app/src/main/java/com/perezbalseiro/aventurasalba/MainActivity.java
           # Versión de la APK (la marca apkVersion de www/js/config.js; súbela solo cuando cambie la APK)
           APKV=$(node -e "global.window={};require('./www/js/config.js');console.log(window.SITE.apkVersion)")
           WEBV=$(node -e "global.window={};require('./www/js/config.js');console.log(window.SITE.version)")
           perl -pi -e "s/versionCode \d+/versionCode $APKV/; s/versionName \"[^\"]*\"/versionName \"$WEBV\"/" android/app/build.gradle
           grep -n 'versionCode\|versionName' android/app/build.gradle
           # Firma fija: así la APK nueva se instala encima de la anterior sin desinstalar
-          mkdir -p ~/.android && cp android-extra/debug.keystore ~/.android/debug.keystore
-          # Icono (logo de Alba) y pantalla de carga desde assets/
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#ffd8a8' --splashBackgroundColor '#ffd8a8'
-          # Las canciones se escuchan desde la web: no se meten en la APK
-          mv www/canciones /tmp/canciones
+          mkdir -p ~/.android && cp apk/debug.keystore ~/.android/debug.keystore
+          # Icono (cara de Alba) y pantalla de carga desde apk/iconos/ (los genera tools/logo.py)
+          npx --yes @capacitor/assets generate --android --assetPath apk/iconos --iconBackgroundColor '#ffd8a8' --splashBackgroundColor '#ffd8a8'
+          # Los MP3 se escuchan desde la web: no se meten en la APK
+          mv www/canciones/audio /tmp/audio
           npx cap sync android
-          mv /tmp/canciones www/canciones
+          mv /tmp/audio www/canciones/audio
 
       - name: Compilar APK
         working-directory: android
         run: ./gradlew assembleDebug
 
       - name: Meter la APK en la web (descargas/)
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk www/descargas/AventurasAlba.apk
+        run: mkdir -p www/descargas && cp android/app/build/outputs/apk/debug/app-debug.apk www/descargas/AventurasAlba.apk
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
@@ -87,17 +91,22 @@ jobs:
           sudo apt-get install -y -qq lftp > /dev/null
           HOST="${FTP_HOST#ftp://}"; HOST="${HOST%/}"
           SET="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 2; set net:timeout 30"
-          echo "== Raíz del FTP =="
-          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; cls -1 /; bye" || true
           DEST=/proyectos/aventurasalba
           # Configuración de la base de datos (solo en el servidor, nunca en el repo ni en el artifact)
           mkdir -p www/api
           php -r '$c=["host"=>getenv("DB_HOST"),"port"=>getenv("DB_PORT"),"name"=>getenv("DB_NAME"),"user"=>getenv("DB_USER"),"pass"=>getenv("DB_PASSWORD")]; file_put_contents("www/api/db-config.php","<?php\nreturn ".var_export($c,true).";\n");'
           echo "== Publicando en $DEST =="
-          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; cls -1 $DEST; bye"
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$SET; mkdir -p -f $DEST; mirror -R --verbose --parallel=4 --exclude-glob .git* www/ $DEST/; bye"
+          # Limpieza de ficheros que quedaron de versiones anteriores (desde la 1.5.0 están en otras carpetas;
+          # mientras tanto, .htaccess ya redirige esas direcciones a las nuevas)
+          OLD="BosqueDeLasEstrellas SalvaLaNavidad EscuelaDeLosNumeros OlimpiadasDeLasPalabras FallesMagiques TesoroDelMar MapaPerdido js/quiz"
+          OLDF="aventuras.html canciones.html cantar.html css/quiz.css css/reproductor.css css/cantar.css js/canciones.js js/letras.js js/reproductor.js img/alba-cantando.jpg img/logo-64.png descargas/LEEME.txt"
+          CMD="$SET"; for d in $OLD; do CMD="$CMD; rm -r -f $DEST/$d"; done; for f in $OLDF; do CMD="$CMD; rm -f $DEST/$f"; done
+          lftp -u "$FTP_USER,$FTP_PASS" -p "$FTP_PORT" "$HOST" -e "$CMD; bye" || true
           echo "== Comprobación de direcciones =="
           sleep 3
-          for u in / /robots.txt /sitemap.xml /no-existe /aventuras /canciones /canciones/ /cantar /changelog /descargar /instalar /juegos /offline.html /canciones/audio/ /BosqueDeLasEstrellas /api /aventuras.html?app /index.html /cantar.html /BosqueDeLasEstrellas/ /BosqueDeLasEstrellas/index.html /SalvaLaNavidad /SalvaLaNavidad/ /EscuelaDeLosNumeros/ /OlimpiadasDeLasPalabras/ /FallesMagiques/ /TesoroDelMar/ /MapaPerdido/ /api/ranking?aventura=salva-navidad /api/ranking?aventura=mapa-perdido /contacto /api/ranking?aventura=bosque-estrellas /api/contacto /api/db-config.php; do
+          # Cada dirección con su código (200, 301 + destino, 403, 404…)
+          for u in / /robots.txt /sitemap.xml /no-existe /aventuras /aventuras/ /aventuras.html?app /aventuras?app /canciones /canciones/ /canciones.html /canciones/cantar /cantar /changelog /descargar /instalar /juegos /contacto /offline.html /canciones/audio/ /index.html /aventuras/BosqueDeLasEstrellas/ /aventuras/SalvaLaNavidad/ /aventuras/EscuelaDeLosNumeros/ /aventuras/OlimpiadasDeLasPalabras/ /aventuras/FallesMagiques/ /aventuras/TesoroDelMar/ /aventuras/MapaPerdido/ /BosqueDeLasEstrellas /BosqueDeLasEstrellas/ /SalvaLaNavidad/index.html /MapaPerdido/img/alba.jpg /api /api/ranking?aventura=bosque-estrellas /api/ranking?aventura=salva-navidad /api/ranking?aventura=mapa-perdido /api/contacto /api/db-config.php; do
             printf '%-45s ' "$u"; curl -s -o /tmp/body -w '%{http_code} %{redirect_url}' --max-time 20 "https://aventurasalba.es$u"; echo
           done
           echo "Ranking:"; curl -s --max-time 20 "https://aventurasalba.es/api/ranking?aventura=bosque-estrellas"; echo

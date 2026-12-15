@@ -1,35 +1,50 @@
-/* ============================================================
-   CONFIGURACIÓN DEL PORTAL «Las Aventuras de Alba»
-   Aquí se añaden aventuras nuevas y entradas del changelog.
-   ============================================================ */
+/* =====================================================================
+   CONFIGURACIÓN DE «LAS AVENTURAS DE ALBA»
+   ---------------------------------------------------------------------
+   Aquí se cambian la versión, las aventuras del catálogo y el Changelog.
+   Las rutas van siempre desde la raíz de la web (la carpeta www/), sin «/» delante:
+   SITE.ruta('aventuras/…') las convierte en direcciones completas desde cualquier página.
+   (Este fichero también lo lee el CI con Node para numerar la APK.)
+   ===================================================================== */
 window.SITE = {
   title: 'Las Aventuras de Alba',
-  version: '1.4.1',
-  // Versión de la APK publicada. Súbela (+1) SOLO cuando cambie la app de Android:
+  // Versión de la web: parche (1.5.x) para correcciones, menor (1.x.0) para novedades
+  version: '1.5.0',
+  // Versión de la APK. Súbela (+1) SOLO cuando cambie la app de Android (apk/, capacitor.config.json):
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
-  // El formulario de contacto envía a este script PHP (el correo de destino está dentro de api/contacto.php)
+  // El formulario de contacto envía a este script PHP (el correo de destino solo está dentro de api/contacto.php)
   contactUrl: 'api/contacto',
-  // APK para Android (la genera GitHub Actions y la deja en esta ruta del paquete web)
-  apk: 'descargas/AventurasAlba.apk'
+  // APK para Android (la compila GitHub Actions y la deja en esta ruta)
+  apk: 'descargas/AventurasAlba.apk',
+  // Raíz de la web, calculada desde la ruta de este fichero (js/config.js)
+  raiz: typeof document !== 'undefined' && document.currentScript ? new URL('../', document.currentScript.src).href : './',
+  ruta(p) { return new URL(p, this.raiz).href; }
 };
 
-/* Aventuras publicadas. La primera de la lista es la más nueva si pones nueva: true.
-   Cada aventura lleva dos etiquetas fijas, que se ven en el catálogo y en la web:
-     tipo:       'Quiz' (preguntas con 4 respuestas), 'Música'… (en el futuro, otros tipos de juego)
-     asignatura: 'Matemáticas', 'Lengua Castellana', 'Valencià', 'Ciencias Naturales', 'Ciencias Sociales',
+/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera).
+   Campos de cada aventura:
+     id          identificador interno
+     title       título completo (web) · short: título corto (tarjeta del catálogo)
+     desc        descripción para la web
+     url, image  carpeta de la aventura e imagen de la tarjeta (desde la raíz de la web)
+     color       brillo de la tarjeta en el catálogo
+     progressKey clave del progreso en el dispositivo (para mostrar las estrellas conseguidas)
+     tipo        tipo de juego: 'Quiz' (preguntas con 4 respuestas), 'Música'… (futuros: 'Imágenes')
+     asignatura  'Matemáticas', 'Lengua Castellana', 'Valencià', 'Ciencias Naturales', 'Ciencias Sociales',
                  'Inglés' o 'Cultura general' (las que mezclan varias asignaturas)
-   y en tags, los temas que trata. */
+     tags        temas concretos que trata
+     nueva       true muestra la chapa «¡Nueva!» */
 window.AVENTURAS = [
   {
     id: 'canciones',
     title: 'Canta con Alba',
     desc: 'Las canciones de Alba: cumpleaños, familia, primas, la Zampona, su gato Alberto, una nana para dormir y «La lista de Alba» para Navidad. Toca una portada y canta con la letra en modo karaoke.',
-    url: 'cantar',
-    image: 'img/alba-cantando.jpg',
+    url: 'canciones/cantar',
+    image: 'canciones/img/alba-cantando.jpg',
     short: 'Canta con Alba',
     color: '#f06292',
-    notes: true,                              // notas musicales flotando en la tarjeta
+    notes: true,                     // notas musicales flotando en la tarjeta
     tipo: 'Música',
     tags: ['10 canciones', 'Karaoke'],
     nueva: false
@@ -38,8 +53,8 @@ window.AVENTURAS = [
     id: 'numeros',
     title: 'Alba y la Escuela de los Números',
     desc: 'Borratón, el Borrador Travieso, ha borrado los números de la escuela y le pone orejas de burro a quien se lía. Sumas, restas, tablas, repartos, medidas y geometría de 3º de Primaria.',
-    url: 'EscuelaDeLosNumeros/',
-    image: 'EscuelaDeLosNumeros/img/alba.jpg',
+    url: 'aventuras/EscuelaDeLosNumeros/',
+    image: 'aventuras/EscuelaDeLosNumeros/img/alba.jpg',
     short: 'La Escuela de los Números',
     color: '#43a047',
     progressKey: 'alba-numeros-v1',
@@ -52,8 +67,8 @@ window.AVENTURAS = [
     id: 'palabras',
     title: 'Alba y las Olimpiadas de las Palabras',
     desc: 'El Duende Tachón ha llenado de faltas las Olimpiadas del parque. Ortografía, tildes, gramática, verbos, vocabulario y oraciones de 3º de Primaria.',
-    url: 'OlimpiadasDeLasPalabras/',
-    image: 'OlimpiadasDeLasPalabras/img/alba.jpg',
+    url: 'aventuras/OlimpiadasDeLasPalabras/',
+    image: 'aventuras/OlimpiadasDeLasPalabras/img/alba.jpg',
     short: 'Las Olimpiadas de las Palabras',
     color: '#1e88e5',
     progressKey: 'alba-palabras-v1',
@@ -66,8 +81,8 @@ window.AVENTURAS = [
     id: 'falles',
     title: 'Alba i les Falles Màgiques',
     desc: 'El Ninot Embolicaire ha cobrado vida y ha embolicado las palabras de las Fallas. Ortografia, vocabulari, gramàtica, verbs i cultura valenciana de 3r de Primària.',
-    url: 'FallesMagiques/',
-    image: 'FallesMagiques/img/alba.jpg',
+    url: 'aventuras/FallesMagiques/',
+    image: 'aventuras/FallesMagiques/img/alba.jpg',
     short: 'Les Falles Màgiques',
     color: '#ff7043',
     progressKey: 'alba-falles-v1',
@@ -80,8 +95,8 @@ window.AVENTURAS = [
     id: 'mar',
     title: 'Alba y el Tesoro del Mar',
     desc: 'El Pirata Plasticón está llenando la playa de plástico. Animales, plantas, cuerpo humano, materia, energía y ecosistemas de 3º de Primaria.',
-    url: 'TesoroDelMar/',
-    image: 'TesoroDelMar/img/alba.jpg',
+    url: 'aventuras/TesoroDelMar/',
+    image: 'aventuras/TesoroDelMar/img/alba.jpg',
     short: 'El Tesoro del Mar',
     color: '#00acc1',
     progressKey: 'alba-mar-v1',
@@ -94,8 +109,8 @@ window.AVENTURAS = [
     id: 'mapa',
     title: 'Alba y el Mapa Perdido',
     desc: 'Tiquitaca, la urraca, ha roto el Mapa de los Exploradores. Orientación, paisajes, el universo, la Comunitat Valenciana, la localidad y la historia de 3º de Primaria.',
-    url: 'MapaPerdido/',
-    image: 'MapaPerdido/img/alba.jpg',
+    url: 'aventuras/MapaPerdido/',
+    image: 'aventuras/MapaPerdido/img/alba.jpg',
     short: 'El Mapa Perdido',
     color: '#fb8c00',
     progressKey: 'alba-mapa-v1',
@@ -108,8 +123,8 @@ window.AVENTURAS = [
     id: 'navidad',
     title: 'Alba Saves Christmas',
     desc: 'Mister Muddle, el Viento Revoltoso, ha enredado las palabras inglesas del Polo Norte. Practica inglés de 3º de Primaria para encender las luces y salvar la Navidad.',
-    url: 'SalvaLaNavidad/',
-    image: 'SalvaLaNavidad/img/alba.jpg',
+    url: 'aventuras/SalvaLaNavidad/',
+    image: 'aventuras/SalvaLaNavidad/img/alba.jpg',
     short: 'Alba Saves Christmas',
     color: '#e53935',
     progressKey: 'alba-navidad-v1',
@@ -122,20 +137,28 @@ window.AVENTURAS = [
     id: 'estrellas',
     title: 'Alba y el Bosque de las Estrellas',
     desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
-    url: 'BosqueDeLasEstrellas/',
-    image: 'BosqueDeLasEstrellas/img/alba.jpg',
-    short: 'El Bosque de las Estrellas',      // título corto para el catálogo
-    color: '#7c4dff',                         // brillo de la tarjeta en el catálogo
-    progressKey: 'alba-estrellas-v1',         // para mostrar las estrellas conseguidas
-    tipo: 'Quiz',                             // tipo de juego
-    asignatura: 'Cultura general',            // mezcla todas las asignaturas
+    url: 'aventuras/BosqueDeLasEstrellas/',
+    image: 'aventuras/BosqueDeLasEstrellas/img/alba.jpg',
+    short: 'El Bosque de las Estrellas',
+    color: '#7c4dff',
+    progressKey: 'alba-estrellas-v1',
+    tipo: 'Quiz',
+    asignatura: 'Cultura general',
     tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
     nueva: false
   }
 ];
 
-/* Changelog: la entrada más reciente arriba. */
+/* Changelog (página Novedades): la entrada más reciente arriba, contada para el jugador. */
 window.CHANGELOG = [
+  {
+    version: '1.5.0', date: '2026-12-15',
+    changes: [
+      'Todo el código revisado, ordenado y comentado: la web y la app cargan más rápido (las imágenes de Alba pesan unos 3 MB menos).',
+      'Las aventuras están ahora en aventurasalba.es/aventuras/… y las canciones en aventurasalba.es/canciones/. Las direcciones antiguas siguen funcionando y llevan a la nueva.',
+      'El Bosque de las Estrellas y Alba Saves Christmas usan el mismo motor que las demás aventuras: el título cabe en una línea, el Bosque estrena subtítulo y el botón «Borrar progreso» se lee mejor.'
+    ]
+  },
   {
     version: '1.4.1', date: '2026-12-14',
     changes: [
@@ -157,7 +180,7 @@ window.CHANGELOG = [
     ]
   },
   {
-    version: '1.4.0', date: '2026-12-09',
+    version: '1.3.2', date: '2026-12-09',
     changes: [
       'Textos revisados en las dos aventuras con un mismo criterio: las respuestas que son palabras sueltas van en minúscula (salvo nombres propios), y las frases completas empiezan con mayúscula y terminan con punto, interrogación o exclamación.',
       'Pequeñas correcciones de ortografía y puntuación en preguntas y pistas.'

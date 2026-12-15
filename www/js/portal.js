@@ -1,13 +1,17 @@
+/* =====================================================================
+   PÁGINAS DE LA WEB (portada, canciones, descargar, novedades, contacto, 404)
+   Rellena lo que sale de js/config.js y da vida al menú y a los adornos.
+   ===================================================================== */
 (function () {
   'use strict';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = id => document.getElementById(id);
-  const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const fecha = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  // Información de las aventuras (el catálogo para jugar está en aventuras.html)
+  // Portada: ficha de cada aventura con sus etiquetas (tipo, asignatura y temas)
   if ($('games-info')) $('games-info').innerHTML = AVENTURAS.map(a => `
     <article class="card ginfo">
-      <img src="${esc(a.image)}" alt="" loading="lazy">
+      <img src="${esc(SITE.ruta(a.image))}" alt="" loading="lazy">
       <div>
         <b>${esc(a.title)}</b>${a.nueva ? ' <span class="new">¡Nueva!</span>' : ''}
         <p>${esc(a.desc)}</p>
@@ -15,16 +19,16 @@
       </div>
     </article>`).join('');
 
-  // Changelog
+  // Novedades (Changelog)
   if ($('changelog')) $('changelog').innerHTML = CHANGELOG.map(v => `
     <article class="card log">
-      <header><b>v${esc(v.version)}</b><time datetime="${esc(v.date)}">${fmt(v.date)}</time></header>
+      <header><b>v${esc(v.version)}</b><time datetime="${esc(v.date)}">${fecha(v.date)}</time></header>
       <ul>${v.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
     </article>`).join('');
-  $('version').textContent = 'versión ' + SITE.version;
 
-  // Descarga APK
-  if ($('apk-link')) $('apk-link').href = SITE.apk;
+  // Versión en el pie y enlace de descarga de la APK
+  if ($('version')) $('version').textContent = 'versión ' + SITE.version;
+  if ($('apk-link')) $('apk-link').href = SITE.ruta(SITE.apk);
 
   // Contacto: se envía a api/contacto.php (el correo del creador no aparece en la web)
   const form = $('contact-form'), note = $('contact-note');
@@ -33,7 +37,7 @@
     const btn = form.querySelector('button');
     btn.disabled = true; note.textContent = 'Enviando…'; note.className = 'hint';
     try {
-      const r = await fetch(SITE.contactUrl, { method: 'POST', body: new FormData(form) });
+      const r = await fetch(SITE.ruta(SITE.contactUrl), { method: 'POST', body: new FormData(form) });
       const d = await r.json();
       note.textContent = d.msg; note.className = 'hint ' + (d.ok ? 'ok' : 'err');
       if (d.ok) form.reset();
@@ -43,7 +47,7 @@
     btn.disabled = false;
   });
 
-  // Menú móvil (☰)
+  // Menú del móvil (☰): se abre y se cierra al tocar fuera o elegir una opción
   const burger = document.querySelector('.burger'), menu = $('menu');
   if (burger && menu) {
     const close = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
@@ -52,12 +56,12 @@
     document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
   }
 
-  // Edad de Alba (nació el 22/09/2018)
-  const t = new Date(); let age = t.getFullYear() - 2018;
-  if (t.getMonth() < 8 || (t.getMonth() === 8 && t.getDate() < 22)) age--;
+  // Edad de Alba, calculada sola (nació el 22/09/2018)
+  const t = new Date();
+  const age = t.getFullYear() - 2018 - (t.getMonth() < 8 || (t.getMonth() === 8 && t.getDate() < 22) ? 1 : 0);
   document.querySelectorAll('[data-age]').forEach(el => (el.textContent = age));
 
-  // Hojas de otoño que caen poco a poco
+  // Hojas de otoño que caen poco a poco por el fondo
   const scene = document.querySelector('.scene');
   if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const LEAVES = ['🍂', '🍁', '🍃'];
@@ -72,7 +76,8 @@
     }
   }
 
+  // Caché para que la web funcione sin conexión (solo en la web publicada)
   if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register(SITE.ruta('sw.js')).catch(() => {});
   }
 })();
