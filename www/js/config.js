@@ -9,7 +9,7 @@
 window.SITE = {
   title: 'Las Aventuras de Alba',
   // Versión de la web: parche (1.5.x) para correcciones, menor (1.x.0) para novedades
-  version: '1.5.0',
+  version: '1.5.1',
   // Versión de la APK. Súbela (+1) SOLO cuando cambie la app de Android (apk/, capacitor.config.json):
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -22,7 +22,8 @@ window.SITE = {
   ruta(p) { return new URL(p, this.raiz).href; }
 };
 
-/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera).
+/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera y
+   justo después el Bosque de las Estrellas, la primera aventura y la que más gente juega).
    Campos de cada aventura:
      id          identificador interno
      title       título completo (web) · short: título corto (tarjeta del catálogo)
@@ -49,6 +50,21 @@ window.AVENTURAS = [
     tags: ['10 canciones', 'Karaoke'],
     nueva: false
   },
+  {
+    id: 'estrellas',
+    title: 'Alba y el Bosque de las Estrellas',
+    desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
+    url: 'aventuras/BosqueDeLasEstrellas/',
+    image: 'aventuras/BosqueDeLasEstrellas/img/alba.jpg',
+    short: 'El Bosque de las Estrellas',
+    color: '#7c4dff',
+    progressKey: 'alba-estrellas-v1',
+    tipo: 'Quiz',
+    asignatura: 'Cultura general',
+    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
+    nueva: false
+  }
+,
   {
     id: 'numeros',
     title: 'Alba y la Escuela de los Números',
@@ -132,25 +148,17 @@ window.AVENTURAS = [
     asignatura: 'Inglés',
     tags: ['English', 'Christmas', 'There is / are', 'Plurals', 'Animals'],
     nueva: false
-  },
-  {
-    id: 'estrellas',
-    title: 'Alba y el Bosque de las Estrellas',
-    desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
-    url: 'aventuras/BosqueDeLasEstrellas/',
-    image: 'aventuras/BosqueDeLasEstrellas/img/alba.jpg',
-    short: 'El Bosque de las Estrellas',
-    color: '#7c4dff',
-    progressKey: 'alba-estrellas-v1',
-    tipo: 'Quiz',
-    asignatura: 'Cultura general',
-    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
-    nueva: false
   }
 ];
 
 /* Changelog (página Novedades): la entrada más reciente arriba, contada para el jugador. */
 window.CHANGELOG = [
+  {
+    version: '1.5.1', date: '2026-12-21',
+    changes: [
+      'El Bosque de las Estrellas, la primera aventura y la más jugada, sale ahora justo después de «Canta con Alba» en el catálogo y en la web.'
+    ]
+  },
   {
     version: '1.5.0', date: '2026-12-15',
     changes: [
