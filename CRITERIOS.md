@@ -42,7 +42,7 @@ manda el pedido, y se actualiza este documento.
 - **Título de la portada** «Las Aventuras de Alba» en una línea. Texto de presentación **justificado** (alineado a la izquierda), JUGAR centrado debajo.
 - **Pie**: «Hecho con cariño para mi hija Alba - perezbalseiro.com», con enlace a https://perezbalseiro.com.
 - **Catálogo**: caben 4 tarjetas; con más, se desliza en horizontal **sin barra de scroll y con flechas discretas** a los lados.
-  «Canta con Alba» va la primera. Arriba, el saludo «👋 ¡Hola, …!» con el nombre del jugador.
+  «Canta con Alba» va la primera y **justo después el Bosque de las Estrellas** (la primera aventura, la más jugada y la que abarca todas las asignaturas). Arriba, el saludo «👋 ¡Hola, …!» con el nombre del jugador.
 - **Pantalla completa** al tocar en el catálogo y en los juegos (web en tablet), con la orientación bloqueada en horizontal.
 - **Rutas relativas** siempre (el sitio debe funcionar igual con otro dominio o carpeta).
 - **HTTPS obligatorio** (`.htaccess` redirige http → https y www → raíz).
