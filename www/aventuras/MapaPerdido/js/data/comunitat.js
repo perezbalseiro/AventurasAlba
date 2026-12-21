@@ -16,7 +16,7 @@ GAME.addSubject({
         { q: "La provincia que está más al norte de la Comunitat es…", options: ["Castellón", "Alicante", "Valencia", "Murcia"] },
         { q: "La provincia que está más al sur de la Comunitat es…", options: ["Alicante", "Castellón", "Valencia", "Teruel"] },
         { q: "La capital de la Comunitat Valenciana es…", options: ["Valencia", "Alicante", "Castellón", "Elche"] },
-        { q: "Montroi está en la provincia de…", options: ["Valencia", "Alicante", "Castellón", "Murcia"] },
+        { q: "Xàtiva está en la provincia de…", options: ["Valencia", "Alicante", "Castellón", "Murcia"] },
         { q: "La capital de España es…", options: ["Madrid", "Valencia", "Barcelona", "Sevilla"] },
         { q: "Elche, famosa por sus palmeras, está en la provincia de…", pic: "🌴", options: ["Alicante", "Castellón", "Valencia", "Murcia"] },
         { q: "Morella, con su castillo en lo alto, está en la provincia de…", pic: "🏰", options: ["Castellón", "Alicante", "Valencia", "Albacete"] },
@@ -56,7 +56,7 @@ GAME.addSubject({
     {
       title: "Paisajes valencianos",
       questions: [
-        { q: "El cultivo más típico de la Ribera, donde está Montroi, son…", options: ["los naranjos", "los plátanos", "las palmeras de coco", "los cactus"] },
+        { q: "El cultivo más típico de los campos valencianos son…", options: ["los naranjos", "los plátanos", "las palmeras de coco", "los cactus"] },
         { q: "Las tierras de cultivo junto a Valencia, con acequias, se llaman…", options: ["huerta", "selva", "tundra", "sabana"] },
         { q: "Los canales para regar los campos se llaman…", options: ["acequias", "autopistas", "túneles", "cuevas"] },
         { q: "El tribunal que reparte el agua de riego en Valencia cada jueves es el…", options: ["Tribunal de las Aguas", "Tribunal de los Ríos", "Juzgado del Mar", "Consejo de la Lluvia"] },

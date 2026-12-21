@@ -9,7 +9,7 @@
 window.SITE = {
   title: 'Las Aventuras de Alba',
   // Versión de la web: parche (1.5.x) para correcciones, menor (1.x.0) para novedades
-  version: '1.5.0',
+  version: '1.5.2',
   // Versión de la APK. Súbela (+1) SOLO cuando cambie la app de Android (apk/, capacitor.config.json):
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -152,6 +152,13 @@ window.AVENTURAS = [
 /* Changelog (página Novedades): la entrada más reciente arriba, contada para el jugador. */
 window.CHANGELOG = [
   {
+    version: '1.5.2', date: '2026-12-21',
+    changes: [
+      'Alba se presenta de forma más sencilla: es una niña valenciana de 8 años que disfruta yendo al cole.',
+      'Las preguntas que hablaban del pueblo de Alba ahora hablan de Valencia y de otros lugares de la Comunitat.'
+    ]
+  },
+  {
     version: '1.5.0', date: '2026-12-15',
     changes: [
       'Todo el código revisado, ordenado y comentado: la web y la app cargan más rápido (las imágenes de Alba pesan unos 3 MB menos).',
@@ -233,7 +240,6 @@ window.CHANGELOG = [
     version: '1.0.1', date: '2026-12-08',
     changes: [
       'Nueva foto de Alba en la portada.',
-      'Alba vive en Montroi.',
       '«Canta con Alba» pasa a ser la primera aventura y estrena imagen: ¡Alba cantando en un karaoke!',
       'Catálogo de aventuras: caben 4 tarjetas a la vez y, si hay más, se deslizan con flechas a los lados.',
       'Botón de inicio más visible en el catálogo y foto de Alba un poco más pequeña.',
@@ -254,7 +260,7 @@ window.CHANGELOG = [
     version: '1.0.0', date: '2026-12-07',
     changes: [
       'Web propia en aventurasalba.es, con conexión segura (HTTPS).',
-      'Página principal que presenta a Alba, una niña de Montroi que estudia en el colegio Sant Pere Apòstol de Real, con un gran botón de JUGAR.',
+      'Página principal que presenta a Alba, una niña valenciana de 8 años que disfruta yendo al cole, con un gran botón de JUGAR.',
       'Catálogo «Aventuras» pensado para la tablet en horizontal, muy visual y sin desplazar la pantalla.',
       'Primera aventura: «Alba y el Bosque de las Estrellas», con Alba disfrazada de pequeña bruja.',
       '6 tierras mágicas (Mates, Lengua, Valencià, Naturales, Sociales y English), 4 bloques de 10 preguntas en cada tierra: 240 preguntas de 3º de Primaria.',

@@ -51,7 +51,7 @@ GAME.addSubject({
         { q: '¿Qué oración es una pregunta?', options: ['¿Vienes al parque?', '¡Qué bonito!', 'Hoy llueve.', 'Me gusta el helado.'] },
         { q: '¿Qué palabra es un artículo?', options: ['el', 'casa', 'correr', 'rojo'] },
         { q: 'Completa: «Los niños ___ en el patio.»', options: ['juegan', 'juega', 'jugamos', 'juego'] },
-        { q: '¿Qué palabra es un nombre propio?', options: ['Montroi', 'ciudad', 'río', 'perro'], tip: 'Los nombres propios se escriben con mayúscula.' },
+        { q: '¿Qué palabra es un nombre propio?', options: ['Valencia', 'ciudad', 'río', 'perro'], tip: 'Los nombres propios se escriben con mayúscula.' },
         { q: 'En «Ayer fuimos al cine», ¿cuándo pasa la acción?', options: ['en el pasado', 'en el presente', 'en el futuro', 'nunca'] },
         { q: 'Completa: «Mañana ___ a la playa.»', options: ['iremos', 'fuimos', 'fuisteis', 'iban'], tip: 'Mañana es futuro: iremos.' }
       ]

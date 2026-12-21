@@ -11,7 +11,7 @@ GAME.addSubject({
     {
       title: "Mayúsculas",
       questions: [
-        { i: "¿Qué frase está bien escrita?", q: "Fíjate en las mayúsculas.", options: ["Alba vive en Montroi.", "alba vive en Montroi.", "Alba vive en montroi.", "alba vive en montroi."] },
+        { i: "¿Qué frase está bien escrita?", q: "Fíjate en las mayúsculas.", options: ["Alba vive en Valencia.", "alba vive en Valencia.", "Alba vive en valencia.", "alba vive en valencia."] },
         { i: "¿Qué palabra se escribe con mayúscula?", q: "Elige el nombre propio.", options: ["Valencia", "ciudad", "río", "playa"] },
         { i: "¿Qué palabra se escribe con mayúscula?", q: "Elige el nombre propio.", options: ["Alberto", "gato", "perro", "mascota"] },
         { q: "Después de un punto, la palabra siguiente empieza con…", options: ["mayúscula", "minúscula", "número", "tilde"] },

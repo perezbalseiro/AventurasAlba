@@ -59,7 +59,7 @@ GAME.addSubject({
         { i: "Elige la frase bien ordenada", q: "fallera / és / L’Alba", options: ["L’Alba és fallera.", "És fallera l’Alba és.", "Fallera l’Alba és.", "L’Alba fallera és."] },
         { i: "Elige la frase bien ordenada", q: "agrada / M’ / la paella", options: ["M’agrada la paella.", "Paella la m’agrada.", "Agrada m’ la paella.", "M’ la paella agrada."] },
         { i: "Elige la frase bien ordenada", q: "un gat / Tinc / negre", options: ["Tinc un gat negre.", "Tinc negre un gat.", "Un gat negre tinc.", "Negre tinc un gat."] },
-        { i: "Elige la frase bien ordenada", q: "a Montroi / Visc", options: ["Visc a Montroi.", "A visc Montroi.", "Montroi a visc.", "Visc Montroi a."] },
+        { i: "Elige la frase bien ordenada", q: "a València / Visc", options: ["Visc a València.", "A visc València.", "València a visc.", "Visc València a."] },
         { i: "Elige la frase bien ordenada", q: "dius / Com / et", options: ["Com et dius?", "Et com dius?", "Dius com et?", "Com dius et?"] },
         { i: "Elige la frase bien ordenada", q: "anys / huit / Tinc", options: ["Tinc huit anys.", "Huit tinc anys.", "Anys tinc huit.", "Tinc anys huit."] },
         { i: "Elige la frase bien ordenada", q: "la falla / Cremen / a la nit", options: ["Cremen la falla a la nit.", "La nit cremen a falla.", "A la falla cremen nit.", "Cremen nit a la falla."] },

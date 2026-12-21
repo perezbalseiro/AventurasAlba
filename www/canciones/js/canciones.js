@@ -9,7 +9,7 @@
    ===================================================================== */
 window.CANCIONES = [
   { id: 'la-lista-de-alba', title: 'La lista de Alba (Villancico 2026)', file: 'audio/la-lista-de-alba.mp3', duration: 213, icon: '🎄', colors: ['#e53935', '#2e7d32'] },
-  { id: 'feliz-cumpleanos-albita', title: 'Feliz 8º Cumpleaños, Albita (22-09-2026)', file: 'audio/feliz-cumpleanos-albita.mp3', duration: 156, icon: '🎂', colors: ['#ff8a65', '#f06292'] },
+  { id: 'feliz-cumpleanos-albita', title: 'Feliz 8º cumpleaños, Albita', file: 'audio/feliz-cumpleanos-albita.mp3', duration: 156, icon: '🎂', colors: ['#ff8a65', '#f06292'] },
   { id: 'desde-el-primer-dia', title: 'Desde el primer día', file: 'audio/desde-el-primer-dia.mp3', duration: 200, icon: '💖', colors: ['#f48fb1', '#ce93d8'] },
   { id: 'somos-familia', title: 'Somos familia', file: 'audio/somos-familia.mp3', duration: 205, icon: '🏡', colors: ['#ffb74d', '#e07a5f'] },
   { id: 'primas', title: 'Primas', file: 'audio/primas.mp3', duration: 136, icon: '👭', colors: ['#4fc3f7', '#7986cb'] },

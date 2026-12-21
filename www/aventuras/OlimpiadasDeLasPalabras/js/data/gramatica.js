@@ -15,7 +15,7 @@ GAME.addSubject({
         { i: "¿Qué palabra es un sustantivo?", q: "Elige el nombre.", options: ["pelota", "saltar", "bonito", "rápido"] },
         { i: "¿Qué palabra es un sustantivo?", q: "Elige el nombre.", options: ["colegio", "estudiar", "grande", "contento"] },
         { i: "¿Qué palabra es un sustantivo propio?", q: "Elige el nombre propio.", options: ["Alba", "niña", "prima", "amiga"] },
-        { i: "¿Qué palabra es un sustantivo común?", q: "Elige el nombre común.", options: ["perro", "Alberto", "Montroi", "Turia"] },
+        { i: "¿Qué palabra es un sustantivo común?", q: "Elige el nombre común.", options: ["perro", "Alberto", "Valencia", "Turia"] },
         { q: "Un sustantivo que nombra un grupo, como «rebaño», se llama…", options: ["colectivo", "propio", "individual", "plural"] },
         { i: "Sustantivo colectivo", q: "Un grupo de abejas es un…", pic: "🐝", options: ["enjambre", "rebaño", "bosque", "manada"] },
         { i: "Sustantivo colectivo", q: "Un grupo de árboles es un…", pic: "🌳", options: ["bosque", "enjambre", "rebaño", "banco"] },

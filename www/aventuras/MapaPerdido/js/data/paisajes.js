@@ -65,7 +65,7 @@ GAME.addSubject({
         { q: "Los campos de naranjos son un paisaje…", pic: "🍊", options: ["agrícola", "volcánico", "polar", "desértico"] },
         { q: "El paisaje de interior está…", options: ["lejos del mar", "junto al mar", "dentro del agua", "en una isla"] },
         { q: "El paisaje de costa está…", options: ["junto al mar", "en el centro de la península", "en la cima de una montaña", "bajo tierra"] },
-        { q: "Montroi, el pueblo de Alba, tiene un paisaje…", options: ["de interior, con campos y montañas", "de alta montaña con nieve todo el año", "de desierto", "polar"] }
+        { q: "Un pueblo valenciano lejos del mar, rodeado de naranjos y sierras, tiene un paisaje…", options: ["de interior, con campos y montañas", "de alta montaña con nieve todo el año", "de desierto", "polar"] }
       ]
     }
   ]
