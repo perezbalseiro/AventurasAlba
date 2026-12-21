@@ -52,6 +52,7 @@ manda el pedido, y se actualiza este documento.
   de canciones, ni en el Changelog, ni en metadatos o imágenes (el colegio dibujado de `img/barrio.svg` pone solo «COL·LEGI»).
   La edad es fija (`HERO.edad` en `quiz/motor.js` y el texto de la portada); no hay felicitación de cumpleaños. En las preguntas se usan
   lugares genéricos (Valencia, Xàtiva, la Comunitat). Las fotos se publican sin metadatos EXIF/GPS.
+  Excepción decidida por Jorge (2026-12-21): el audio de las canciones ya publicadas (p. ej. «La lista de Alba») se deja como está.
   El correo de contacto **no** aparece en la web, solo dentro de `api/contacto.php`.
 
 ## 3. SEO y URLs
