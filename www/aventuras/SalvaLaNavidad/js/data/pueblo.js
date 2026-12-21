@@ -50,7 +50,7 @@ GAME.addSubject({
         { i: "¿Qué mes es?", q: "The first month of the year is…", options: ["January", "December", "June", "May"] },
         { i: "¿Qué día va después?", q: "Monday, Tuesday, …", options: ["Wednesday", "Thursday", "Sunday", "Friday"] },
         { i: "¿Qué significa?", q: "Saturday", options: ["sábado", "domingo", "viernes", "jueves"], oes: true },
-        { i: "¿Cuándo es el cumpleaños de Alba?", q: "Alba’s birthday is in…", pic: "🎂", options: ["September", "December", "April", "July"], tip: "¡Alba cumple años el 22 de septiembre!" }
+        { i: "¿Qué mes es?", q: "The last month of the year is…", pic: "🎄", options: ["December", "January", "November", "June"] }
       ]
     },
     {

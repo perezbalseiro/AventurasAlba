@@ -1,6 +1,6 @@
 # Las Aventuras de Alba
 
-Juegos educativos de 3º de Primaria protagonizados por Alba, una niña de Montroi que lleva un disfraz distinto en cada aventura.
+Juegos educativos de 3º de Primaria protagonizados por Alba, una niña valenciana de 8 años que lleva un disfraz distinto en cada aventura.
 Se juega en la web (https://aventurasalba.es) y en la tablet Android con la APK.
 
 **Antes de tocar nada, lee [CRITERIOS.md](CRITERIOS.md)**: es el estándar del proyecto (diseño, textos, SEO, versiones…).

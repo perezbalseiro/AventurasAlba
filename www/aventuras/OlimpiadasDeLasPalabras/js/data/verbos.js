@@ -58,7 +58,7 @@ GAME.addSubject({
       questions: [
         { i: "Completa", q: "Yo ___ (saltar).", options: ["salto", "salta", "saltamos", "saltan"] },
         { i: "Completa", q: "Tú ___ (comer) fruta.", options: ["comes", "como", "comen", "comemos"] },
-        { i: "Completa", q: "Ella ___ (vivir) en Real.", options: ["vive", "vivo", "viven", "vives"] },
+        { i: "Completa", q: "Ella ___ (vivir) en Valencia.", options: ["vive", "vivo", "viven", "vives"] },
         { i: "Completa", q: "Nosotros ___ (bailar).", options: ["bailamos", "bailan", "bailo", "bailáis"] },
         { i: "Completa", q: "Vosotros ___ (leer) mucho.", options: ["leéis", "leemos", "leen", "lee"] },
         { i: "Completa", q: "Ellos ___ (escribir) cartas.", options: ["escriben", "escribe", "escribimos", "escribo"] },

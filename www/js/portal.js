@@ -56,11 +56,6 @@
     document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
   }
 
-  // Edad de Alba, calculada sola (nació el 22/09/2018)
-  const t = new Date();
-  const age = t.getFullYear() - 2018 - (t.getMonth() < 8 || (t.getMonth() === 8 && t.getDate() < 22) ? 1 : 0);
-  document.querySelectorAll('[data-age]').forEach(el => (el.textContent = age));
-
   // Hojas de otoño que caen poco a poco por el fondo
   const scene = document.querySelector('.scene');
   if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

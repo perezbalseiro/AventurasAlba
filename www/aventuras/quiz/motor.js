@@ -34,7 +34,7 @@ window.GAME = {
   'use strict';
   const CFG = window.AVENTURA;
   const app = document.getElementById('app');
-  const HERO = { name: 'Alba', birth: { y: 2018, m: 9, d: 22 } };   // Alba nació el 22/09/2018
+  const HERO = { name: 'Alba', edad: 8 };   // Datos públicos genéricos: sin fecha de nacimiento ni lugar
   // Raíz de la web (donde están api/ y sw.js), calculada desde la ruta de este fichero: aventuras/quiz/motor.js
   const RAIZ = new URL('../../', document.currentScript.src).href;
   const API = RAIZ + 'api/ranking';
@@ -64,11 +64,7 @@ window.GAME = {
   function on(sel, fn) { app.querySelectorAll(sel).forEach(el => el.addEventListener('click', fn)); }
   const txt = t => String(t).replace(/\{alba\}/g, HERO.name).replace(/\{edad\}/g, age()).replace(/\{jugador\}/g, who() || HERO.name);
 
-  function isBirthday() { const t = new Date(); return t.getMonth() + 1 === HERO.birth.m && t.getDate() === HERO.birth.d; }
-  function age() {
-    const t = new Date(), m = t.getMonth() + 1;
-    return t.getFullYear() - HERO.birth.y - (m < HERO.birth.m || (m === HERO.birth.m && t.getDate() < HERO.birth.d) ? 1 : 0);
-  }
+  const age = () => HERO.edad;
   // Longitud visible del título (lo que va en <small> cuenta menos): quiz.css la usa para que quepa en UNA línea
   function titleLen() {
     const small = (CFG.tituloHTML.match(/<small>(.*?)<\/small>/g) || []).join('').replace(/<[^>]+>/g, '').length;
@@ -184,12 +180,10 @@ window.GAME = {
   // Portada: Alba a la izquierda; título, botones y ranking a la derecha
   function titleScreen() {
     drawSky();
-    const bday = isBirthday();
     render(`
       <section class="title split">
-        <div class="side"><div class="hero-big">${albaIMG(bday ? 'cheer' : 'happy', true)}</div></div>
+        <div class="side"><div class="hero-big">${albaIMG('happy', true)}</div></div>
         <div class="main">
-          ${bday ? `<div class="bday">🎂 ¡Feliz cumpleaños, ${HERO.name}! ¡Hoy cumples ${age()} años! 🎉</div>` : ''}
           ${who() ? `<p class="hello">¡Hola, ${esc(who())}!</p>` : ''}
           <h1 style="--tlen:${titleLen()}">${CFG.tituloHTML}</h1>
           ${CFG.subtitulo ? `<p class="sub">${esc(CFG.subtitulo)}</p>` : ''}
@@ -201,7 +195,6 @@ window.GAME = {
           <a class="btn ghost all" href="../">Salir</a>
         </div>
       </section>`, 'screen-title');
-    if (bday) confetti();
     on('#play', start);
     on('#story', () => storyScreen(0));
     on('#rank', () => { sfx.tap(); rankingScreen(); });

@@ -47,7 +47,12 @@ manda el pedido, y se actualiza este documento.
 - **Rutas relativas** siempre (el sitio debe funcionar igual con otro dominio o carpeta).
 - **HTTPS obligatorio** (`.htaccess` redirige http → https y www → raíz).
 - **Sin cookies ni Google Analytics.** Si se mide algo, analítica sin cookies.
-- Datos públicos de Alba aprobados: 8 años (la edad se calcula sola), vive en Montroi, colegio Sant Pere Apòstol de Real (en un colegio dibujado).
+- **Privacidad de Alba** (desde la 1.5.2, el juego es público): Alba es solo «una niña valenciana de 8 años que disfruta yendo al cole».
+  Nunca aparecen su pueblo, su colegio, su apellido, su fecha de nacimiento ni nada que la ubique: ni en textos, ni en preguntas, ni en títulos
+  de canciones, ni en el Changelog, ni en metadatos o imágenes (el colegio dibujado de `img/barrio.svg` pone solo «COL·LEGI»).
+  La edad es fija (`HERO.edad` en `quiz/motor.js` y el texto de la portada); no hay felicitación de cumpleaños. En las preguntas se usan
+  lugares genéricos (Valencia, Xàtiva, la Comunitat). Las fotos se publican sin metadatos EXIF/GPS.
+  Excepción decidida por Jorge (2026-12-21): el audio de las canciones ya publicadas (p. ej. «La lista de Alba») se deja como está.
   El correo de contacto **no** aparece en la web, solo dentro de `api/contacto.php`.
 
 ## 3. SEO y URLs

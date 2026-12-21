@@ -94,7 +94,6 @@ a.btn { display: inline-block; text-decoration: none; }
 .split h1 small { font-size: .55em; color: #fff; margin: 0 .2em; text-shadow: none; }
 .split .hello { margin: 0 0 1vh; font-size: min(1.6rem, 4.4vh); font-weight: 800; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
 .sub { margin: -2vh 0 3vh; font-weight: 800; font-size: min(1.4rem, 3.6vh); color: #fff; opacity: .95; }
-.bday { background: #f06292; padding: 12px; border-radius: 16px; font-weight: 800; font-size: 1.2rem; margin-bottom: 2vh; }
 
 /* Botones: «Empezar» y «Ver la historia» en la misma línea y con la misma altura; debajo Ranking y Salir */
 .split .btn { display: block; width: fit-content; margin: 1.4vh auto; font-size: min(1.25rem, 3.4vh); padding: 1.8vh 30px; }
@@ -254,7 +253,6 @@ a.btn { display: inline-block; text-decoration: none; }
   .top { margin-bottom: 1.2vh; }
   .top .score { font-size: max(.85rem, 2.6vh); }
   .top #snd { font-size: max(.9rem, 2.2vh); }
-  .bday { padding: 1vh; font-size: min(1.2rem, 2.8vh); }
   .bubble.small { font-size: min(1.05rem, 2.6vh); padding: 1.5vh 20px; margin-top: 2vh; }
 
   /* Tierra */

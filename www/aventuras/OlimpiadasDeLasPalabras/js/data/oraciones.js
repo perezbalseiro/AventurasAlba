@@ -18,7 +18,7 @@ GAME.addSubject({
         { i: "¿Cuál es el sujeto?", q: "La profesora explica la lección.", options: ["La profesora", "explica la lección", "la lección", "explica"] },
         { i: "¿Cuál es el predicado?", q: "Alba canta una canción.", options: ["canta una canción", "Alba", "una canción", "Alba canta"] },
         { i: "¿Cuál es el predicado?", q: "El sol calienta la arena.", options: ["calienta la arena", "El sol", "la arena", "El sol calienta"] },
-        { i: "¿Cuál es el predicado?", q: "Mis primas viven en Real.", options: ["viven en Real", "Mis primas", "en Real", "Mis primas viven"] },
+        { i: "¿Cuál es el predicado?", q: "Mis primas viven en Valencia.", options: ["viven en Valencia", "Mis primas", "en Valencia", "Mis primas viven"] },
         { i: "Elige la frase bien ordenada", q: "parque / juega / Alba / en el", options: ["Alba juega en el parque.", "Juega parque Alba en el.", "En el Alba juega parque.", "Parque en el juega Alba."] },
         { i: "Elige la frase bien ordenada", q: "la luna / brilla / de noche", options: ["La luna brilla de noche.", "Brilla noche la de luna.", "De la luna noche brilla.", "Noche la brilla luna de."] }
       ]

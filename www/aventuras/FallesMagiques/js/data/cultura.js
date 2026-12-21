@@ -41,9 +41,9 @@ GAME.addSubject({
     {
       title: "Parlem!",
       questions: [
-        { i: "¿Qué respondes?", q: "Com et dius?", options: ["Em dic Alba.", "Tinc huit anys.", "Visc a Montroi.", "Molt bé, gràcies."] },
-        { i: "¿Qué respondes?", q: "Quants anys tens?", options: ["Tinc huit anys.", "Em dic Alba.", "Són les huit.", "Sóc de Montroi."] },
-        { i: "¿Qué respondes?", q: "On vius?", options: ["Visc a Montroi.", "Em dic Alba.", "Tinc un gat.", "Vaig a l’escola."] },
+        { i: "¿Qué respondes?", q: "Com et dius?", options: ["Em dic Alba.", "Tinc huit anys.", "Visc a València.", "Molt bé, gràcies."] },
+        { i: "¿Qué respondes?", q: "Quants anys tens?", options: ["Tinc huit anys.", "Em dic Alba.", "Són les huit.", "Sóc de València."] },
+        { i: "¿Qué respondes?", q: "On vius?", options: ["Visc a València.", "Em dic Alba.", "Tinc un gat.", "Vaig a l’escola."] },
         { i: "¿Qué respondes?", q: "Com estàs?", options: ["Molt bé, gràcies.", "Em dic Alba.", "Tinc huit anys.", "Bona nit."] },
         { i: "¿Qué dices?", q: "Al matí, quan arribes a l’escola, dius…", options: ["Bon dia!", "Bona nit!", "Adéu!", "Bon profit!"] },
         { i: "¿Qué dices?", q: "Abans d’anar a dormir dius…", options: ["Bona nit!", "Bon dia!", "Bon profit!", "Hola!"] },

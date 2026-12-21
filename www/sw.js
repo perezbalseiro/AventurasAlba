@@ -6,7 +6,7 @@
    - Red primero (para recibir siempre las novedades) y, si no hay conexión, lo guardado.
    - No se guardan la APK (descargas/) ni los MP3 de las canciones (canciones/audio/).
    ===================================================================== */
-const VERSION = 'aventuras-alba-v52';
+const VERSION = 'aventuras-alba-v53';
 
 // Páginas y ficheros comunes de la web y de la app
 const COMUNES = [

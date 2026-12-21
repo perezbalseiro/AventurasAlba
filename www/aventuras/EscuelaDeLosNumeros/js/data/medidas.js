@@ -14,7 +14,7 @@ GAME.addSubject({
         { q: "¿Cuántos centímetros tiene un metro?", options: ["100", "10", "1000", "50"] },
         { q: "¿Cuántos metros tiene un kilómetro?", options: ["1000", "100", "10", "10.000"] },
         { q: "¿Con qué unidad medirías el largo de un lápiz?", pic: "✏️", options: ["centímetros", "kilómetros", "litros", "kilos"] },
-        { q: "¿Con qué unidad medirías la distancia de Montroi a Valencia?", options: ["kilómetros", "centímetros", "milímetros", "gramos"] },
+        { q: "¿Con qué unidad medirías la distancia de Valencia a Alicante?", options: ["kilómetros", "centímetros", "milímetros", "gramos"] },
         { q: "¿Qué instrumento sirve para medir longitudes?", options: ["la regla", "la báscula", "el reloj", "el termómetro"] },
         { q: "2 metros son…", options: ["200 cm", "20 cm", "2000 cm", "102 cm"] },
         { q: "¿Qué es más largo?", options: ["1 metro", "90 centímetros", "50 centímetros", "99 centímetros"] },
