@@ -22,7 +22,8 @@ window.SITE = {
   ruta(p) { return new URL(p, this.raiz).href; }
 };
 
-/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera).
+/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera y
+   justo después el Bosque de las Estrellas, la primera aventura y la que más gente juega).
    Campos de cada aventura:
      id          identificador interno
      title       título completo (web) · short: título corto (tarjeta del catálogo)
@@ -49,6 +50,21 @@ window.AVENTURAS = [
     tags: ['10 canciones', 'Karaoke'],
     nueva: false
   },
+  {
+    id: 'estrellas',
+    title: 'Alba y el Bosque de las Estrellas',
+    desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
+    url: 'aventuras/BosqueDeLasEstrellas/',
+    image: 'aventuras/BosqueDeLasEstrellas/img/alba.jpg',
+    short: 'El Bosque de las Estrellas',
+    color: '#7c4dff',
+    progressKey: 'alba-estrellas-v1',
+    tipo: 'Quiz',
+    asignatura: 'Cultura general',
+    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
+    nueva: false
+  }
+,
   {
     id: 'numeros',
     title: 'Alba y la Escuela de los Números',
@@ -132,20 +148,6 @@ window.AVENTURAS = [
     asignatura: 'Inglés',
     tags: ['English', 'Christmas', 'There is / are', 'Plurals', 'Animals'],
     nueva: false
-  },
-  {
-    id: 'estrellas',
-    title: 'Alba y el Bosque de las Estrellas',
-    desc: 'La Niebla del Olvido se traga las estrellas. Responde preguntas de 3º de Primaria para devolver la luz al bosque.',
-    url: 'aventuras/BosqueDeLasEstrellas/',
-    image: 'aventuras/BosqueDeLasEstrellas/img/alba.jpg',
-    short: 'El Bosque de las Estrellas',
-    color: '#7c4dff',
-    progressKey: 'alba-estrellas-v1',
-    tipo: 'Quiz',
-    asignatura: 'Cultura general',
-    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
-    nueva: false
   }
 ];
 
@@ -156,6 +158,12 @@ window.CHANGELOG = [
     changes: [
       'Alba se presenta de forma más sencilla: es una niña valenciana de 8 años que disfruta yendo al cole.',
       'Las preguntas que hablaban del pueblo de Alba ahora hablan de Valencia y de otros lugares de la Comunitat.'
+    ]
+  },
+  {
+    version: '1.5.1', date: '2026-12-21',
+    changes: [
+      'El Bosque de las Estrellas, la primera aventura y la más jugada, sale ahora justo después de «Canta con Alba» en el catálogo y en la web.'
     ]
   },
   {
