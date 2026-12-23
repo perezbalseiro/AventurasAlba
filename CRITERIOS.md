@@ -150,6 +150,9 @@ manda el pedido, y se actualiza este documento.
 ## 9. APK Android
 
 - La APK abre el catálogo online (`https://aventurasalba.es/aventuras/?app`), así las novedades llegan **sin reinstalar**. Sin internet, `offline.html`.
+- **Las direcciones que abren las APK ya instaladas nunca se redirigen**: `/aventuras?app` y `/aventuras.html?app` sirven el catálogo
+  directamente (200, en `.htaccess`), porque el service worker guardado en la tablet puede no saber seguir un 301 y la app no abriría.
+  Si cambia la dirección de inicio, la anterior tiene que seguir respondiendo igual, y se prueba con la app ya usada antes, no solo recién instalada.
 - **Siempre en horizontal** (sensorLandscape) y **pantalla completa inmersiva**: sin barra de estado ni de navegación.
 - Botón **«Salir»** en el catálogo (solo dentro de la APK).
 - Lo propio de la app está en `apk/`: `MainActivity.java` (pantalla completa, Salir, versión), iconos en `apk/iconos/` y la
