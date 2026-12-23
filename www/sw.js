@@ -6,7 +6,7 @@
    - Red primero (para recibir siempre las novedades) y, si no hay conexión, lo guardado.
    - No se guardan la APK (descargas/) ni los MP3 de las canciones (canciones/audio/).
    ===================================================================== */
-const VERSION = 'aventuras-alba-v53';
+const VERSION = 'aventuras-alba-v54';
 
 // Páginas y ficheros comunes de la web y de la app
 const COMUNES = [
@@ -41,12 +41,14 @@ self.addEventListener('install', e => e.waitUntil(
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
-// Cada petición: red primero (y se actualiza la copia); sin conexión, la copia guardada
+// Cada petición: red primero (y se actualiza la copia); sin conexión, la copia guardada.
+// Al abrir una página, las redirecciones (301) se devuelven sin seguir (redirect: 'manual') para que las siga el
+// navegador: si las sigue el service worker, el navegador rechaza la respuesta y sale «Página web no disponible».
 self.addEventListener('fetch', e => {
   const url = e.request.url;
   if (e.request.method !== 'GET' || url.includes('/descargas/') || url.includes('/canciones/audio/') || url.includes('/api/')) return;
   const fresh = e.request.mode === 'navigate'
-    ? fetch(url, { cache: 'no-cache', credentials: 'same-origin' })
+    ? fetch(url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' })
     : fetch(e.request, { cache: 'no-cache' });
-  e.respondWith(fresh.then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+  e.respondWith(fresh.then(r => { if (r.type === 'opaqueredirect') return r; const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
 });

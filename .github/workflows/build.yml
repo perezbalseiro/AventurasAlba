@@ -109,4 +109,9 @@ jobs:
           for u in / /robots.txt /sitemap.xml /no-existe /aventuras /aventuras/ /aventuras.html?app /aventuras?app /canciones /canciones/ /canciones.html /canciones/cantar /cantar /changelog /descargar /instalar /juegos /contacto /offline.html /canciones/audio/ /index.html /aventuras/BosqueDeLasEstrellas/ /aventuras/SalvaLaNavidad/ /aventuras/EscuelaDeLosNumeros/ /aventuras/OlimpiadasDeLasPalabras/ /aventuras/FallesMagiques/ /aventuras/TesoroDelMar/ /aventuras/MapaPerdido/ /BosqueDeLasEstrellas /BosqueDeLasEstrellas/ /SalvaLaNavidad/index.html /MapaPerdido/img/alba.jpg /api /api/ranking?aventura=bosque-estrellas /api/ranking?aventura=salva-navidad /api/ranking?aventura=mapa-perdido /api/contacto /api/db-config.php; do
             printf '%-45s ' "$u"; curl -s -o /tmp/body -w '%{http_code} %{redirect_url}' --max-time 20 "https://aventurasalba.es$u"; echo
           done
+          # Las direcciones que abren las APK instaladas deben dar 200 sin redirección, o la app no abre
+          for u in '/aventuras/?app' '/aventuras?app' '/aventuras.html?app'; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://aventurasalba.es$u")
+            [ "$c" = 200 ] || { echo "::error::La APK abre $u y responde $c en vez de 200"; exit 1; }
+          done
           echo "Ranking:"; curl -s --max-time 20 "https://aventurasalba.es/api/ranking?aventura=bosque-estrellas"; echo
