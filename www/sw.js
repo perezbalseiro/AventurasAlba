@@ -6,7 +6,7 @@
    - Red primero (para recibir siempre las novedades) y, si no hay conexión, lo guardado.
    - No se guardan la APK (descargas/) ni los MP3 de las canciones (canciones/audio/).
    ===================================================================== */
-const VERSION = 'aventuras-alba-v56';
+const VERSION = 'aventuras-alba-v57';
 
 // Páginas y ficheros comunes de la web y de la app
 const COMUNES = [
@@ -15,7 +15,7 @@ const COMUNES = [
   'js/config.js', 'js/portal.js', 'js/app.js', 'js/catalogo.js', 'js/fullscreen.js', 'js/jugador.js',
   'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/barrio.svg', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png',
   'canciones/', 'canciones/cantar', 'canciones/css/reproductor.css', 'canciones/css/cantar.css',
-  'canciones/js/canciones.js', 'canciones/js/letras.js', 'canciones/js/reproductor.js', 'canciones/js/cantar.js', 'canciones/img/alba-cantando.jpg', 'canciones/img/alberto.jpg',
+  'canciones/js/canciones.js', 'canciones/js/letras.js', 'canciones/js/reproductor.js', 'canciones/js/cantar.js', 'canciones/img/alba-cantando.jpg', 'canciones/img/alberto.jpg', 'canciones/img/primas.jpg',
   'aventuras/quiz/quiz.css', 'aventuras/quiz/motor.js'
 ];
 // Aventuras Quiz: carpeta y sus 6 ficheros de preguntas (todas tienen index.html, tema.css, aventura.js e imágenes)
