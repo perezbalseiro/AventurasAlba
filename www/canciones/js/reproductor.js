@@ -11,9 +11,10 @@
   const audio = new Audio(); audio.preload = 'none';
   let cur = -1;
 
+  // Portada de una canción: su imagen (img) si la tiene; si no, el dibujo con notas sobre el degradado
   const cover = (s, big) => `<span class="cover" style="--c1:${s.colors[0]};--c2:${s.colors[1]}">
-      <i class="n n1">♪</i><i class="n n2">♫</i><i class="n n3">♪</i>
-      <span class="ic">${s.icon}</span>${big ? '' : `<span class="eq"><i></i><i></i><i></i></span>`}
+      ${s.img ? `<img class="foto" src="${s.img}" alt="">` : `<i class="n n1">♪</i><i class="n n2">♫</i><i class="n n3">♪</i>
+      <span class="ic">${s.icon}</span>`}${big ? '' : `<span class="eq"><i></i><i></i><i></i></span>`}
     </span>`;
 
   $('songs').innerHTML = list.map((s, i) => `

@@ -6,6 +6,8 @@
      file      ruta del MP3 desde la carpeta canciones/
      duration  duración en segundos (se muestra antes de cargar el audio)
      icon, colors  dibujo y degradado de la portada
+     img       (opcional) imagen cuadrada de la portada, desde la carpeta canciones/; sustituye al dibujo.
+               Añádela también a la lista COMUNES de sw.js
    ===================================================================== */
 window.CANCIONES = [
   { id: 'la-lista-de-alba', title: 'La lista de Alba (Villancico 2026)', file: 'audio/la-lista-de-alba.mp3', duration: 213, icon: '🎄', colors: ['#e53935', '#2e7d32'] },
@@ -16,6 +18,6 @@ window.CANCIONES = [
   { id: 'zampona-1', title: 'Zampona I', file: 'audio/zampona-1.mp3', duration: 149, icon: '🎤', colors: ['#81c784', '#2f7f7a'] },
   { id: 'zampona-2', title: 'Zampona II – El terror de las ovejas', file: 'audio/zampona-2.mp3', duration: 186, icon: '🐑', colors: ['#aed581', '#689f38'] },
   { id: 'caraculo', title: 'Caraculo', file: 'audio/caraculo.mp3', duration: 170, icon: '😜', colors: ['#ffd54f', '#ff8a65'] },
-  { id: 'alberto', title: 'Alberto', file: 'audio/alberto.mp3', duration: 160, icon: '🐱', colors: ['#ffcc80', '#a1887f'] },
+  { id: 'alberto', title: 'Alberto', file: 'audio/alberto.mp3', duration: 160, icon: '🐱', colors: ['#ffcc80', '#a1887f'], img: 'img/alberto.jpg' },
   { id: 'nana', title: 'Nana', file: 'audio/nana.mp3', duration: 205, icon: '🌙', colors: ['#5c6bc0', '#1b1446'] }
 ];

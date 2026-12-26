@@ -4,10 +4,11 @@
 .cover { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 22px; overflow: hidden;
   background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, var(--c1), var(--c2)); }
 .cover .ic { font-size: 3.4em; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.cover .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }  /* portada con imagen */
 .cover .n { position: absolute; font-style: normal; color: rgba(255,255,255,.55); font-weight: 900; }
 .cover .n1 { top: 10%; left: 12%; font-size: 1.6em; } .cover .n2 { bottom: 12%; right: 12%; font-size: 2em; } .cover .n3 { top: 18%; right: 20%; font-size: 1.1em; }
 .cover .eq { position: absolute; bottom: 10%; left: 10%; display: none; gap: 3px; align-items: flex-end; height: 22%; }
-.cover .eq i { width: 6px; background: #fff; border-radius: 3px; animation: eq .8s ease-in-out infinite; }
+.cover .eq i { width: 6px; background: #fff; border-radius: 3px; box-shadow: 0 0 4px rgba(0,0,0,.45); animation: eq .8s ease-in-out infinite; }
 .cover .eq i:nth-child(2) { animation-delay: .2s; } .cover .eq i:nth-child(3) { animation-delay: .4s; }
 @keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
 .playing .song.current .eq { display: flex; }
