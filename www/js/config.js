@@ -9,7 +9,7 @@
 window.SITE = {
   title: 'Las Aventuras de Alba',
   // Versión de la web: parche (1.5.x) para correcciones, menor (1.x.0) para novedades
-  version: '1.5.3',
+  version: '1.5.4',
   // Versión de la APK. Súbela (+1) SOLO cuando cambie la app de Android (apk/, capacitor.config.json):
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -153,6 +153,12 @@ window.AVENTURAS = [
 
 /* Changelog (página Novedades): la entrada más reciente arriba, contada para el jugador. */
 window.CHANGELOG = [
+  {
+    version: '1.5.4', date: '2026-12-26',
+    changes: [
+      'La canción «Alberto» estrena portada: Alba abrazada a su gato.'
+    ]
+  },
   {
     version: '1.5.3', date: '2026-12-23',
     changes: [
