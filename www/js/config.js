@@ -9,7 +9,7 @@
 window.SITE = {
   title: 'Las Aventuras de Alba',
   // Versión de la web: parche (1.5.x) para correcciones, menor (1.x.0) para novedades
-  version: '1.5.3',
+  version: '1.6.0',
   // Versión de la APK. Súbela (+1) SOLO cuando cambie la app de Android (apk/, capacitor.config.json):
   // las tablets con una versión menor verán el aviso «Hay una versión nueva» con el botón Actualizar.
   apkVersion: 2,
@@ -22,8 +22,8 @@ window.SITE = {
   ruta(p) { return new URL(p, this.raiz).href; }
 };
 
-/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera y
-   justo después el Bosque de las Estrellas, la primera aventura y la que más gente juega).
+/* Aventuras del catálogo, en el orden en que se ven («Canta con Alba» siempre la primera,
+   después las Siete Vidas de Simba y luego el Bosque de las Estrellas, la primera aventura y la que más gente juega).
    Campos de cada aventura:
      id          identificador interno
      title       título completo (web) · short: título corto (tarjeta del catálogo)
@@ -35,7 +35,7 @@ window.SITE = {
      asignatura  'Matemáticas', 'Lengua Castellana', 'Valencià', 'Ciencias Naturales', 'Ciencias Sociales',
                  'Inglés' o 'Cultura general' (las que mezclan varias asignaturas)
      tags        temas concretos que trata
-     nueva       true muestra la chapa «¡Nueva!» */
+     nueva       true muestra la chapa «¡Nueva!» (solo la última aventura publicada) */
 window.AVENTURAS = [
   {
     id: 'canciones',
@@ -49,6 +49,20 @@ window.AVENTURAS = [
     tipo: 'Música',
     tags: ['10 canciones', 'Karaoke'],
     nueva: false
+  },
+  {
+    id: 'simba',
+    title: 'Alba y las Siete Vidas de Simba',
+    desc: 'Pulgón, la Pulga Revoltosa, ha escondido los cascabeles de Simba, el gato de Alba. Dale de comer, báñalo, juega con él y llévalo a la veterinaria respondiendo preguntas de todas las asignaturas de 3º de Primaria.',
+    url: 'aventuras/SieteVidasDeSimba/',
+    image: 'aventuras/SieteVidasDeSimba/img/alba.jpg',
+    short: 'Las Siete Vidas de Simba',
+    color: '#ffb300',
+    progressKey: 'alba-simba-v1',
+    tipo: 'Quiz',
+    asignatura: 'Cultura general',
+    tags: ['Mates', 'Lengua', 'Valencià', 'Naturales', 'Sociales', 'English'],
+    nueva: true
   },
   {
     id: 'estrellas',
@@ -77,7 +91,7 @@ window.AVENTURAS = [
     tipo: 'Quiz',
     asignatura: 'Matemáticas',
     tags: ['Números', 'Sumas y restas', 'Tablas', 'Medidas', 'Geometría'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'palabras',
@@ -91,7 +105,7 @@ window.AVENTURAS = [
     tipo: 'Quiz',
     asignatura: 'Lengua Castellana',
     tags: ['Ortografía', 'Tildes', 'Gramática', 'Verbos', 'Vocabulario'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'falles',
@@ -105,7 +119,7 @@ window.AVENTURAS = [
     tipo: 'Quiz',
     asignatura: 'Valencià',
     tags: ['Ortografia', 'Vocabulari', 'Verbs', 'Falles'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'mar',
@@ -119,7 +133,7 @@ window.AVENTURAS = [
     tipo: 'Quiz',
     asignatura: 'Ciencias Naturales',
     tags: ['Animales', 'Plantas', 'Cuerpo humano', 'Materia', 'Ecosistemas'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'mapa',
@@ -133,7 +147,7 @@ window.AVENTURAS = [
     tipo: 'Quiz',
     asignatura: 'Ciencias Sociales',
     tags: ['Mapas', 'Paisaje', 'Universo', 'Comunitat Valenciana', 'Historia'],
-    nueva: true
+    nueva: false
   },
   {
     id: 'navidad',
@@ -153,6 +167,15 @@ window.AVENTURAS = [
 
 /* Changelog (página Novedades): la entrada más reciente arriba, contada para el jugador. */
 window.CHANGELOG = [
+  {
+    version: '1.6.0', date: '2026-12-26',
+    changes: [
+      '¡Aventura nueva! «Alba y las Siete Vidas de Simba»: cuida de Simba, el gato de Alba y su mejor amigo.',
+      'Pulgón, la Pulga Revoltosa, ha escondido los cascabeles de Simba. Recupéralos con seis cuidados: darle de comer, bañarlo, jugar, llevarlo a la veterinaria, pasear por el jardín y dormir la siesta.',
+      '240 preguntas nuevas de 3º de Primaria que alternan Matemáticas, Lengua, Valencià, Naturales, Sociales e Inglés, y un dibujo de Simba al completar cada cuidado.',
+      'Desde la portada de la aventura se puede cantar la canción de Simba con su letra, y tiene su propio ranking.'
+    ]
+  },
   {
     version: '1.5.3', date: '2026-12-23',
     changes: [

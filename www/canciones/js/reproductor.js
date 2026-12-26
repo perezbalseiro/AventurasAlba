@@ -140,7 +140,7 @@
     navigator.mediaSession.setActionHandler('previoustrack', () => load(cur - 1, true));
     navigator.mediaSession.setActionHandler('nexttrack', () => load(cur + 1, true));
   }
-  // Canción indicada en la dirección (canciones/#nana)
+  // Canción indicada en la dirección (canciones/#nana). En la app (cantar#nana) se abre ya sonando con su letra
   const fromHash = list.findIndex(s => '#' + s.id === location.hash);
-  if (fromHash >= 0) load(fromHash, false);
+  if (fromHash >= 0) { load(fromHash, karaokeApp); if (karaokeApp) document.body.classList.add('karaoke'); }
 })();

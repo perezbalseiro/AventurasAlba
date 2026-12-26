@@ -1,6 +1,6 @@
 {
   "name": "aventuras-alba",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "private": true,
   "description": "Las Aventuras de Alba: juegos educativos de 3º de Primaria (web + APK Android con Capacitor)",
   "scripts": {
