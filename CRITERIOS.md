@@ -27,7 +27,8 @@ manda el pedido, y se actualiza este documento.
   centrados en los dos tercios derechos. Resto de pantallas, una columna.
 - **Cabeceras unificadas** en todas las aventuras: botón dorado con flecha ← (no la casita), la cara de Alba en un círculo con borde, iconos pequeños
   (≈4vh, unos 2/3 del tamaño original) y el **título completo de la aventura en UNA línea**.
-- **Botones de la portada de una aventura**: «Empezar la aventura» y «Ver la historia» en la misma línea y con la misma altura; debajo «🏆 Ranking»;
+- **Botones de la portada de una aventura**: «Empezar la aventura» y «Ver la historia» en la misma línea y con la misma altura; debajo «🏆 Ranking»
+  (y a su lado la canción, si la aventura tiene);
   debajo «Salir» (vuelve al catálogo).
 - **Botones de texto**, sin logos de marcas (se rechazó el logo de Android). Los iconos son emojis o dibujos propios.
 - **Títulos en una sola línea** aunque haya que reducir la letra (tamaño con `cqi`/`vh`).
@@ -42,7 +43,7 @@ manda el pedido, y se actualiza este documento.
 - **Título de la portada** «Las Aventuras de Alba» en una línea. Texto de presentación **justificado** (alineado a la izquierda), JUGAR centrado debajo.
 - **Pie**: «Hecho con cariño para mi hija Alba - perezbalseiro.com», con enlace a https://perezbalseiro.com.
 - **Catálogo**: caben 4 tarjetas; con más, se desliza en horizontal **sin barra de scroll y con flechas discretas** a los lados.
-  «Canta con Alba» va la primera y **justo después el Bosque de las Estrellas** (la primera aventura, la más jugada y la que abarca todas las asignaturas). Arriba, el saludo «👋 ¡Hola, …!» con el nombre del jugador.
+  «Canta con Alba» va la primera, después **las Siete Vidas de Simba** y a continuación **el Bosque de las Estrellas** (la primera aventura, la más jugada y la que abarca todas las asignaturas). Arriba, el saludo «👋 ¡Hola, …!» con el nombre del jugador.
 - **Pantalla completa** al tocar en el catálogo y en los juegos (web en tablet), con la orientación bloqueada en horizontal.
 - **Rutas relativas** siempre (el sitio debe funcionar igual con otro dominio o carpeta).
 - **HTTPS obligatorio** (`.htaccess` redirige http → https y www → raíz).
@@ -76,7 +77,11 @@ manda el pedido, y se actualiza este documento.
   Cada aventura solo aporta `js/aventura.js` (títulos, historia, guía, textos de ánimo, id de ranking, idioma de la voz y adornos del cielo;
   con `cielo.pintar` puede dibujar un fondo propio), `css/tema.css` (paleta y adornos), `img/` y `js/data/`.
   Una aventura Quiz nueva se hace copiando cualquiera de ellas. Nada de copiar el motor dentro de una aventura.
-- **Una aventura por asignatura** (desde 1.4.0), además de la de Cultura general (Bosque) y la de Inglés (Navidad).
+- **Una aventura por asignatura** (desde 1.4.0), además de las de Cultura general (Bosque y Siete Vidas de Simba) y la de Inglés (Navidad).
+- **Aventuras que mezclan asignaturas dentro de cada bloque** (Siete Vidas de Simba): cada pregunta lleva su asignatura (`m`), que se ve encima
+  y pone el idioma de la voz; el motor las alterna para que no salgan dos seguidas de la misma. En cada tierra puede haber un dibujo de `premio` al completarla.
+- **Simba** es el gato de Alba y su mejor amigo (en su canción también le llama Alberto). Su canción, «Alberto», se abre desde la portada de su
+  aventura (`cancion` en `aventura.js`); la flecha ← del karaoke vuelve a la aventura.
 - **Historia y lore**: cada aventura tiene una historia de introducción con ambientación, un **villano** que causa el problema (la Niebla del Olvido,
   Mister Muddle) y un **guía** que acompaña a Alba (Lumi la luciérnaga, Pip el petirrojo). La historia se cuenta en viñetas con «Seguir» y
   un botón **«Saltar la historia»**.
@@ -86,7 +91,8 @@ manda el pedido, y se actualiza este documento.
 - **Nivel**: 3º de Primaria (curso 2026-27), currículo de la Comunitat Valenciana / España. Asignaturas posibles: Mates, Lengua, Valencià,
   Naturales, Sociales, English.
 - **Voz**: las preguntas se pueden escuchar (síntesis de voz del navegador, en el idioma de la pregunta).
-- Registrar la aventura en `www/js/config.js` (`AVENTURAS`), con `progressKey`, `tipo`, `asignatura`, `tags` y `nueva: true` mientras sea de las últimas.
+- Registrar la aventura en `www/js/config.js` (`AVENTURAS`), con `progressKey`, `tipo`, `asignatura`, `tags` y `nueva: true`.
+  **Solo la última aventura publicada lleva «¡Nueva!»**: al añadir una, las demás pasan a `nueva: false`.
 
 ## 5. Tipos de juego
 
@@ -95,7 +101,7 @@ manda el pedido, y se actualiza este documento.
   - `tipo`: el tipo de juego. **«Quiz»** para las de preguntas con 4 respuestas (se eligió «Quiz» y no «Trivia» porque es un juego para aprender
     de una asignatura, no de curiosidades). Otros tipos futuros tendrán su nombre (p. ej. «Imágenes»); «Canta con Alba» es «Música».
   - `asignatura`: «Matemáticas», «Lengua Castellana», «Valencià», «Ciencias Naturales», «Ciencias Sociales», «Inglés»,
-    o **«Cultura general»** para las que mezclan varias asignaturas (el Bosque).
+    o **«Cultura general»** para las que mezclan varias asignaturas (el Bosque, Simba).
 - `tags` queda para los temas concretos (Tablas, Ortografía, Falles…).
 
 ### Quiz (el actual)
@@ -134,7 +140,7 @@ manda el pedido, y se actualiza este documento.
 - **Progreso por dispositivo** (localStorage, una clave por aventura: `alba-<aventura>-v1`). La app tiene su propio progreso, aparte de la web.
 - **Ranking global por aventura**: Top 5 en una pantalla aparte desde la portada de la aventura. API `api/ranking.php` (PHP 8.5 + MySQL),
   columna `aventura` con un id propio (`bosque-estrellas`, `salva-navidad`, `escuela-numeros`, `olimpiadas-palabras`, `falles-magiques`,
-  `tesoro-mar`, `mapa-perdido`). **Cada id nuevo hay que añadirlo a la lista `AVENTURAS` de `api/ranking.php`**, o el ranking lo rechaza. Se guarda el mejor récord del dispositivo;
+  `tesoro-mar`, `mapa-perdido`, `siete-vidas-simba`). **Cada id nuevo hay que añadirlo a la lista `AVENTURAS` de `api/ranking.php`**, o el ranking lo rechaza. Se guarda el mejor récord del dispositivo;
   **borrar el progreso crea un id nuevo** y el récord viejo se queda.
 - Sin conexión, el juego funciona y el ranking muestra un aviso.
 

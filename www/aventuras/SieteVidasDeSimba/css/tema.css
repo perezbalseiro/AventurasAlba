@@ -1,0 +1,6 @@
+/* Las Siete Vidas de Simba: tarde cálida en el cuarto de Alba, huellas que suben y la alfombra en el suelo */
+:root { --bg1: #3b2140; --bg2: #6d3550; --bg3: #a3563f; --title: #ffe0a3; --title-sh: #5d2a1a; --glow: rgba(255,183,77,.55);
+  --fog: #d7b9c4; --ground: #d9a68c; --ground2: #efc9b0; --pt: #ffd9b3; }
+#sky .pt { opacity: .4; }
+/* Cascabeles conseguidos: más suaves que en otras aventuras, para que el título dorado se lea bien encima */
+#sky .glyph.on { opacity: .5; animation: none; }

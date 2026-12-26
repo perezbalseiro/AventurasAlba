@@ -14,12 +14,20 @@
      { i: 'instrucción pequeña (opcional)', q: 'pregunta', pic: '🍎🍎 (emojis, opcional)',
        options: ['CORRECTA', 'mal 1', 'mal 2', 'mal 3'], tip: 'explicación si se falla (opcional)' }
    - La PRIMERA opción es siempre la correcta: el juego las baraja (puede haber 2, 3 o 4).
+   - m: 'mates' (opcional) → asignatura de la pregunta, definida en AVENTURA.materias = { mates: { nombre, lang } }.
+     Se muestra encima de la pregunta, pone el idioma de su voz y el juego alterna las asignaturas del bloque.
    - qes: true / oes: true → la pregunta / las opciones se leen con voz en castellano
      aunque la aventura sea de otro idioma.
 
    Formato de una tierra (GAME.addSubject):
      { id, name, land, icon, color, lang (opcional: idioma de la voz de esa tierra),
-       intro, ending, levels: [ { title, questions: [ … ] } ] }
+       intro, ending, levels: [ { title, questions: [ … ] } ],
+       hecho (opcional: texto del mapa cuando ya se ha completado),
+       premio (opcional: función que devuelve el dibujo que sale al completarla) }
+
+   Otros campos opcionales de AVENTURA:
+     cancion: { texto, url }  botón de la portada que abre una canción (url desde la raíz de la web)
+     mapa.completo            consejo del guía con todas las tierras completadas pero sin todas las estrellas
 
    Textos de AVENTURA: {alba}, {edad} y {jugador} se sustituyen solos.
    ===================================================================== */
@@ -58,6 +66,20 @@ window.GAME = {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  const materia = q => (CFG.materias || {})[q.m] || {};
+  // Baraja las preguntas de un bloque sin que se repita la misma asignatura dos veces seguidas:
+  // en cada paso se elige, entre las distintas de la anterior, la asignatura a la que le quedan más
+  function mezclar(questions) {
+    let quedan = shuffle(questions), salida = [];
+    const cuantas = m => quedan.filter(q => q.m === m).length;
+    while (quedan.length) {
+      const antes = salida.length ? salida[salida.length - 1].m : null;
+      const otras = quedan.filter(q => q.m !== antes);
+      const q = (otras.length ? otras : quedan).reduce((a, b) => (cuantas(b.m) > cuantas(a.m) ? b : a));
+      salida.push(q); quedan = quedan.filter(x => x !== q);
+    }
+    return salida;
+  }
   const starsHTML = (n, max = 3) => Array.from({ length: max }, (_, i) => `<span class="st ${i < n ? 'on' : ''}">★</span>`).join('');
   // Pinta una pantalla: cambia la clase de #app (cada pantalla tiene su rejilla en quiz.css)
   function render(html, cls) { app.className = cls || ''; app.innerHTML = html; app.scrollTop = 0; window.scrollTo(0, 0); }
@@ -101,7 +123,7 @@ window.GAME = {
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     const clean = t => t.replace(/_{2,}/g, ' … ').replace(/ \/ /g, ', ').replace(/×/g, ' por ').replace(/÷/g, ' entre ').replace(/−/g, ' menos ');
-    const qLang = q.qes ? 'es-ES' : s.lang || VOZ.q, oLang = q.oes ? 'es-ES' : s.lang || VOZ.o;
+    const qLang = q.qes ? 'es-ES' : materia(q).lang || s.lang || VOZ.q, oLang = q.oes ? 'es-ES' : materia(q).lang || s.lang || VOZ.o;
     [[q.i, VOZ.i], [clean(q.q), qLang], [q.shuffled.map(o => clean(o.t)).join('. '), oLang]]
       .forEach(([t, l]) => t && speak(t, l));
   }
@@ -191,7 +213,10 @@ window.GAME = {
             <button class="btn big" id="play">Empezar la aventura</button>
             <button class="btn big ghost" id="story">Ver la historia</button>
           </div>
-          <button class="btn rank-btn" id="rank"><span class="cup">🏆</span> Ranking</button>
+          <div class="title-btns extra">
+            <button class="btn rank-btn" id="rank"><span class="cup">🏆</span> Ranking</button>
+            ${CFG.cancion ? `<a class="btn rank-btn song-btn" href="${RAIZ + esc(CFG.cancion.url)}">🎵 ${esc(CFG.cancion.texto)}</a>` : ''}
+          </div>
           <a class="btn ghost all" href="../">Salir</a>
         </div>
       </section>`, 'screen-title');
@@ -311,7 +336,8 @@ window.GAME = {
     drawSky();
     const pct = Math.round(100 * totalStars() / maxStars());
     const M = CFG.mapa;
-    const tip = pct === 100 ? txt(M.final) : pct === 0 ? txt(M.inicio) : txt(M.medio).replace('{pct}', pct);
+    const todas = GAME.subjects.every(s => save.done[s.id]);
+    const tip = pct === 100 ? txt(M.final) : todas && M.completo ? txt(M.completo) : pct === 0 ? txt(M.inicio) : txt(M.medio).replace('{pct}', pct);
     render(`${header(false)}
       <section class="map">
         <div class="guia-tip"><div class="guia-sm">${CFG.guia.svg()}</div><p>${esc(tip)}</p></div>
@@ -322,7 +348,7 @@ window.GAME = {
             return `<button class="land" data-i="${i}" style="--c:${s.color}">
               <span class="ic">${s.icon}</span>
               <span class="nm">${esc(s.land)}</span>
-              <span class="sb">${esc(s.name)}</span>
+              <span class="sb">${esc(save.done[s.id] && s.hecho ? s.hecho : s.name)}</span>
               <span class="mini">★ ${got}/${max}${got === max ? ' ✔' : ''}</span>
             </button>`;
           }).join('')}
@@ -356,7 +382,7 @@ window.GAME = {
             </button>`;
           }).join('')}
         </div>
-        ${save.done[s.id] ? `<div class="bubble small"><p>${esc(txt(s.ending))}</p></div>` : ''}
+        ${save.done[s.id] ? `<div class="bubble small ${s.premio ? 'con-premio' : ''}">${s.premio ? `<div class="premio">${s.premio()}</div>` : ''}<p>${esc(txt(s.ending))}</p></div>` : ''}
       </section>`, 'screen-land');
     wireHeader();
     on('.level:not(.locked)', e => { sfx.tap(); quiz(s, +e.currentTarget.dataset.i); });
@@ -365,7 +391,7 @@ window.GAME = {
   // Bloque de preguntas: 10 preguntas barajadas, con sus opciones barajadas
   function quiz(s, li) {
     const level = s.levels[li];
-    const qs = shuffle(level.questions).map(q => ({ ...q, shuffled: shuffle(q.options.map((t, i) => ({ t, ok: i === 0 }))) }));
+    const qs = mezclar(level.questions).map(q => ({ ...q, shuffled: shuffle(q.options.map((t, i) => ({ t, ok: i === 0 }))) }));
     let n = 0, right = 0;
 
     function show() {
@@ -373,7 +399,7 @@ window.GAME = {
       const long = q.shuffled.some(o => o.t.length > 28);   // opciones largas → letra algo menor
       render(`${header(true)}
         <section class="quiz" style="--c:${s.color}">
-          <div class="qhead"><span>${s.icon} ${esc(level.title)}</span><span>${n + 1} / ${qs.length}</span></div>
+          <div class="qhead"><span>${s.icon} ${esc(level.title)}</span>${materia(q).nombre ? `<span class="materia">${esc(materia(q).nombre)}</span>` : ''}<span>${n + 1} / ${qs.length}</span></div>
           <div class="dots">${qs.map((_, j) => `<i class="${j < n ? 'done' : j === n ? 'now' : ''}"></i>`).join('')}</div>
           <div class="qcard">
             <div class="hero-sm" id="face">${albaIMG('think')}</div>
@@ -424,7 +450,7 @@ window.GAME = {
       drawSky();
       render(`${header(true)}
         <section class="result" style="--c:${s.color}">
-          <div class="hero-mid">${albaIMG(st > 0 ? 'cheer' : 'think')}</div>
+          <div class="hero-mid">${newlyDone && s.premio ? s.premio() : albaIMG(st > 0 ? 'cheer' : 'think')}</div>
           <div class="big-stars">${starsHTML(st)}</div>
           <h2>${right} de ${qs.length} correctas</h2>
           <p>${esc(txt(CFG.resultado[st]))}</p>

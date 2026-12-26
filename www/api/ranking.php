@@ -14,7 +14,7 @@ header('X-Robots-Tag: noindex');
 
 // Aventuras con ranking y su máximo de estrellas
 const AVENTURAS = ['bosque-estrellas' => 72, 'salva-navidad' => 72, 'escuela-numeros' => 72, 'olimpiadas-palabras' => 72,
-  'falles-magiques' => 72, 'tesoro-mar' => 72, 'mapa-perdido' => 72];
+  'falles-magiques' => 72, 'tesoro-mar' => 72, 'mapa-perdido' => 72, 'siete-vidas-simba' => 72];
 const TOP = 5;
 const MAX_NOMBRE = 12;
 
