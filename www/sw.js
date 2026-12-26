@@ -15,7 +15,7 @@ const COMUNES = [
   'js/config.js', 'js/portal.js', 'js/app.js', 'js/catalogo.js', 'js/fullscreen.js', 'js/jugador.js',
   'img/alba-calle.jpg', 'img/alba-calle-cara.jpg', 'img/barrio.svg', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png',
   'canciones/', 'canciones/cantar', 'canciones/css/reproductor.css', 'canciones/css/cantar.css',
-  'canciones/js/canciones.js', 'canciones/js/letras.js', 'canciones/js/reproductor.js', 'canciones/js/cantar.js', 'canciones/img/alba-cantando.jpg',
+  'canciones/js/canciones.js', 'canciones/js/letras.js', 'canciones/js/reproductor.js', 'canciones/js/cantar.js', 'canciones/img/alba-cantando.jpg', 'canciones/img/alberto.jpg',
   'aventuras/quiz/quiz.css', 'aventuras/quiz/motor.js'
 ];
 // Aventuras Quiz: carpeta y sus 6 ficheros de preguntas (todas tienen index.html, tema.css, aventura.js e imágenes)

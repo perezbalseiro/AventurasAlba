@@ -177,6 +177,12 @@ window.CHANGELOG = [
     ]
   },
   {
+    version: '1.5.4', date: '2026-12-26',
+    changes: [
+      'La canción «Alberto» estrena portada: Alba abrazada a su gato.'
+    ]
+  },
+  {
     version: '1.5.3', date: '2026-12-23',
     changes: [
       'Arreglada la app de Android: en algunas tablets salía «Página web no disponible» al abrirla. No hace falta reinstalarla.'

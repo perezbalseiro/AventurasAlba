@@ -150,6 +150,8 @@ manda el pedido, y se actualiza este documento.
   `index.html` es la página de la web y `cantar.html` el karaoke de la app.
 - **La canción más reciente siempre la primera** de la lista (la rejilla se llena por columnas).
 - Cada canción nueva lleva su **karaoke** sincronizado (ajustable con `canciones/?ajustar`).
+- Portada de cada canción: dibujo (emoji) sobre un degradado o, si Jorge da una imagen, un recorte cuadrado de ella con los protagonistas en primer plano
+  (campo `img` de `canciones.js`, fichero en `canciones/img/` y en la lista de `sw.js`).
 - Portadas en 2 filas que se deslizan con flechas, sin barra de scroll.
 - Los MP3 no van dentro de la APK ni en la caché del service worker.
 
